@@ -1,0 +1,30 @@
+[
+  {
+    "id": 1,
+    "question": "En quelle année l'outil d'édition génétique CRISPR-Cas9 a-t-il été publié ?",
+    "choices": ["2008", "2012", "2018", "2022"],
+    "correctIndex": 1,
+    "explanation": "Emmanuelle Charpentier et Jennifer Doudna ont publié leurs travaux fondateurs sur CRISPR-Cas9 en 2012 (fait réel)."
+  },
+  {
+    "id": 2,
+    "question": "Quel télescope spatial infrarouge a été lancé en décembre 2021 pour observer les premières galaxies ?",
+    "choices": ["Hubble", "Kepler", "James Webb (JWST)", "Euclid"],
+    "correctIndex": 2,
+    "explanation": "Le James Webb Space Telescope (JWST) a été lancé en 2021 et livre des images inédites de l'Univers primordial."
+  },
+  {
+    "id": 3,
+    "question": "Dans la prospective HUMANOVA pour 2038, par quoi sont remplacés les électrons dans les processeurs basse consommation ?",
+    "choices": ["Des impulsions lumineuses (photons)", "Des ondes acoustiques", "Des cristaux liquides", "De la vapeur pressurisée"],
+    "correctIndex": 0,
+    "explanation": "Les processeurs photoniques (scénario prospectif 2038) utilisent la lumière pour limiter la chauffe et la consommation d'eau."
+  },
+  {
+    "id": 4,
+    "question": "Quel est le principe de la bio-cimentation marine imaginée pour 2031 ?",
+    "choices": ["Couler du béton classique au fond des océans", "Utiliser des bactéries calcifiantes pour créer des récifs absorbant le CO2", "Geler l'eau de mer autour des côtes", "Filtrer le sable avec des aimants"],
+    "correctIndex": 1,
+    "explanation": "Cette projection de 2031 s'inspire du biomimétisme pour régénérer les littoraux tout en captant du carbone."
+  }
+]

@@ -1,0 +1,22 @@
+{
+  "kpis": [
+    { "label": "Innovations exposées", "value": "10", "detail": "Couvrant 40 ans (2006–2046)" },
+    { "label": "Faits historiques avérés", "value": "50%", "detail": "Période 2006–2026 sourcée" },
+    { "label": "Scénarios prospectifs", "value": "50%", "detail": "Projections 2027–2046" },
+    { "label": "Salles thématiques", "value": "6", "detail": "Accessibles en 2D et 3D" }
+  ],
+  "byDecade": [
+    { "label": "2006–2015", "real": 2, "fiction": 0 },
+    { "label": "2016–2026", "real": 3, "fiction": 0 },
+    { "label": "2027–2036", "real": 0, "fiction": 3 },
+    { "label": "2037–2046", "real": 0, "fiction": 2 }
+  ],
+  "byCategory": [
+    { "category": "Climat & Énergie", "count": 2 },
+    { "category": "Santé & Biotech", "count": 2 },
+    { "category": "Numérique & IA", "count": 2 },
+    { "category": "Espace", "count": 2 },
+    { "category": "Société & Solidarité", "count": 1 },
+    { "category": "Insolite", "count": 1 }
+  ]
+}

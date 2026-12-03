@@ -1,1 +1,87 @@
-// Présentation des espaces
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Les Salles Thématiques — HUMANOVA</title>
+  <link rel="stylesheet" href="assets/css/variables.css">
+  <link rel="stylesheet" href="assets/css/global.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar__inner">
+      <a href="index.html" class="navbar__logo">HUMANOVA</a>
+      <button id="nav-toggle" class="navbar__toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Ouvrir le menu">☰</button>
+      <nav aria-label="Navigation principale">
+        <ul id="nav-menu" class="navbar__menu">
+          <li><a href="index.html" class="navbar__link">Accueil</a></li>
+          <li><a href="museum.html" class="navbar__link" aria-current="page">Les Salles</a></li>
+          <li><a href="collections.html" class="navbar__link">Collections</a></li>
+          <li><a href="plan-musee.html" class="navbar__link">Plan 3D</a></li>
+          <li><a href="observatory.html" class="navbar__link">Observatoire</a></li>
+          <li><a href="quiz.html" class="navbar__link">Quiz</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top: var(--spacing-lg);">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: var(--spacing-md);">
+      <div>
+        <h1>Les 6 Salles du Musée</h1>
+        <p style="color: var(--color-text-muted);">Parcourez chaque galerie thématique ou explorez le bâtiment en 3D.</p>
+      </div>
+      <a href="plan-musee.html" class="btn btn--primary">Ouvrir le plan interactif 3D</a>
+    </div>
+
+    <section id="rooms-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--spacing-md);">
+      <p role="status">Chargement des salles...</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div><strong>HUMANOVA</strong> — Musée numérique des réussites de l'Humanité</div>
+      <div><a href="about.html">À propos</a> • <a href="privacy.html">RGPD</a></div>
+    </div>
+  </footer>
+
+  <script src="assets/js/navigation.js"></script>
+  <script type="module">
+    import { getRooms } from './assets/js/services/statisticsService.js';
+
+    const roomCategoryMap = {
+      'climat-energie': 'Climat & Énergie',
+      'sante-biotech': 'Santé & Biotech',
+      'numerique-ia': 'Numérique & IA',
+      'espace-exploration': 'Espace',
+      'societe-solidarite': 'Société & Solidarité',
+      'insolite-lepine': 'Insolite'
+    };
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      const grid = document.getElementById('rooms-grid');
+      try {
+        const rooms = await getRooms();
+        grid.innerHTML = rooms.map(room => {
+          const catParam = encodeURIComponent(roomCategoryMap[room.id] || 'all');
+          return `
+            <article style="background: var(--color-surface); border: 1px solid var(--color-border); border-top: 5px solid ${room.color}; border-radius: var(--radius-md); padding: var(--spacing-md); display: flex; flex-direction: column; justify-content: space-between;">
+              <div>
+                <h2 style="font-size: 1.25rem; margin-bottom: 0.4rem;">${room.name}</h2>
+                <p style="font-weight: 600; color: var(--color-accent); font-size: 0.9rem; margin-bottom: 0.75rem;">${room.theme}</p>
+                <p style="color: var(--color-text-muted); margin-bottom: 1.25rem;">${room.summary}</p>
+              </div>
+              <a href="collections.html?category=${catParam}" class="btn btn--outline" style="text-align: center;">Entrer dans la salle →</a>
+            </article>
+          `;
+        }).join('');
+      } catch (e) {
+        grid.innerHTML = `<p role="alert">Erreur de chargement des salles.</p>`;
+      }
+    });
+  </script>
+</body>
+</html>
+

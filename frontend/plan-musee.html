@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plan Interactif 3D — HUMANOVA</title>
+  <link rel="stylesheet" href="assets/css/variables.css">
+  <link rel="stylesheet" href="assets/css/global.css">
+  <style>
+    .plan-layout { display: grid; grid-template-columns: 1fr; gap: var(--spacing-md); }
+    @media (min-width: 900px) { .plan-layout { grid-template-columns: 2fr 1fr; } }
+    #canvas-wrapper { width: 100%; height: 460px; background: #0f172a; border-radius: var(--radius-md); overflow: hidden; position: relative; }
+    .plan-controls { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar__inner">
+      <a href="index.html" class="navbar__logo">HUMANOVA</a>
+      <button id="nav-toggle" class="navbar__toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Ouvrir le menu">☰</button>
+      <nav aria-label="Navigation principale">
+        <ul id="nav-menu" class="navbar__menu">
+          <li><a href="index.html" class="navbar__link">Accueil</a></li>
+          <li><a href="museum.html" class="navbar__link">Les Salles</a></li>
+          <li><a href="collections.html" class="navbar__link">Collections</a></li>
+          <li><a href="plan-musee.html" class="navbar__link" aria-current="page">Plan 3D</a></li>
+          <li><a href="observatory.html" class="navbar__link">Observatoire</a></li>
+          <li><a href="quiz.html" class="navbar__link">Quiz</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top: var(--spacing-lg);">
+    <h1>Plan architectural du musée</h1>
+    <p style="color: var(--color-text-muted); margin-bottom: var(--spacing-md);">
+      Cliquez ou touchez une salle sur la maquette 3D pour afficher ses détails, ou utilisez la liste accessible ci-contre.
+    </p>
+
+    <div class="plan-layout">
+      <div>
+        <div id="canvas-wrapper" role="img" aria-label="Maquette 3D interactive des six salles du musée HUMANOVA"></div>
+        <div class="plan-controls">
+          <button type="button" id="btn-reset-cam" class="btn btn--outline">Réinitialiser la caméra</button>
+          <button type="button" id="btn-top-view" class="btn btn--outline">Vue globale (dessus)</button>
+        </div>
+      </div>
+
+      <aside style="background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: var(--spacing-md);">
+        <div id="room-info-panel" aria-live="polite" style="margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--color-border);">
+          <h2 style="font-size: 1.15rem;">Sélectionnez une salle</h2>
+          <p style="color: var(--color-text-muted); font-size: 0.95rem;">Cliquez sur un pavillon coloré du bâtiment 3D ou choisissez dans la liste ci-dessous.</p>
+        </div>
+
+        <h3 style="font-size: 1rem; margin-bottom: 0.5rem;">Accès direct (Alternative 2D)</h3>
+        <ul id="rooms-fallback-list" style="list-style: none; display: flex; flex-direction: column; gap: 0.5rem;"></ul>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div><strong>HUMANOVA</strong> — Musée numérique des réussites de l'Humanité</div>
+      <div><a href="about.html">À propos</a> • <a href="privacy.html">RGPD</a></div>
+    </div>
+  </footer>
+
+  <!-- Import map Three.js depuis CDN -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script src="assets/js/navigation.js"></script>
+  <script type="module" src="assets/js/pages/plan-musee.js"></script>
+</body>
+</html>
