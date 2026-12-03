@@ -1,1 +1,107 @@
 / Catalogue des inventions
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Collections (2006–2046) — HUMANOVA</title>
+  <link rel="stylesheet" href="assets/css/variables.css">
+  <link rel="stylesheet" href="assets/css/global.css">
+</head>
+<body>
+  <!-- Réutiliser la même <header class="navbar"> que dans index.html -->
+  <header class="navbar">
+    <div class="container navbar__inner">
+      <a href="index.html" class="navbar__logo">HUMANOVA</a>
+      <button id="nav-toggle" class="navbar__toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Ouvrir le menu">☰</button>
+      <nav aria-label="Navigation principale">
+        <ul id="nav-menu" class="navbar__menu">
+          <li><a href="index.html" class="navbar__link">Accueil</a></li>
+          <li><a href="museum.html" class="navbar__link">Les Salles</a></li>
+          <li><a href="collections.html" class="navbar__link" aria-current="page">Collections</a></li>
+          <li><a href="plan-musee.html" class="navbar__link">Plan 3D</a></li>
+          <li><a href="observatory.html" class="navbar__link">Observatoire</a></li>
+          <li><a href="quiz.html" class="navbar__link">Quiz</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top: var(--spacing-lg);">
+    <h1 style="margin-bottom: 0.5rem;">Catalogue des Collections</h1>
+    <p style="color: var(--color-text-muted); margin-bottom: var(--spacing-md);">
+      Explorez les réalisations historiques (2006–2026) et les projections prospectives (2027–2046).
+    </p>
+
+    <!-- Panneau de filtres accessibles -->
+    <section aria-label="Filtres de recherche" style="background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: var(--spacing-md); margin-bottom: var(--spacing-md);">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem;">
+        <div>
+          <label for="filter-search" style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.25rem;">Recherche</label>
+          <input type="search" id="filter-search" placeholder="Mot-clé, année..." style="width: 100%; padding: 0.5rem; border: 1px solid var(--color-border); border-radius: var(--radius-sm);">
+        </div>
+
+        <div>
+          <label for="filter-category" style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.25rem;">Catégorie</label>
+          <select id="filter-category" style="width: 100%; padding: 0.5rem; border: 1px solid var(--color-border); border-radius: var(--radius-sm);">
+            <option value="all">Toutes les catégories</option>
+            <option value="Climat & Énergie">Climat & Énergie</option>
+            <option value="Santé & Biotech">Santé & Biotech</option>
+            <option value="Numérique & IA">Numérique & IA</option>
+            <option value="Espace">Espace</option>
+            <option value="Société & Solidarité">Société & Solidarité</option>
+            <option value="Insolite">Insolite</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="filter-type" style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.25rem;">Statut éditorial</label>
+          <select id="filter-type" style="width: 100%; padding: 0.5rem; border: 1px solid var(--color-border); border-radius: var(--radius-sm);">
+            <option value="all">Tous (Réel & Prospectif)</option>
+            <option value="real">Faits réels (2006–2026)</option>
+            <option value="fiction">Projections (2027–2046)</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="filter-period" style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.25rem;">Époque</label>
+          <select id="filter-period" style="width: 100%; padding: 0.5rem; border: 1px solid var(--color-border); border-radius: var(--radius-sm);">
+            <option value="all">2006 – 2046 (Toute la période)</option>
+            <option value="past">2006 – 2026 (Passé & Présent)</option>
+            <option value="future">2027 – 2046 (Futur)</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="filter-sort" style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.25rem;">Trier par</label>
+          <select id="filter-sort" style="width: 100%; padding: 0.5rem; border: 1px solid var(--color-border); border-radius: var(--radius-sm);">
+            <option value="year-asc">Chronologique (2006 → 2046)</option>
+            <option value="year-desc">Anti-chronologique (2046 → 2006)</option>
+            <option value="title-asc">Alphabétique (A → Z)</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 1rem; padding-top: 0.75rem; border-top: 1px solid var(--color-border);">
+        <span id="results-count" aria-live="polite" style="font-size: 0.9rem; font-weight: 600;">Chargement...</span>
+        <button type="button" id="filter-reset" class="btn btn--outline" style="padding: 0.4rem 0.85rem; font-size: 0.85rem;">Réinitialiser</button>
+      </div>
+    </section>
+
+    <!-- Grille des résultats -->
+    <section id="collections-grid" aria-label="Liste des inventions" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: var(--spacing-md);">
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div><strong>HUMANOVA</strong> — Musée numérique des réussites de l'Humanité</div>
+      <div><a href="about.html">À propos</a> • <a href="privacy.html">RGPD</a></div>
+    </div>
+  </footer>
+
+  <script src="assets/js/navigation.js"></script>
+  <script type="module" src="assets/js/pages/collections.js"></script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+[
+  {
+    "id": 1,
+    "title": "Outil d'édition génétique CRISPR-Cas9",
+    "year": 2012,
+    "category": "Santé & Biotech",
+    "roomId": "sante-biotech",
+    "description": "Découverte des ciseaux moléculaires permettant de modifier l'ADN avec une précision inédite, ouvrant la voie au traitement des maladies génétiques.",
+    "type": "real",
+    "image": "assets/images/crispr.webp",
+    "sources": [
+      "https://www.nobelprize.org/prizes/chemistry/2020/press-release/"
+    ]
+  },
+  {
+    "id": 2,
+    "title": "Vaccins à ARN messager (ARNm)",
+    "year": 2020,
+    "category": "Santé & Biotech",
+    "roomId": "sante-biotech",
+    "description": "Déploiement mondial d'une plateforme vaccinale rapide et adaptable, fruit de décennies de recherche fondamentale.",
+    "type": "real",
+    "image": "assets/images/mrna.webp",
+    "sources": [
+      "https://www.nobelprize.org/prizes/medicine/2023/press-release/"
+    ]
+  },
+  {
+    "id": 3,
+    "title": "Télescope spatial James Webb (JWST)",
+    "year": 2021,
+    "category": "Espace",
+    "roomId": "espace-exploration",
+    "description": "Mise en orbite du plus grand observatoire infrarouge spatial, révélant les premières galaxies formées après le Big Bang.",
+    "type": "real",
+    "image": "assets/images/jwst.webp",
+    "sources": [
+      "https://webb.nasa.gov/"
+    ]
+  },
+  {
+    "id": 4,
+    "title": "Premières fermes solaires flottantes modulaires",
+    "year": 2016,
+    "category": "Climat & Énergie",
+    "roomId": "climat-energie",
+    "description": "Installation de centrales photovoltaïques sur des réservoirs artificiels pour produire de l'électricité sans artificialiser les sols agricoles.",
+    "type": "real",
+    "image": "assets/images/solar-float.webp",
+    "sources": [
+      "https://www.iea.org/"
+    ]
+  },
+  {
+    "id": 5,
+    "title": "Wikipédia & les Communs numériques libres",
+    "year": 2006,
+    "category": "Numérique & IA",
+    "roomId": "numerique-ia",
+    "description": "Consolidation de la plus grande encyclopédie collaborative libre et gratuite de l'histoire humaine, maintenue par des millions de bénévoles.",
+    "type": "real",
+    "image": "assets/images/commons.webp",
+    "sources": [
+      "https://www.wikimedia.org/"
+    ]
+  },
+  {
+    "id": 6,
+    "title": "Bio-cimentation marine régénérative",
+    "year": 2031,
+    "category": "Climat & Énergie",
+    "roomId": "climat-energie",
+    "description": "Récifs artificiels imprimés en 3D utilisant des bactéries calcifiantes pour absorber le CO2 marin et protéger les littoraux contre l'érosion.",
+    "type": "fiction",
+    "image": "assets/images/biocement-2031.webp",
+    "sources": []
+  },
+  {
+    "id": 7,
+    "title": "Traducteur universel neuronal en langue des signes",
+    "year": 2034,
+    "category": "Société & Solidarité",
+    "roomId": "societe-solidarite",
+    "description": "Lunettes légères open-source traduisant en temps réel toutes les langues des signes et langues parlées en hologrammes sous-titrés discrets.",
+    "type": "fiction",
+    "image": "assets/images/sign-glasses-2034.webp",
+    "sources": []
+  },
+  {
+    "id": 8,
+    "title": "Processeurs photoniques basse consommation (Zéro-Eau)",
+    "year": 2038,
+    "category": "Numérique & IA",
+    "roomId": "numerique-ia",
+    "description": "Remplacement des électrons par des impulsions lumineuses dans les centres de calcul, divisant par 100 la consommation énergétique de l'IA.",
+    "type": "fiction",
+    "image": "assets/images/photonic-2038.webp",
+    "sources": []
+  },
+  {
+    "id": 9,
+    "title": "Serre hydroponique lunaire autonome",
+    "year": 2043,
+    "category": "Espace",
+    "roomId": "espace-exploration",
+    "description": "Premier écosystème agricole en boucle fermée au pôle Sud lunaire produisant oxygène et protéines végétales pour les équipages scientifiques.",
+    "type": "fiction",
+    "image": "assets/images/lunar-greenhouse-2043.webp",
+    "sources": []
+  },
+  {
+    "id": 10,
+    "title": "Réveil olfactif à base de café recyclé (Prix Lépine Futur)",
+    "year": 2029,
+    "category": "Insolite",
+    "roomId": "insolite-lepine",
+    "description": "Invention primée diffusant des micro-capsules d'arômes naturels synchronisées avec les cycles de sommeil paradoxal pour un réveil sans alarme sonore.",
+    "type": "fiction",
+    "image": "assets/images/olfactory-alarm-2029.webp",
+    "sources": []
+  }
+]
