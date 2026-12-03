@@ -40,3 +40,19 @@ non nécessaire sans analyse et consentement appropriés.
 Indiquer les membres, rôles et contributions.
 ## Sources et crédits
 Lister les sources des contenus, images, modèles 3D et licences.
+
+# HUMANOVA
+
+Musée numérique des réussites de l'Humanité (2006–2046), réalisé pour la 20e édition de la Nuit de l'Info 2026.
+
+## Fonctionnalités
+- Salles thématiques et catalogue filtrable (recherche, catégorie, statut réel/prospectif, période)
+- Distinction éditoriale systématique entre faits avérés (2006–2026) et projections (2027–2046)
+- Plan architectural interactif en 3D (Three.js) avec alternative HTML accessible
+- Observatoire statistique (Chart.js) et Quiz pédagogique 100 % côté client
+
+## Installation locale (WAMP)
+1. Copier le dossier `HUMANOVA` dans `C:\wamp64\www\humanova\`.
+2. Démarrer Apache et MySQL via WAMP.
+3. Importer `database/humanova.sql` dans phpMyAdmin (facultatif en mode frontend autonome).
+4. Ouvrir `http://localhost/humanova/frontend/index.html`.

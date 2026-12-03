@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HUMANOVA — Musée numérique des réussites de l'Humanité (2006–2046)</title>
+  <link rel="stylesheet" href="assets/css/variables.css">
+  <link rel="stylesheet" href="assets/css/global.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar__inner">
+      <a href="index.html" class="navbar__logo">HUMANOVA</a>
+      <button id="nav-toggle" class="navbar__toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Ouvrir le menu">
+        ☰
+      </button>
+      <nav aria-label="Navigation principale">
+        <ul id="nav-menu" class="navbar__menu">
+          <li><a href="index.html" class="navbar__link" aria-current="page">Accueil</a></li>
+          <li><a href="museum.html" class="navbar__link">Les Salles</a></li>
+          <li><a href="collections.html" class="navbar__link">Collections</a></li>
+          <li><a href="plan-musee.html" class="navbar__link">Plan 3D</a></li>
+          <li><a href="observatory.html" class="navbar__link">Observatoire</a></li>
+          <li><a href="quiz.html" class="navbar__link">Quiz</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" style="padding: var(--spacing-xl) 0; background: var(--color-surface); border-bottom: 1px solid var(--color-border);">
+      <div class="container">
+        <p style="color: var(--color-accent); font-weight: 700; margin-bottom: 0.5rem;">EXPOSITION PERMANENTE • 2006 – 2046</p>
+        <h1 style="font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3.25rem); line-height: 1.15; margin-bottom: var(--spacing-sm);">
+          Quarante ans d'ingéniosité humaine, d'hier à demain.
+        </h1>
+        <p style="max-width: 65ch; color: var(--color-text-muted); margin-bottom: var(--spacing-md); font-size: 1.1rem;">
+          Explorez les découvertes scientifiques, sociales et technologiques qui ont marqué les deux dernières décennies, et découvrez les scénarios prospectifs façonnant notre avenir jusqu'en 2046.
+        </p>
+        <div style="display: flex; flex-wrap: wrap; gap: 1rem;">
+          <a href="museum.html" class="btn btn--primary">Commencer la visite des salles</a>
+          <a href="collections.html" class="btn btn--outline">Parcourir toutes les collections</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Note éditoriale obligatoire -->
+    <section class="container" style="margin-top: var(--spacing-lg);">
+      <div style="background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: var(--spacing-md);">
+        <h2 style="font-size: 1.1rem; margin-bottom: 0.5rem;">Repères de lecture du musée</h2>
+        <p style="font-size: 0.95rem; color: var(--color-text-muted); margin-bottom: 0.75rem;">
+          Pour garantir une information fiable, chaque pièce exposée porte une mention explicite :
+        </p>
+        <div style="display: flex; flex-wrap: wrap; gap: 1rem;">
+          <span><span class="badge badge--real">✓ Fait avéré (2006–2026)</span> Réalisation historique documentée avec sources.</span>
+          <span><span class="badge badge--fiction">✦ Projection (2027–2046)</span> Scénario prospectif imaginé pour le futur.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Expositions vedettes (alimentées dynamiquement via JS) -->
+    <section class="container" style="margin-top: var(--spacing-xl);">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: var(--spacing-md);">
+        <h2>Pièces phares de la collection</h2>
+        <a href="collections.html">Voir tout le catalogue →</a>
+      </div>
+      <div id="featured-inventions" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--spacing-md);">
+        <p>Chargement des pièces vedettes...</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div>
+        <strong>HUMANOVA</strong> — Nuit de l'Info 2026 (20e édition)
+        <p style="margin-top: 0.25rem;">Musée numérique accessible et sans traceurs publicitaires.</p>
+      </div>
+      <div style="display: flex; gap: 1.5rem; align-items: center;">
+        <a href="about.html">À propos & Sources</a>
+        <a href="privacy.html">Confidentialité (RGPD)</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/navigation.js"></script>
+  <script type="module">
+    import { getAllInventions } from './assets/js/services/inventionService.js';
+
+    async function initHome() {
+      const container = document.getElementById('featured-inventions');
+      try {
+        const items = await getAllInventions();
+        const featured = items.slice(0, 3);
+        container.innerHTML = featured.map(item => `
+          <article style="background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: var(--spacing-md); display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+                <span class="badge badge--${item.type}">${item.type === 'real' ? '✓ Réel' : '✦ Prospectif'}</span>
+                <strong>${item.year}</strong>
+              </div>
+              <h3 style="font-size: 1.2rem; margin-bottom: 0.5rem;">${item.title}</h3>
+              <p style="color: var(--color-text-muted); font-size: 0.95rem; margin-bottom: 1rem;">${item.description}</p>
+            </div>
+            <a href="invention.html?id=${item.id}" class="btn btn--outline" style="text-align: center;">Découvrir la fiche</a>
+          </article>
+        `).join('');
+      } catch (err) {
+        container.innerHTML = `<p role="alert">Impossible de charger les pièces vedettes pour le moment.</p>`;
+      }
+    }
+    initHome();
+  </script>
+</body>
+</html>

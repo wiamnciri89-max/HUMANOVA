@@ -1,1 +1,58 @@
-// Présentation du projet
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>À propos & Crédits — HUMANOVA</title>
+  <link rel="stylesheet" href="assets/css/variables.css">
+  <link rel="stylesheet" href="assets/css/global.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar__inner">
+      <a href="index.html" class="navbar__logo">HUMANOVA</a>
+      <button id="nav-toggle" class="navbar__toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Ouvrir le menu">☰</button>
+      <nav aria-label="Navigation principale">
+        <ul id="nav-menu" class="navbar__menu">
+          <li><a href="index.html" class="navbar__link">Accueil</a></li>
+          <li><a href="museum.html" class="navbar__link">Les Salles</a></li>
+          <li><a href="collections.html" class="navbar__link">Collections</a></li>
+          <li><a href="plan-musee.html" class="navbar__link">Plan 3D</a></li>
+          <li><a href="observatory.html" class="navbar__link">Observatoire</a></li>
+          <li><a href="quiz.html" class="navbar__link">Quiz</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top: var(--spacing-lg); max-width: 800px;">
+    <h1>À propos du projet HUMANOVA</h1>
+    <section style="background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: var(--spacing-lg); margin-top: 1rem;">
+      <h2>Notre démarche éditoriale</h2>
+      <p style="margin: 0.75rem 0 1.25rem;">
+        Conçu à l'occasion de la 20e édition de la Nuit de l'Info (2026), HUMANOVA relie vingt ans d'avancées concrètes (2006–2026) à vingt ans de prospective scientifique et citoyenne (2027–2046). Chaque contenu distingue explicitement le réel documenté de l'anticipation.
+      </p>
+      <h2>Technologies & Bibliothèques</h2>
+      <ul style="margin: 0.75rem 0 1.25rem 1.25rem;">
+        <li>Architecture Web native : HTML5 sémantique, CSS3 mobile-first, JavaScript ES Modules.</li>
+        <li>Visualisation 3D : Three.js (licence MIT) avec alternative HTML accessible.</li>
+        <li>Datavisualisation : Chart.js (licence MIT).</li>
+      </ul>
+      <h2>Sources principales</h2>
+      <ul style="margin: 0.75rem 0 0 1.25rem;">
+        <li>Fondation Nobel (Prix de Chimie 2020 et Médecine 2023)</li>
+        <li>NASA / ESA (Télescope spatial James Webb)</li>
+        <li>Agence Internationale de l'Énergie (IEA) & Fondation Wikimédia</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div><strong>HUMANOVA</strong> — Musée numérique des réussites de l'Humanité</div>
+      <div><a href="about.html">À propos</a> • <a href="privacy.html">RGPD</a></div>
+    </div>
+  </footer>
+  <script src="assets/js/navigation.js"></script>
+</body>
+</html>
