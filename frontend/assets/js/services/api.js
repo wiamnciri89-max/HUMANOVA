@@ -24,3 +24,14 @@ export async function fetchWithFallback(apiEndpoint, fallbackJsonPath) {
     return { data, source: 'local' };
   }
 }
+
+/**
+ * Charge un fichier JSON local (utilisé par statisticsService.js)
+ */
+export async function fetchJson(path) {
+  const response = await fetch(path);
+  if (!response.ok) {
+    throw new Error(`Impossible de charger ${path} (HTTP ${response.status})`);
+  }
+  return response.json();
+}

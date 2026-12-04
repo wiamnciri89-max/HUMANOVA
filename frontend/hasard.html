@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La Salle du Hasard (2026–2046) — HUMANOVA</title>
+  <link rel="stylesheet" href="assets/css/variables.css">
+  <link rel="stylesheet" href="assets/css/global.css">
+  <link rel="stylesheet" href="assets/blackjack-duel/blackjack-duel.css">
+  <link rel="stylesheet" href="assets/css/pages/salle-hasard.css">
+  <style>
+    .hz-hero { text-align: center; padding: var(--spacing-lg) 0 var(--spacing-md); }
+    .hz-hero__kicker { color: var(--color-neon-pink); font-weight: 800; letter-spacing: 0.16em; font-size: 0.8rem; text-transform: uppercase; }
+    .hz-hero h1 { font-family: var(--font-display); font-size: clamp(2rem, 5vw, 3.2rem); margin: 0.4rem 0; text-shadow: 0 0 24px rgba(255, 42, 133, 0.55); }
+    .hz-hero p { color: var(--color-text-muted); max-width: 720px; margin: 0 auto 1.2rem; }
+    .hz-progress { display: inline-flex; gap: 0.5rem; align-items: center; padding: 0.4rem 0.9rem; border: 1px solid rgba(255, 42, 133, 0.5); border-radius: 999px; font-weight: 700; }
+    .hz-table-btn { font-size: 1.1rem; padding: 0.9rem 1.8rem; margin-top: 1rem; animation: hzPulse 2.4s ease-in-out infinite; }
+    @keyframes hzPulse { 0%, 100% { box-shadow: 0 0 0 rgba(255, 42, 133, 0); } 50% { box-shadow: 0 0 28px rgba(255, 42, 133, 0.75); } }
+    .hz-layout { display: grid; grid-template-columns: 1fr 340px; gap: var(--spacing-md); align-items: start; margin-bottom: var(--spacing-xl); }
+    .hz-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: var(--spacing-sm); }
+    .hz-card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md); overflow: hidden; cursor: pointer; text-align: left; color: inherit; font: inherit; padding: 0; transition: transform 0.25s, box-shadow 0.25s; animation: hzIn 0.6s both; }
+    .hz-card:hover, .hz-card:focus-visible { transform: translateY(-4px); box-shadow: 0 0 24px var(--hz-c, #ff2a85); outline: none; }
+    .hz-card img { display: block; width: 100%; aspect-ratio: 1024 / 694; object-fit: cover; }
+    .hz-card__body { padding: 0.8rem 1rem 1rem; }
+    .hz-card__year { color: var(--hz-c); font-weight: 800; font-size: 0.78rem; letter-spacing: 0.1em; }
+    .hz-card h3 { font-size: 1rem; margin-top: 0.2rem; }
+    .hz-card.is-locked { filter: saturate(0.4); }
+    .hz-card--portal { border-color: rgba(255, 200, 80, 0.6); background: radial-gradient(circle at 50% 30%, rgba(255, 200, 80, 0.25), var(--color-surface) 70%); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; min-height: 230px; }
+    .hz-card--portal .hz-portal__icon { font-size: 3.4rem; }
+    @keyframes hzIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+    #artwork-inspector { position: sticky; top: 90px; background: var(--color-surface-alt); border: 1px solid rgba(255, 42, 133, 0.45); border-radius: var(--radius-md); padding: var(--spacing-md); box-shadow: 0 0 30px rgba(255, 42, 133, 0.18); }
+    #artwork-inspector h2 { font-size: 1.25rem; margin: 0.6rem 0; }
+    #artwork-inspector p { color: var(--color-text-muted); margin-bottom: 1rem; }
+    .hz-rules { margin-top: var(--spacing-md); font-size: 0.9rem; color: var(--color-text-muted); }
+    .hz-rules li { margin: 0.25rem 0 0.25rem 1.1rem; }
+    @media (max-width: 900px) { .hz-layout { grid-template-columns: 1fr; } #artwork-inspector { position: static; } }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar__inner">
+      <a href="index.html" class="navbar__logo">HUMANOVA</a>
+      <button id="nav-toggle" class="navbar__toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Ouvrir le menu">☰</button>
+      <nav aria-label="Navigation principale">
+        <ul id="nav-menu" class="navbar__menu">
+          <li><a href="index.html" class="navbar__link">Accueil</a></li>
+          <li><a href="museum.html" class="navbar__link">Les Salles</a></li>
+          <li><a href="collections.html" class="navbar__link">Collections</a></li>
+          <li><a href="plan-musee.html" class="navbar__link">Plan 3D</a></li>
+          <li><a href="observatory.html" class="navbar__link">Observatoire</a></li>
+          <li><a href="quiz.html" class="navbar__link">Quiz</a></li>
+          <li><a href="hasard.html" class="navbar__link" aria-current="page" style="color: var(--color-neon-pink);">Hasard</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hz-hero">
+      <p class="hz-hero__kicker">🎰 Archives du Hasard • 2026 — 2046</p>
+      <h1>La Salle du Hasard</h1>
+      <p>Ces découvertes de 2026 à 2046 sont nées d’un accident… mais vos souvenirs du futur s’effacent. Jouez au blackjack contre <strong>Victoria</strong>, la croupière IA, avec des jetons fictifs pour les restaurer un par un.</p>
+      <span class="hz-progress" id="hz-progress">…</span><br>
+      <button type="button" class="btn btn--primary hz-table-btn" data-sh-play>🃏 S’asseoir à la table de Victoria</button>
+    </section>
+
+    <div class="hz-layout">
+      <section aria-label="Les souvenirs de la salle">
+        <div class="hz-grid" id="hz-grid"></div>
+      </section>
+
+      <aside id="artwork-inspector" aria-live="polite">
+        <span id="insp-badge" class="badge badge--fiction"></span>
+        <h2 id="insp-title"></h2>
+        <p id="insp-desc"></p>
+        <a id="insp-link" class="btn btn--neon" href="#jouer-victoria"></a>
+        <ul class="hz-rules">
+          <li>1 000 jetons : souvenirs du ciel</li>
+          <li>2 000 jetons : souvenirs des origines</li>
+          <li>5 000 jetons : souvenir de la planète</li>
+          <li>10 000 jetons : la salle secrète de 2046</li>
+          <li>Jetons 100 % fictifs, aucun argent réel.</li>
+        </ul>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div><strong>HUMANOVA</strong> — Musée numérique des réussites de l'Humanité (2026–2046)</div>
+      <div><a href="about.html">À propos</a> • <a href="privacy.html">RGPD</a></div>
+    </div>
+  </footer>
+
+  <script src="assets/js/navigation.js"></script>
+  <!-- Le blackjack de Victoria (l'ordre des fichiers compte), puis la salle -->
+  <script src="assets/blackjack-duel/src/hand.js"></script>
+  <script src="assets/blackjack-duel/src/dealer.js"></script>
+  <script src="assets/blackjack-duel/src/deck.js"></script>
+  <script src="assets/blackjack-duel/src/proba.js"></script>
+  <script src="assets/blackjack-duel/src/croupier.js"></script>
+  <script src="assets/blackjack-duel/src/treasures.js"></script>
+  <script src="assets/blackjack-duel/src/tutorial.js"></script>
+  <script src="assets/blackjack-duel/src/game.js"></script>
+  <script src="assets/blackjack-duel/src/sound.js"></script>
+  <script src="assets/blackjack-duel/src/music.js"></script>
+  <script src="assets/blackjack-duel/src/ui.js"></script>
+  <script src="assets/js/pages/salle-hasard.js"></script>
+  <script>
+    (function () {
+      const salle = window.SalleHasard;
+      const grid = document.getElementById('hz-grid');
+      let items = [];
+
+      function render() {
+        items = salle.items();
+        const open = items.filter((it) => !it.locked).length;
+        document.getElementById('hz-progress').textContent =
+          `✨ ${open} / ${items.length} souvenirs restaurés` + (salle.secretOpen() ? ' • 🔮 salle secrète ouverte' : '');
+        grid.innerHTML = items.map((it, i) => `
+          <button type="button" class="hz-card ${it.locked ? 'is-locked' : ''}" data-i="${i}"
+                  style="--hz-c:${it.source.color}; animation-delay:${i * 80}ms">
+            <img src="${it.image.toDataURL()}" alt="">
+            <div class="hz-card__body">
+              <span class="hz-card__year">${it.locked ? '🔒 ' : it.source.icon + ' '}${it.year}</span>
+              <h3>${it.title}</h3>
+            </div>
+          </button>`).join('') + `
+          <button type="button" class="hz-card hz-card--portal" data-portal style="--hz-c:#ffc850; animation-delay:${items.length * 80}ms">
+            <span class="hz-portal__icon" aria-hidden="true">${salle.secretOpen() ? '🔮' : '🚪'}</span>
+            <div class="hz-card__body">
+              <span class="hz-card__year">${salle.secretOpen() ? 'Ouvert' : '🔒 10 000 jetons'}</span>
+              <h3>Le portail de 2046</h3>
+            </div>
+          </button>`;
+      }
+
+      grid.addEventListener('click', (e) => {
+        const card = e.target.closest('.hz-card');
+        if (!card) return;
+        if (card.hasAttribute('data-portal')) salle.portal();
+        else salle.inspect(items[Number(card.dataset.i)]);
+        if (window.innerWidth <= 900) document.getElementById('artwork-inspector').scrollIntoView({ behavior: 'smooth' });
+      });
+
+      salle.onChange = () => { render(); salle.welcome(); };
+      render();
+      salle.welcome();
+      if (location.hash === '#jouer') salle.openGame();
+    })();
+  </script>
+</body>
+</html>

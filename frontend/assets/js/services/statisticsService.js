@@ -1,7 +1,10 @@
 import { fetchJson } from './api.js';
+import { getAllInventions } from './inventionService.js?v=3';
 
 export async function getRooms() {
-  return fetchJson('data/rooms.json');
+  const rooms = await fetchJson('data/rooms.json');
+  // « theme » est utilisé par museum.html et le plan : on le déduit de la catégorie
+  return rooms.map(room => ({ ...room, theme: room.theme || room.category }));
 }
 
 export async function getStatistics() {

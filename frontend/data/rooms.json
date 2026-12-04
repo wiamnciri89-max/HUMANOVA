@@ -62,11 +62,11 @@
   {
     "id": "salle-07",
     "number": "Salle 07",
-    "name": "Hasard",
+    "name": "Archives du Hasard",
     "category": "Hasard",
     "color": "#ff2a85",
-    "colorName": "Magenta",
-    "summary": "Les grandes découvertes faites par accident. Jouez contre Victoria pour restaurer les souvenirs effacés.",
-    "link": "museum.html#hasard"
+    "colorName": "Rose Néon",
+    "summary": "Sérendipité scientifique et découvertes imprévues. Jouez au blackjack contre Victoria pour restaurer les souvenirs effacés.",
+    "link": "hasard.html"
   }
 ]
