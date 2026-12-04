@@ -56,7 +56,7 @@
             <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=800&q=80" alt="">
             <div class="neon-portal__caption">
               <strong style="color: var(--color-accent);">Portail Temporel 2006–2046</strong><br>
-              <span>6 galeries immersives • Réel & Prospectif</span>
+              <span>7 galeries immersives • Réel & Prospectif</span>
             </div>
           </div>
         </div>
@@ -101,10 +101,10 @@
       <div id="featured-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: var(--spacing-md);"></div>
     </section>
 
-    <!-- 5. CATÉGORIES / LES 6 SALLES -->
+    <!-- 5. CATÉGORIES / LES 7 SALLES -->
     <section class="container reveal" style="margin-top: var(--spacing-xl);">
       <h2 style="font-family: var(--font-display); font-size: 2rem; margin-bottom: 0.5rem;">Thématiques du musée</h2>
-      <p style="color: var(--color-text-muted); margin-bottom: var(--spacing-md);">Six univers à explorer en immersion 360° ou par catalogue.</p>
+      <p style="color: var(--color-text-muted); margin-bottom: var(--spacing-md);">Sept univers à explorer en immersion 360° ou par catalogue.</p>
       <div id="categories-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--spacing-md);"></div>
     </section>
 
@@ -194,9 +194,9 @@
         </article>
       `).join('');
 
-      // 3. Catégories (6 Salles avec couleur indicative)
+      // 3. Catégories (7 Salles avec couleur indicative ; la salle 07 a son propre lien)
       document.getElementById('categories-grid').innerHTML = rooms.map(room => `
-        <a href="collections.html?category=${encodeURIComponent(room.category)}" class="card-glass" style="text-decoration:none; border-left: 4px solid ${room.color};">
+        <a href="${room.link || `collections.html?category=${encodeURIComponent(room.category)}`}" class="card-glass" style="text-decoration:none; border-left: 4px solid ${room.color};">
           <span style="font-size: 0.78rem; font-weight: 800; color: ${room.color}; text-transform: uppercase; letter-spacing: 0.1em;">
             ${room.number} • ${room.colorName}
           </span>

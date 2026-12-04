@@ -6,6 +6,9 @@
   <title>Visite Immersive 360° — HUMANOVA</title>
   <link rel="stylesheet" href="assets/css/variables.css">
   <link rel="stylesheet" href="assets/css/global.css">
+  <!-- Salle 07 : Hasard (table de Victoria) -->
+  <link rel="stylesheet" href="assets/blackjack-duel/blackjack-duel.css">
+  <link rel="stylesheet" href="assets/css/pages/salle-hasard.css">
   <style>
     .museum-viewport {
       position: relative;
@@ -161,7 +164,7 @@
       </p>
     </div>
 
-    <!-- Sélecteur des 6 Salles -->
+    <!-- Sélecteur des 7 Salles -->
     <div id="room-tabs" class="room-tabs" role="tablist" aria-label="Choisir une salle"></div>
 
     <!-- Salle 3D réaliste à 360° (Image de référence) -->
@@ -221,6 +224,19 @@
     }
   </script>
   <script src="assets/js/navigation.js"></script>
+  <!-- Salle 07 : Hasard — le blackjack de Victoria (l'ordre compte) puis la salle -->
+  <script src="assets/blackjack-duel/src/hand.js"></script>
+  <script src="assets/blackjack-duel/src/dealer.js"></script>
+  <script src="assets/blackjack-duel/src/deck.js"></script>
+  <script src="assets/blackjack-duel/src/proba.js"></script>
+  <script src="assets/blackjack-duel/src/croupier.js"></script>
+  <script src="assets/blackjack-duel/src/treasures.js"></script>
+  <script src="assets/blackjack-duel/src/tutorial.js"></script>
+  <script src="assets/blackjack-duel/src/game.js"></script>
+  <script src="assets/blackjack-duel/src/sound.js"></script>
+  <script src="assets/blackjack-duel/src/music.js"></script>
+  <script src="assets/blackjack-duel/src/ui.js"></script>
+  <script src="assets/js/pages/salle-hasard.js"></script>
   <script type="module">
     import * as THREE from 'three';
     import { getRooms } from './assets/js/services/statisticsService.js';
@@ -232,6 +248,15 @@
       const inspector = document.getElementById('artwork-inspector');
 
       const [rooms, allInventions] = await Promise.all([getRooms(), getAllInventions()]);
+
+      // Salle 07 : Hasard (voir assets/js/pages/salle-hasard.js)
+      // Elle est déclarée dans data/rooms.json ; on la marque comme salle de jeu.
+      const hasard = window.SalleHasard;
+      if (hasard) {
+        const idx = rooms.findIndex(r => r.id === hasard.room.id);
+        if (idx >= 0) rooms[idx] = Object.assign({}, rooms[idx], { hasard: true });
+        else rooms.push(hasard.room);
+      }
       let currentRoomIndex = 0;
 
       // 1. Initialisation Scène 3D Architecturale Réaliste (inspirée de l'image de référence)
@@ -373,6 +398,18 @@
       consoleGroup.position.set(0, 0, 1.5);
       scene.add(consoleGroup);
 
+      // Salle Hasard : panneau « Table de Victoria » au-dessus du pupitre (cliquable)
+      let tableSign = null;
+      if (hasard) {
+        tableSign = new THREE.Mesh(
+          new THREE.PlaneGeometry(2.4, 0.7),
+          new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(hasard.tableSign()), transparent: true })
+        );
+        tableSign.position.set(0, 1.75, 0);
+        tableSign.visible = false;
+        consoleGroup.add(tableSign);
+      }
+
       // Arche / Portail lumineux au fond de la salle (passage vers la salle suivante)
       const portalFrame = new THREE.Mesh(
         new THREE.BoxGeometry(2.4, 3.1, 0.2),
@@ -415,6 +452,8 @@
         } else {
           roomItems = roomItems.slice(0, 6);
         }
+        // Salle Hasard : ses propres tableaux (verrouillés tant que le palier n'est pas atteint)
+        if (room.hasard) roomItems = hasard.items();
 
         // Emplacements sur le mur gauche (-W/2) et le mur droit (+W/2)
         const slots = [
@@ -492,11 +531,21 @@
         targetPos.set(0, 1.7, 9.5);
         inspector.classList.remove('is-visible');
         populateRoomArtworks(room);
+
+        // Salle Hasard : table de jeu verte, panneau, portail doré si la salle secrète est ouverte
+        if (tableSign) tableSign.visible = !!room.hasard;
+        glassTop.material.color.set(room.hasard ? 0x10b981 : 0xe0f2fe);
+        document.getElementById('room-catalog-link').style.display = room.hasard ? 'none' : '';
+        if (room.hasard) {
+          portalFrame.material.color.set(hasard.secretOpen() ? 0xffd166 : 0x475569);
+          ovalSign.material.color.set(hasard.secretOpen() ? 0xffd166 : 0x475569);
+          hasard.welcome();
+        }
       }
 
-      // Onglets des 6 salles
+      // Onglets des 7 salles
       tabsEl.innerHTML = rooms.map((r, i) => `
-        <button type="button" class="room-tab ${i === 0 ? 'is-active' : ''}" data-idx="${i}">
+        <button type="button" class="room-tab ${i === 0 ? 'is-active' : ''}" data-idx="${i}" ${r.hasard ? 'data-hasard' : ''}>
           <span style="width:10px; height:10px; border-radius:50%; background:${r.color};"></span>
           ${r.number} : ${r.name}
         </button>
@@ -514,7 +563,9 @@
           <p style="color:var(--color-text-muted); font-size:0.9rem; margin-bottom:1rem;">${r.summary}</p>
           <div style="display:flex; gap:0.5rem;">
             <button type="button" class="btn btn--neon" style="padding:0.45rem 0.9rem; font-size:0.82rem;" data-enter-idx="${i}">Entrer en 360°</button>
-            <a href="collections.html?category=${encodeURIComponent(r.category)}" class="btn btn--ghost" style="padding:0.45rem 0.9rem; font-size:0.82rem;">Catalogue</a>
+            ${r.hasard
+              ? '<button type="button" class="btn btn--ghost" style="padding:0.45rem 0.9rem; font-size:0.82rem;" data-sh-play>🃏 Jouer avec Victoria</button>'
+              : `<a href="collections.html?category=${encodeURIComponent(r.category)}" class="btn btn--ghost" style="padding:0.45rem 0.9rem; font-size:0.82rem;">Catalogue</a>`}
           </div>
         </article>
       `).join('');
@@ -563,6 +614,7 @@
           const artHits = raycaster.intersectObjects(clickableArtworks);
           if (artHits.length > 0) {
             const inv = artHits[0].object.userData.invention;
+            if (inv.hasard) { hasard.inspect(inv); return; }
             document.getElementById('insp-badge').className = `badge badge--${inv.type}`;
             document.getElementById('insp-badge').textContent = inv.type === 'real' ? `✓ Réel • ${inv.year}` : `✦ 2046 • ${inv.year}`;
             document.getElementById('insp-title').textContent = inv.title;
@@ -572,8 +624,16 @@
             return;
           }
 
+          // Salle Hasard : la table centrale ouvre le jeu
+          if (rooms[currentRoomIndex].hasard && raycaster.intersectObjects(consoleGroup.children).length > 0) {
+            hasard.openGame();
+            return;
+          }
+
           const portalHits = raycaster.intersectObjects([portalFrame, portalInner]);
           if (portalHits.length > 0) {
+            // Salle Hasard : le portail mène à la salle secrète (10 000 jetons)
+            if (rooms[currentRoomIndex].hasard) { hasard.portal(); return; }
             selectRoom(currentRoomIndex + 1);
           }
         }
@@ -607,7 +667,11 @@
         renderer.setSize(container.clientWidth, container.clientHeight);
       });
 
-      selectRoom(0);
+      // Quand des tableaux sont restaurés au blackjack, on redessine la salle Hasard
+      if (hasard) hasard.onChange = () => { if (rooms[currentRoomIndex].hasard) selectRoom(currentRoomIndex); };
+
+      // Lien direct : museum.html#hasard ouvre la salle 07
+      selectRoom(location.hash === '#hasard' && hasard ? rooms.length - 1 : 0);
 
       function animate() {
         requestAnimationFrame(animate);
