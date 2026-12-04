@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="assets/css/variables.css">
   <link rel="stylesheet" href="assets/css/global.css">
   <style>
-    /* Écran de blocage si l'utilisateur n'a pas fini le Cyber Escape */
+    /* Écran de blocage Zero-Trust si le Cyber Escape n'est pas terminé */
     .lock-screen {
       min-height: 75vh;
       display: flex;
@@ -28,7 +28,7 @@
     .secret-viewport {
       position: relative;
       width: 100%;
-      height: 520px;
+      height: 500px;
       border-radius: var(--radius-md);
       overflow: hidden;
       border: 2px solid #fbbf24;
@@ -62,18 +62,131 @@
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
     }
 
-    .certificat-box {
+    /* ==========================================================================
+       CADRE CERTIFICAT DESIGN HUMANOVA (Proportionné A4 Paysage 297:210)
+       ========================================================================== */
+    .certificat-wrapper {
       margin-top: var(--spacing-xl);
-      background: radial-gradient(circle at top right, rgba(0, 240, 255, 0.16), rgba(12, 16, 33, 0.95));
-      border: 2px solid var(--color-accent);
-      border-radius: var(--radius-md);
-      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .certificat-box {
+      width: 100%;
+      max-width: 920px;
+      aspect-ratio: 297 / 210;
+      background:
+        radial-gradient(circle at 12% 15%, rgba(0, 240, 255, 0.22), transparent 45%),
+        radial-gradient(circle at 88% 85%, rgba(168, 85, 247, 0.24), transparent 48%),
+        radial-gradient(circle at 50% 50%, rgba(251, 191, 36, 0.08), transparent 65%),
+        linear-gradient(145deg, #070913 0%, #0d1329 50%, #070913 100%);
+      border: 2px solid #00f0ff;
+      box-shadow:
+        0 0 45px rgba(0, 240, 255, 0.25),
+        inset 0 0 0 8px rgba(7, 9, 19, 0.95),
+        inset 0 0 0 10px rgba(251, 191, 36, 0.65);
+      border-radius: 18px;
+      padding: clamp(1.5rem, 3.5vw, 3rem);
       text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cert-skills-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.45rem;
+      margin: 0.5rem 0;
+    }
+    .cert-skill-tag {
+      background: rgba(0, 240, 255, 0.12);
+      border: 1px solid rgba(0, 240, 255, 0.45);
+      color: #7dd3fc;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    .certificat-seal {
+      display: inline-block;
+      padding: 0.45rem 1.2rem;
+      background: rgba(251, 191, 36, 0.14);
+      border: 1px solid #fbbf24;
+      border-radius: 999px;
+      color: #fcd34d;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+    }
+
+    .cert-controls {
+      margin-top: 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem;
+      width: 100%;
+      max-width: 920px;
+    }
+
+    /* ==========================================================================
+       RÈGLES D'IMPRESSION NAVIGATEUR (100% fidèle aux couleurs sombres du site)
+       ========================================================================== */
+    @media print {
+      @page {
+        size: A4 landscape;
+        margin: 0;
+      }
+
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      html, body {
+        width: 297mm;
+        height: 210mm;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #070913 !important;
+        overflow: hidden !important;
+      }
+
+      header, footer, .no-print, .secret-viewport, .classified-grid {
+        display: none !important;
+      }
+
+      main.container, .certificat-wrapper {
+        width: 297mm !important;
+        height: 210mm !important;
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 8mm !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+      }
+
+      #printable-certificate {
+        width: 281mm !important;
+        height: 194mm !important;
+        max-width: none !important;
+        aspect-ratio: auto !important;
+        margin: 0 !important;
+        padding: 14mm 18mm !important;
+        page-break-inside: avoid !important;
+      }
     }
   </style>
 </head>
 <body>
-  <header class="navbar">
+  <header class="navbar no-print">
     <div class="container navbar__inner">
       <a href="index.html" class="navbar__logo">HUMANOVA</a>
       <button id="nav-toggle" class="navbar__toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Ouvrir le menu">☰</button>
@@ -93,20 +206,22 @@
 
   <main id="app-root" class="container" style="padding-top: var(--spacing-lg);"></main>
 
-  <footer class="footer">
+  <footer class="footer no-print">
     <div class="container footer__grid">
       <div><strong>HUMANOVA</strong> — Chambre Secrète 07 (Accès Restreint Zero-Trust)</div>
       <div><a href="about.html">À propos</a> • <a href="privacy.html">RGPD</a></div>
     </div>
   </footer>
 
+  <!-- Librairie jsPDF pour télécharger directement le PDF A4 Paysage aux couleurs exactes du site -->
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
   <script src="assets/js/navigation.js"></script>
   <script type="module">
     document.addEventListener('DOMContentLoaded', async () => {
       const root = document.getElementById('app-root');
       const tokenRaw = localStorage.getItem('humanova_sanctuary_unlock');
 
-      // 1. Contrôle d'accès Zero-Trust : refus si le défi n'a pas été terminé
+      // 1. Contrôle d'accès Zero-Trust
       if (!tokenRaw) {
         root.innerHTML = `
           <section class="lock-screen">
@@ -128,10 +243,15 @@
       }
 
       const unlockData = JSON.parse(tokenRaw);
+      const formattedDate = new Date(unlockData.unlockedAt || Date.now()).toLocaleDateString('fr-FR', {
+        day: '2-digit',
+        month: 'long',
+        year: 'numeric'
+      });
 
       // 2. Affichage de la Salle Secrète 07 débloquée
       root.innerHTML = `
-        <div style="margin-bottom: 1.25rem;">
+        <div class="no-print" style="margin-bottom: 1.25rem;">
           <span class="badge" style="background:rgba(251,191,36,0.2); color:#fcd34d; border:1px solid #fbbf24;">
             ★ SALLE SECRÈTE 07 DÉVERROUILLÉE • NIVEAU D'ACCRÉDITATION OMEGA
           </span>
@@ -144,7 +264,7 @@
         </div>
 
         <!-- Visite 3D & 360° de la Salle Secrète Dorée -->
-        <section class="secret-viewport" id="secret-room-3d" aria-label="Salle secrète 3D à 360 degrés">
+        <section class="secret-viewport no-print" id="secret-room-3d" aria-label="Salle secrète 3D à 360 degrés">
           <div class="secret-hud">
             <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.5rem;">
               <span style="background:rgba(0,0,0,0.75); border:1px solid #fbbf24; color:#fcd34d; padding:0.4rem 0.9rem; border-radius:999px; font-size:0.82rem; font-weight:700;">
@@ -163,8 +283,8 @@
           </div>
         </section>
 
-        <!-- 3 Artefacts exclusifs introuvables dans le musée public -->
-        <section class="classified-grid">
+        <!-- 3 Artefacts exclusifs -->
+        <section class="classified-grid no-print">
           <article class="classified-card">
             <span style="color:#fcd34d; font-size:0.78rem; font-weight:800;">ARTEFACT CLASSIFIÉ #01 • AN 2044</span>
             <h2 style="font-size:1.25rem; margin:0.4rem 0;">Réseau Quantique Planétaire Inviolable</h2>
@@ -190,31 +310,163 @@
           </article>
         </section>
 
-        <!-- Certificat de réussite Cyber Escape -->
-        <section class="certificat-box">
-          <p style="color:var(--color-accent); font-weight:800; letter-spacing:0.15em; font-size:0.8rem;">
-            ATTESTATION DE RÉUSSITE • NUIT DE L'INFO 2026
-          </p>
-          <h2 style="font-family: var(--font-display); font-size: 1.75rem; margin: 0.5rem 0;">
-            Certificat Cyber Defender — AMAN Technologies × SupNum
-          </h2>
-          <p style="color:var(--color-text-muted); max-width:60ch; margin: 0 auto 1.25rem;">
-            Décerné pour la résolution complète des 6 épreuves (Web Security, Cryptographie, Pwn, Reverse Engineering, Digital Forensics et Sécurité Réseau) en <strong>${unlockData.time}</strong>.
-          </p>
-          <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:0.75rem;">
-            <input type="text" id="agent-name" placeholder="Entrez votre nom pour le diplôme..."
-              style="padding:0.6rem 1rem; border-radius:999px; background:#050814; color:#fff; border:1px solid var(--color-accent); min-width:250px;">
-            <button type="button" id="print-cert" class="btn btn--primary" style="padding:0.6rem 1.25rem;">Imprimer / Sauvegarder PDF</button>
-            <button type="button" id="relock-room" class="btn btn--ghost" style="padding:0.6rem 1rem; font-size:0.85rem;">Reverrouiller la salle</button>
+        <!-- CADRE CERTIFICAT PROPORTIONNÉ A4 PAYSAGE AUX COULEURS DU SITE -->
+        <section class="certificat-wrapper">
+          <div id="printable-certificate" class="certificat-box">
+            <div>
+              <p style="color:#00f0ff; font-weight:800; letter-spacing:0.2em; font-size:0.82rem; margin-bottom:0.35rem;">
+                HUMANOVA • ATTESTATION OFFICIELLE • NUIT DE L'INFO 2026
+              </p>
+              <h2 style="font-family: var(--font-display); font-size: clamp(1.35rem, 2.6vw, 2.05rem); color:#ffffff;">
+                Certificat Cyber Defender — AMAN Technologies × SupNum
+              </h2>
+            </div>
+
+            <div>
+              <p style="color:#cbd5e1; max-width:62ch; margin: 0 auto 0.75rem; font-size: 0.96rem;">
+                Décerné pour la sécurisation intégrale du Noyau Temporel et la résolution des 6 épreuves du <strong>Cyber Escape Challenge</strong> en un temps officiel de <strong style="color:#00f0ff;">${unlockData.time}</strong>.
+              </p>
+
+              <p id="cert-holder" style="margin: 0.6rem 0; font-size: clamp(1.2rem, 2.2vw, 1.65rem); font-weight: 800; color: #fcd34d; text-shadow: 0 0 18px rgba(251, 191, 36, 0.4);">
+                Agent Cyber-Défenseur HUMANOVA
+              </p>
+
+              <div class="cert-skills-bar">
+                <span class="cert-skill-tag">✓ Web Security</span>
+                <span class="cert-skill-tag">✓ Cryptographie</span>
+                <span class="cert-skill-tag">✓ Pwn</span>
+                <span class="cert-skill-tag">✓ Reverse Engineering</span>
+                <span class="cert-skill-tag">✓ Digital Forensics</span>
+                <span class="cert-skill-tag">✓ Sécurité Réseau</span>
+              </div>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem; border-top:1px solid rgba(255,255,255,0.14); padding-top:0.85rem;">
+              <span style="font-size:0.78rem; color:#94a3b8;">ID : HMN-2046-${(unlockData.time || '0000').replace(':', '')}</span>
+              <span class="certificat-seal">VALIDÉ LE ${formattedDate.toUpperCase()} • ZERO-TRUST OMEGA</span>
+              <span style="font-size:0.78rem; color:#94a3b8;">AMAN Technologies • Nouakchott</span>
+            </div>
           </div>
-          <p id="cert-holder" style="margin-top:1rem; font-size:1.2rem; font-weight:800; color:#fcd34d;"></p>
+
+          <!-- Barre d'actions sous le certificat (jamais imprimée) -->
+          <div class="cert-controls no-print">
+            <input type="text" id="agent-name" placeholder="Entrez votre nom complet pour le diplôme..."
+              style="padding:0.65rem 1.1rem; border-radius:999px; background:#050814; color:#fff; border:1px solid var(--color-accent); min-width:270px;">
+            <button type="button" id="download-pdf-btn" class="btn btn--primary" style="padding:0.65rem 1.35rem;">
+              ⬇ Télécharger le Certificat PDF (A4)
+            </button>
+            <button type="button" id="print-cert" class="btn btn--neon" style="padding:0.65rem 1.15rem;">
+              🖨 Imprimer
+            </button>
+            <button type="button" id="relock-room" class="btn btn--ghost" style="padding:0.65rem 1rem; font-size:0.85rem;">
+              Reverrouiller
+            </button>
+          </div>
         </section>
       `;
 
+      let currentHolder = 'Agent Cyber-Défenseur HUMANOVA';
+
       document.getElementById('agent-name').addEventListener('input', (e) => {
-        document.getElementById('cert-holder').textContent = e.target.value ? `Délivré à : ${e.target.value}` : '';
+        const val = e.target.value.trim();
+        currentHolder = val || 'Agent Cyber-Défenseur HUMANOVA';
+        document.getElementById('cert-holder').textContent = currentHolder;
       });
+
+      // Génération directe d'un PDF A4 Paysage fidèle aux couleurs sombres & néon du site
+      document.getElementById('download-pdf-btn').addEventListener('click', () => {
+        if (!window.jspdf) {
+          window.print();
+          return;
+        }
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
+
+        // Fond bleu nuit spatial (#070913)
+        doc.setFillColor(7, 9, 19);
+        doc.rect(0, 0, 297, 210, 'F');
+
+        // Halo intérieur subtil (#0d1329)
+        doc.setFillColor(13, 19, 41);
+        doc.roundedRect(10, 10, 277, 190, 5, 5, 'F');
+
+        // Double bordure : Cyan néon extérieur + Or intérieur
+        doc.setDrawColor(0, 240, 255);
+        doc.setLineWidth(1.1);
+        doc.roundedRect(10, 10, 277, 190, 5, 5, 'S');
+
+        doc.setDrawColor(251, 191, 36);
+        doc.setLineWidth(0.5);
+        doc.roundedRect(14, 14, 269, 182, 3, 3, 'S');
+
+        // En-tête
+        doc.setTextColor(0, 240, 255);
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(10);
+        doc.text("HUMANOVA  •  ATTESTATION OFFICIELLE  •  NUIT DE L'INFO 2026", 148.5, 34, { align: 'center' });
+
+        // Titre principal
+        doc.setTextColor(255, 255, 255);
+        doc.setFontSize(22);
+        doc.text('Certificat Cyber Defender', 148.5, 52, { align: 'center' });
+
+        doc.setTextColor(168, 85, 247);
+        doc.setFontSize(13);
+        doc.text('AMAN Technologies (Nouakchott)  ×  Hub SupNum', 148.5, 62, { align: 'center' });
+
+        // Texte descriptif
+        doc.setTextColor(203, 213, 225);
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(11);
+        doc.text(
+          `Décerné pour la sécurisation intégrale du Noyau Temporel et la résolution des 6 épreuves`,
+          148.5, 80, { align: 'center' }
+        );
+        doc.text(
+          `du Cyber Escape Challenge en un temps officiel de ${unlockData.time || '00:00'}.`,
+          148.5, 87, { align: 'center' }
+        );
+
+        // Nom du titulaire en doré
+        doc.setTextColor(252, 211, 77);
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(24);
+        doc.text(currentHolder, 148.5, 112, { align: 'center' });
+
+        // Ligne dorée sous le nom
+        doc.setDrawColor(251, 191, 36);
+        doc.setLineWidth(0.4);
+        doc.line(75, 117, 222, 117);
+
+        // Les 6 compétences validées
+        doc.setTextColor(125, 211, 252);
+        doc.setFontSize(9.5);
+        doc.text(
+          '✓ Web Security    ✓ Cryptographie    ✓ Pwn    ✓ Reverse Engineering    ✓ Digital Forensics    ✓ Sécurité Réseau',
+          148.5, 132, { align: 'center' }
+        );
+
+        // Sceau central
+        doc.setDrawColor(251, 191, 36);
+        doc.setFillColor(28, 25, 23);
+        doc.roundedRect(78, 146, 141, 12, 6, 6, 'FD');
+        doc.setTextColor(252, 211, 77);
+        doc.setFontSize(9);
+        doc.text(`VALIDÉ LE ${formattedDate.toUpperCase()}  •  ACCRÉDITATION ZERO-TRUST OMEGA`, 148.5, 153.5, { align: 'center' });
+
+        // Pied du diplôme
+        doc.setTextColor(148, 163, 184);
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(8.5);
+        doc.text(`ID : HMN-2046-${(unlockData.time || '0000').replace(':', '')}`, 24, 184);
+        doc.text('Musée Numérique HUMANOVA • 2006–2046', 148.5, 184, { align: 'center' });
+        doc.text('AMAN Technologies • Nouakchott', 273, 184, { align: 'right' });
+
+        doc.save(`Certificat-HUMANOVA-${currentHolder.replace(/\s+/g, '_')}.pdf`);
+      });
+
       document.getElementById('print-cert').addEventListener('click', () => window.print());
+
       document.getElementById('relock-room').addEventListener('click', () => {
         localStorage.removeItem('humanova_sanctuary_unlock');
         window.location.href = 'cyber-escape.html';
@@ -239,7 +491,6 @@
         goldLight.position.set(0, 4, 0);
         scene.add(goldLight);
 
-        // Sol et plafond de la salle secrète
         const floor = new THREE.Mesh(
           new THREE.CylinderGeometry(9, 9, 0.2, 48),
           new THREE.MeshStandardMaterial({ color: 0x161b33, metalness: 0.6, roughness: 0.2 })
@@ -247,7 +498,6 @@
         floor.position.y = -0.1;
         scene.add(floor);
 
-        // Cristal quantique doré en lévitation au centre
         const crystal = new THREE.Mesh(
           new THREE.OctahedronGeometry(1.15, 0),
           new THREE.MeshStandardMaterial({ color: 0xfbbf24, emissive: 0xb45309, metalness: 0.8, roughness: 0.15 })
@@ -255,8 +505,7 @@
         crystal.position.y = 2.1;
         scene.add(crystal);
 
-        // 3 Stèles lumineuses autour du cristal
-        const steles = [0, 1, 2].map(i => {
+        [0, 1, 2].forEach(i => {
           const angle = (i * Math.PI * 2) / 3;
           const stele = new THREE.Mesh(
             new THREE.BoxGeometry(1.8, 3.2, 0.15),
@@ -265,7 +514,6 @@
           stele.position.set(Math.sin(angle) * 5.2, 1.8, Math.cos(angle) * 5.2);
           stele.lookAt(0, 1.8, 0);
           scene.add(stele);
-          return stele;
         });
 
         let isDrag = false, px = 0, yaw = 0;
