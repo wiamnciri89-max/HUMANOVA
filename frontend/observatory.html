@@ -59,8 +59,8 @@
       <div>
         <label for="obs-period" style="font-size:0.82rem; color:var(--color-text-muted); display:block;">Période analysée</label>
         <select id="obs-period" style="padding:0.55rem 1rem; border-radius:999px; background:rgba(20,16,45,0.9); color:#fff; border:1px solid var(--color-neon-purple);">
-          <option value="all">2006 – 2046 (Cycle complet 40 ans)</option>
-          <option value="real">2006 – 2026 (Réalisations historiques)</option>
+          <option value="all">2026– 2046 (Cycle complet 40 ans)</option>
+          <option value="real">202 – 2026 (Réalisations historiques)</option>
           <option value="fiction">2027 – 2046 (Scénarios prospectifs)</option>
         </select>
       </div>
@@ -73,7 +73,7 @@
       <!-- Graphiques style Image 5 -->
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:1.25rem;">
         <div class="obs-panel">
-          <div class="obs-panel__header">ÉVOLUTION CHRONOLOGIQUE (2006 → 2046)</div>
+          <div class="obs-panel__header">ÉVOLUTION CHRONOLOGIQUE (202 → 2046)</div>
           <canvas id="chart-timeline"></canvas>
         </div>
         <div class="obs-panel">
@@ -126,7 +126,7 @@
         charts.forEach(c => c.destroy());
         charts = [];
 
-        const decades = ['2006–2015', '2016–2026', '2027–2036', '2037–2046'];
+        const decades = ['2026–2015', '2016–2026', '2027–2036', '2037–2046'];
         const countsByDecade = [
           items.filter(i => i.year <= 2015).length,
           items.filter(i => i.year >= 2016 && i.year <= 2026).length,
@@ -152,7 +152,7 @@
         charts.push(new Chart(document.getElementById('chart-ratio'), {
           type: 'doughnut',
           data: {
-            labels: ['Réel (2006–2026)', 'Prospectif (2027–2046)'],
+            labels: ['Réel (202–2026)', 'Prospectif (2027–2046)'],
             datasets: [{
               data: [realCount, fictionCount],
               backgroundColor: ['#00f0ff', '#d946ef'],
