@@ -120,7 +120,7 @@
         grid.innerHTML = items.map((it, i) => `
           <button type="button" class="hz-card ${it.locked ? 'is-locked' : ''}" data-i="${i}"
                   style="--hz-c:${it.source.color}; animation-delay:${i * 80}ms">
-            <img src="${it.image.toDataURL()}" alt="">
+            <img src="${it.image}" alt="">
             <div class="hz-card__body">
               <span class="hz-card__year">${it.locked ? '🔒 ' : it.source.icon + ' '}${it.year}</span>
               <h3>${it.title}</h3>
