@@ -1,158 +1,197 @@
 [
   {
-    "id": 1,
-    "title": "Outil d'édition génétique CRISPR-Cas9",
-    "year": 2012,
-    "category": "Médecine et santé",
-    "description": "Découverte des ciseaux moléculaires permettant de modifier l'ADN avec une précision inédite.",
-    "historicalContext": "En 2012, Emmanuelle Charpentier et Jennifer Doudna publient leurs travaux sur le mécanisme immunitaire bactérien CRISPR-Cas9, transformant une défense naturelle en outil programmable.",
-    "importance": "A ouvert la voie au traitement curatif de maladies génétiques autrefois incurables comme la drépanocytose.",
-    "type": "real",
-    "featured": true,
-    "image": "https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=900&q=80",
-    "sources": ["https://www.nobelprize.org/prizes/chemistry/2020/press-release/"]
-  },
-  {
-    "id": 2,
-    "title": "Vaccins à ARN messager (ARNm)",
-    "year": 2020,
-    "category": "Médecine et santé",
-    "description": "Déploiement mondial d'une plateforme vaccinale rapide et adaptable basée sur l'ARN synthétique.",
-    "historicalContext": "Aboutissement de plus de trente ans de recherche fondamentale (notamment par Katalin Karikó et Drew Weissman), mobilisée en un temps record face à la pandémie mondiale de 2020.",
-    "importance": "A sauvé des millions de vies et inauguré une nouvelle ère d'immunothérapies personnalisées contre le cancer.",
-    "type": "real",
-    "featured": true,
-    "image": "https://images.unsplash.com/photo-1584036561566-baf8f5f1b144?auto=format&fit=crop&w=900&q=80",
-    "sources": ["https://www.nobelprize.org/prizes/medicine/2023/press-release/"]
-  },
-  {
-    "id": 3,
-    "title": "Télescope spatial James Webb (JWST)",
-    "year": 2021,
-    "category": "Espace et exploration",
-    "description": "Mise en orbite au point de Lagrange L2 du plus grand observatoire infrarouge jamais construit.",
-    "historicalContext": "Fruit d'une collaboration internationale entre la NASA, l'ESA et l'ASC, déployé à 1,5 million de kilomètres de la Terre fin 2021.",
-    "importance": "Permet d'observer les premières galaxies formées après le Big Bang et d'analyser l'atmosphère des exoplanètes.",
-    "type": "real",
-    "featured": true,
-    "image": "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=900&q=80",
-    "sources": ["https://webb.nasa.gov/"]
-  },
-  {
-    "id": 4,
-    "title": "Premières fermes solaires flottantes modulaires",
-    "year": 2016,
-    "category": "Environnement",
-    "description": "Centrales photovoltaïques installées sur des réservoirs artificiels pour produire de l'énergie propre.",
-    "historicalContext": "Développées à grande échelle dès 2016 en Asie et en Europe pour contourner le manque de foncier disponible.",
-    "importance": "Réduit l'évaporation de l'eau tout en augmentant le rendement des panneaux grâce au refroidissement naturel.",
-    "type": "real",
-    "featured": false,
-    "image": "https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=900&q=80",
-    "sources": ["https://www.iea.org/"]
-  },
-  {
-    "id": 5,
-    "title": "Essor des Communs Numériques et Logiciels Libres",
-    "year": 2006,
+    "id": 16,
+    "title": "Euro numérique en circulation",
+    "year": 2029,
     "category": "Société et humanité",
-    "description": "Consolidation mondiale des plateformes collaboratives ouvertes (Wikipédia, OpenStreetMap, Linux).",
-    "historicalContext": "Au milieu des années 2000, la contribution citoyenne mondiale prouve qu'une gouvernance ouverte peut produire des biens communs de qualité encyclopédique.",
-    "importance": "Garantit un accès libre, gratuit et vérifiable au savoir humain à l'échelle planétaire.",
-    "type": "real",
-    "featured": false,
-    "image": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=900&q=80",
-    "sources": ["https://www.wikimedia.org/"]
-  },
-  {
-    "id": 6,
-    "title": "Architecture Transformer & IA Générative",
-    "year": 2017,
-    "category": "Intelligence artificielle",
-    "description": "Invention du mécanisme d'attention permettant aux machines de comprendre et générer le langage humain.",
-    "historicalContext": "Publiée en 2017 sous le titre 'Attention Is All You Need', cette architecture a révolutionné le traitement automatique des langues.",
-    "importance": "A démocratisé l'interaction homme-machine et accéléré la découverte scientifique dans le repliement des protéines.",
-    "type": "real",
-    "featured": false,
-    "image": "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=900&q=80",
-    "sources": ["https://arxiv.org/abs/1706.03762"]
-  },
-  {
-    "id": 7,
-    "title": "Bio-cimentation marine régénérative",
-    "year": 2031,
-    "category": "Environnement",
-    "description": "Récifs artificiels imprimés en 3D utilisant des bactéries calcifiantes pour absorber le CO2 marin.",
-    "historicalContext": "Projection prospective 2031 : face à la montée des eaux, les villes côtières déploient des structures vivantes auto-réparatrices.",
-    "importance": "Protège les littoraux contre l'érosion tout en restaurant la biodiversité sous-marine.",
+    "roomId": 6,
+    "description": "Projection fictive. La BCE met en circulation l'euro numérique, monnaie publique émise par les banques centrales et utilisable sur téléphone, en complément des billets. Base réelle : pilote prévu mi-2027 et émission possible en 2029 si le règlement européen est adopté en 2026.",
     "type": "fiction",
-    "featured": true,
-    "image": "https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=900&q=80",
-    "sources": []
+    "image": null,
+    "sources": [
+      "https://ecb.europa.eu/press/pr/date/2025/html/ecb.pr251030~8c5b5beef0.fr.html"
+    ]
   },
   {
-    "id": 8,
-    "title": "Traducteur neuronal universel en langue des signes",
-    "year": 2034,
-    "category": "Société et humanité",
-    "description": "Lunettes légères open-source traduisant en temps réel toutes les langues des signes et parlées.",
-    "historicalContext": "Projection prospective 2034 : combinaison de capteurs optiques basse consommation et de modèles linguistiques embarqués.",
-    "importance": "Supprime les barrières de communication entre personnes sourdes, malentendantes et entendantes dans l'espace public.",
-    "type": "fiction",
-    "featured": false,
-    "image": "https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&fit=crop&w=900&q=80",
-    "sources": []
-  },
-  {
-    "id": 9,
-    "title": "Processeurs photoniques Zéro-Eau",
-    "year": 2038,
-    "category": "Intelligence artificielle",
-    "description": "Remplacement des électrons par des impulsions lumineuses dans les centres de calcul.",
-    "historicalContext": "Projection prospective 2038 : conçu pour répondre aux limites thermiques et hydriques des supercalculateurs des années 2020.",
-    "importance": "Divise par 100 la consommation électrique de l'IA et supprime le besoin de refroidissement par eau.",
-    "type": "fiction",
-    "featured": true,
-    "image": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80",
-    "sources": []
-  },
-  {
-    "id": 10,
-    "title": "Réacteur à fusion magnétique compact",
-    "year": 2042,
+    "id": 17,
+    "title": "Réseau mobile 6G grand public",
+    "year": 2030,
     "category": "Sciences et technologies",
-    "description": "Première centrale civile à confinement magnétique supraconducteur produisant une énergie nette continue.",
-    "historicalContext": "Projection prospective 2042 : fruit des aimants supraconducteurs à haute température et du pilotage par IA des plasmas.",
-    "importance": "Fournit une énergie abondante, pilotable et sans émissions de gaz à effet de serre.",
+    "roomId": 5,
+    "description": "Projection fictive. Les premiers réseaux 6G ouvrent au grand public, avec la réactivité nécessaire à la réalité étendue et aux usines automatisées. Base réelle : cadre IMT-2030 de l'UIT et premières normes 3GPP attendues début 2029.",
     "type": "fiction",
-    "featured": false,
-    "image": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=900&q=80",
-    "sources": []
+    "image": null,
+    "sources": [
+      "https://www.itu.int/en/mediacentre/Pages/PR-2023-12-01-IMT-2030-for-6G-mobile-technologies.aspx"
+    ]
   },
   {
-    "id": 11,
-    "title": "Serre hydroponique lunaire autonome",
-    "year": 2045,
-    "category": "Espace et exploration",
-    "description": "Écosystème agricole en boucle fermée au pôle Sud lunaire produisant oxygène et nutriments.",
-    "historicalContext": "Projection prospective 2045 : installé dans les cratères ombragés riches en glace d'eau pour soutenir les missions scientifiques permanentes.",
-    "importance": "Valide l'autonomie biologique humaine hors de la Terre pour les futures missions interplanétaires.",
+    "id": 18,
+    "title": "Voiture électrique à batterie solide : 1 000 km et recharge en 10 minutes",
+    "year": 2030,
+    "category": "Sciences et technologies",
+    "roomId": 5,
+    "description": "Projection fictive. Les batteries « tout solide » équipent des voitures électriques de série : 1 000 km d'autonomie et 80 % de charge en 10 minutes.",
     "type": "fiction",
-    "featured": true,
-    "image": "https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?auto=format&fit=crop&w=900&q=80",
-    "sources": []
+    "image": null,
+    "sources": [
+      "https://spectrum.ieee.org/toyota-solid-state-battery-2665713111"
+    ]
   },
   {
-    "id": 12,
-    "title": "Les larves qui recyclent le plastique",
-    "year": 2028,
-    "category": "Hasard",
-    "description": "Un agent de déchetterie découvre par hasard que des larves vivant près de vieilles ruches percent et digèrent les sacs plastique.",
-    "historicalContext": "Souvenir du futur : en 2028, un agent de déchetterie remarque que des sacs plastique stockés près de ruches abandonnées sont criblés de trous. Les larves qui y vivent savent digérer le plastique des sacs de courses.",
-    "importance": "Une découverte faite par accident qui devient la première « usine vivante » de recyclage. Les autres découvertes de la Salle du Hasard se débloquent à la table de Victoria.",
+    "id": 19,
+    "title": "Lunettes de réalité augmentée qui remplacent le smartphone",
+    "year": 2031,
+    "category": "Sciences et technologies",
+    "roomId": 5,
+    "description": "Projection fictive. Des lunettes légères affichent messages, itinéraires et assistant IA dans le champ de vision ; une partie des utilisateurs abandonne le smartphone.",
     "type": "fiction",
-    "featured": false,
-    "image": "assets/img/hasard-chenilles.svg",
-    "sources": []
+    "image": null,
+    "sources": [
+      "https://about.fb.com/news/2024/09/introducing-orion/"
+    ]
+  },
+  {
+    "id": 20,
+    "title": "Taxis volants électriques en service régulier",
+    "year": 2032,
+    "category": "Sciences et technologies",
+    "roomId": 5,
+    "description": "Projection fictive. Des aéronefs électriques à décollage vertical transportent des passagers entre aéroports et centres-villes dans plusieurs métropoles, dont Paris.",
+    "type": "fiction",
+    "image": null,
+    "sources": [
+      "https://spectrum.ieee.org/joby-air-taxi"
+    ]
+  },
+  {
+    "id": 21,
+    "title": "Ordinateur quantique tolérant aux erreurs",
+    "year": 2033,
+    "category": "Sciences et technologies",
+    "roomId": 5,
+    "description": "Projection fictive. Un ordinateur quantique corrige ses propres erreurs et exécute des calculs utiles hors de portée des supercalculateurs (chimie, matériaux).",
+    "type": "fiction",
+    "image": null,
+    "sources": [
+      "https://www.ibm.com/quantum/blog/large-scale-ftqc"
+    ]
+  },
+  {
+    "id": 22,
+    "title": "Robot humanoïde d'aide à domicile",
+    "year": 2034,
+    "category": "Numérique",
+    "roomId": 1,
+    "description": "Projection fictive. Un robot humanoïde autonome aide les personnes âgées chez elles : ménage, repas, rappels de médicaments, alerte en cas de chute.",
+    "type": "fiction",
+    "image": null,
+    "sources": [
+      "https://1x.tech/discover/neo-home-robot"
+    ]
+  },
+  {
+    "id": 23,
+    "title": "Thérapies CRISPR courantes contre les maladies génétiques",
+    "year": 2035,
+    "category": "Santé",
+    "roomId": 2,
+    "description": "Projection fictive. Les thérapies par édition du génome CRISPR deviennent des traitements courants pour guérir plusieurs maladies génétiques en un seul traitement.",
+    "type": "fiction",
+    "image": null,
+    "sources": [
+      "https://www.ema.europa.eu/en/medicines/human/EPAR/casgevy"
+    ]
+  },
+  {
+    "id": 24,
+    "title": "Viande cultivée au prix de la viande d'élevage",
+    "year": 2036,
+    "category": "Environnement",
+    "roomId": 4,
+    "description": "Projection fictive. La viande issue de cellules cultivées en bioréacteur atteint le même prix que la viande d'élevage et entre dans les cantines.",
+    "type": "fiction",
+    "image": null,
+    "sources": [
+      "https://gfieurope.org/blog/worlds-first-regulatory-approval-for-cultivated-meat-begins-new-space-race-for-the-future-of-food/"
+    ]
+  },
+  {
+    "id": 25,
+    "title": "Implant cérébral qui rend la parole",
+    "year": 2037,
+    "category": "Santé",
+    "roomId": 2,
+    "description": "Projection fictive. Un implant cérébral sans fil, posé en routine, transforme en voix les mots que la personne paralysée essaie de prononcer.",
+    "type": "fiction",
+    "image": null,
+    "sources": [
+      "https://www.ucsf.edu/news/2023/08/425986/how-artificial-intelligence-gave-paralyzed-woman-her-voice-back"
+    ]
+  },
+  {
+    "id": 26,
+    "title": "Premier organe imprimé en 3D greffé",
+    "year": 2038,
+    "category": "Santé",
+    "roomId": 2,
+    "description": "Projection fictive. Un rein bio-imprimé à partir des cellules du patient est greffé pour la première fois, sans traitement anti-rejet.",
+    "type": "fiction",
+    "image": null,
+    "sources": [
+      "https://arpa-h.gov/news-and-events/arpa-h-launches-program-bioprint-organs-demand"
+    ]
+  },
+  {
+    "id": 27,
+    "title": "Première centrale à fusion reliée au réseau électrique",
+    "year": 2040,
+    "category": "Sciences et technologies",
+    "roomId": 5,
+    "description": "Projection fictive. Une centrale à fusion fournit pour la première fois de l'électricité en continu et sans CO2 au réseau.",
+    "type": "fiction",
+    "image": null,
+    "sources": [
+      "https://news.mit.edu/2024/commonwealth-fusion-systems-unveils-worlds-first-fusion-power-plant-1217"
+    ]
+  },
+  {
+    "id": 28,
+    "title": "Première biosignature détectée sur une exoplanète",
+    "year": 2042,
+    "category": "Espace",
+    "roomId": 3,
+    "description": "Projection fictive. Le télescope géant ELT (39 m, Chili) et son spectrographe ANDES repèrent dans l'atmosphère d'une planète proche un mélange de gaz révélant une activité biologique.",
+    "type": "fiction",
+    "image": null,
+    "sources": [
+      "https://eso.org/public/announcements/ann25001/"
+    ]
+  },
+  {
+    "id": 29,
+    "title": "Premiers humains sur Mars",
+    "year": 2044,
+    "category": "Espace",
+    "roomId": 3,
+    "description": "Projection fictive. Quatre astronautes se posent sur Mars après plusieurs mois de voyage et y séjournent quelques semaines.",
+    "type": "fiction",
+    "image": null,
+    "sources": [
+      "https://ntrs.nasa.gov/citations/20250009282"
+    ]
+  },
+  {
+    "id": 30,
+    "title": "Intelligence artificielle générale",
+    "year": 2046,
+    "category": "Numérique",
+    "roomId": 1,
+    "description": "Projection fictive. Une IA apprend n'importe quelle tâche intellectuelle et égale l'humain sur la plupart d'entre elles, sous le contrôle d'autorités de sûreté internationales.",
+    "type": "fiction",
+    "image": null,
+    "sources": [
+      "https://deepmind.google/discover/blog/taking-a-responsible-path-to-agi/"
+    ]
   }
 ]

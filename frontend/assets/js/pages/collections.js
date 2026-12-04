@@ -1,7 +1,6 @@
 import { getAllInventions, filterAndSortInventions } from '../services/inventionService.js';
 
 document.addEventListener('DOMContentLoaded', async () => {
-  // Références DOM
   const searchInput = document.getElementById('filter-search');
   const categorySelect = document.getElementById('filter-category');
   const typeSelect = document.getElementById('filter-type');
@@ -37,11 +36,14 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     gridContainer.innerHTML = items.map(item => `
-      <article class="invention-card" style="background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: var(--spacing-md); display: flex; flex-direction: column; justify-content: space-between;">
+      <article class="invention-card" style="border-radius: var(--radius-md); padding: var(--spacing-md); display: flex; flex-direction: column; justify-content: space-between;">
         <div>
+          <img src="${item.image}" alt="Illustration : ${item.title}" loading="lazy"
+               onerror="this.style.display='none'"
+               style="width: 100%; height: 160px; object-fit: cover; border-radius: var(--radius-sm); margin-bottom: 0.85rem; border: 1px solid rgba(255,255,255,0.2);">
           <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem;">
             <span class="badge badge--${item.type}">
-              ${item.type === 'real' ? '✓ Fait réel' : '✦ Prospectif'}
+              ${item.type === 'real' ? '✓ Base réelle' : '✦ Prospectif'}
             </span>
             <span style="font-weight: 700; color: var(--color-primary);">${item.year}</span>
           </div>
@@ -74,20 +76,18 @@ document.addEventListener('DOMContentLoaded', async () => {
     applyFilters();
   }
 
-  // Chargement initial
   try {
     gridContainer.innerHTML = `<p role="status">Chargement des collections du musée...</p>`;
     allInventions = await getAllInventions();
     applyFilters();
   } catch (error) {
     gridContainer.innerHTML = `
-      <div role="alert" style="grid-column: 1 / -1; padding: 2rem; background: #fef2f2; color: #991b1b; border-radius: var(--radius-md);">
+      <div role="alert" style="grid-column: 1 / -1; padding: 2rem; background: rgba(220, 38, 38, 0.2); color: #fecaca; border: 1px solid #f87171; border-radius: var(--radius-md);">
         <strong>Erreur de chargement :</strong> ${error.message}
       </div>
     `;
   }
 
-  // Écouteurs d'événements
   searchInput?.addEventListener('input', applyFilters);
   categorySelect?.addEventListener('change', applyFilters);
   typeSelect?.addEventListener('change', applyFilters);
