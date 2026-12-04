@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Salle 07 : Sanctuaire Secret 2046 — HUMANOVA</title>
+  <link rel="stylesheet" href="assets/css/variables.css">
+  <link rel="stylesheet" href="assets/css/global.css">
+  <style>
+    /* Écran de blocage si l'utilisateur n'a pas fini le Cyber Escape */
+    .lock-screen {
+      min-height: 75vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .lock-card {
+      max-width: 540px;
+      background: rgba(15, 18, 34, 0.92);
+      border: 1px solid #ef4444;
+      box-shadow: 0 0 40px rgba(239, 68, 68, 0.25);
+      border-radius: var(--radius-md);
+      padding: 2.25rem;
+    }
+
+    /* Salle secrète 3D Dorée & Cyan */
+    .secret-viewport {
+      position: relative;
+      width: 100%;
+      height: 520px;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 2px solid #fbbf24;
+      box-shadow: 0 0 45px rgba(251, 191, 36, 0.25);
+      background: #0b0e1a;
+      cursor: grab;
+    }
+    .secret-viewport:active { cursor: grabbing; }
+
+    .secret-hud {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .classified-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.5rem;
+      margin-top: var(--spacing-lg);
+    }
+    .classified-card {
+      background: linear-gradient(145deg, rgba(251, 191, 36, 0.12), rgba(15, 19, 38, 0.92));
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      border-radius: var(--radius-md);
+      padding: 1.4rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    .certificat-box {
+      margin-top: var(--spacing-xl);
+      background: radial-gradient(circle at top right, rgba(0, 240, 255, 0.16), rgba(12, 16, 33, 0.95));
+      border: 2px solid var(--color-accent);
+      border-radius: var(--radius-md);
+      padding: 2rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar__inner">
+      <a href="index.html" class="navbar__logo">HUMANOVA</a>
+      <button id="nav-toggle" class="navbar__toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Ouvrir le menu">☰</button>
+      <nav aria-label="Navigation principale">
+        <ul id="nav-menu" class="navbar__menu">
+          <li><a href="index.html" class="navbar__link">Accueil</a></li>
+          <li><a href="museum.html" class="navbar__link">Les Salles 360°</a></li>
+          <li><a href="collections.html" class="navbar__link">Collections</a></li>
+          <li><a href="plan-musee.html" class="navbar__link">Plan 3D</a></li>
+          <li><a href="observatory.html" class="navbar__link">Observatoire</a></li>
+          <li><a href="quiz.html" class="navbar__link">Quiz</a></li>
+          <li><a href="cyber-escape.html" class="navbar__link" style="color: var(--color-accent);">Cyber Escape</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="app-root" class="container" style="padding-top: var(--spacing-lg);"></main>
+
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div><strong>HUMANOVA</strong> — Chambre Secrète 07 (Accès Restreint Zero-Trust)</div>
+      <div><a href="about.html">À propos</a> • <a href="privacy.html">RGPD</a></div>
+    </div>
+  </footer>
+
+  <script src="assets/js/navigation.js"></script>
+  <script type="module">
+    document.addEventListener('DOMContentLoaded', async () => {
+      const root = document.getElementById('app-root');
+      const tokenRaw = localStorage.getItem('humanova_sanctuary_unlock');
+
+      // 1. Contrôle d'accès Zero-Trust : refus si le défi n'a pas été terminé
+      if (!tokenRaw) {
+        root.innerHTML = `
+          <section class="lock-screen">
+            <div class="lock-card">
+              <span class="badge" style="background:rgba(239,68,68,0.2); color:#fca5a5; border:1px solid #ef4444; margin-bottom:1rem;">
+                🔒 ACCÈS REFUSÉ — PROTOCOLE ZERO-TRUST AMAN
+              </span>
+              <h1 style="font-family: var(--font-display); font-size: 1.8rem; margin-bottom: 0.75rem;">
+                Salle 07 Verrouillée
+              </h1>
+              <p style="color: var(--color-text-muted); margin-bottom: 1.5rem;">
+                Cette galerie secrète contenant les artefacts classifiés de 2046 est réservée aux agents ayant neutralisé les 6 failles du <strong>Cyber Escape Challenge</strong>.
+              </p>
+              <a href="cyber-escape.html" class="btn btn--primary">Relever le Cyber Escape Challenge →</a>
+            </div>
+          </section>
+        `;
+        return;
+      }
+
+      const unlockData = JSON.parse(tokenRaw);
+
+      // 2. Affichage de la Salle Secrète 07 débloquée
+      root.innerHTML = `
+        <div style="margin-bottom: 1.25rem;">
+          <span class="badge" style="background:rgba(251,191,36,0.2); color:#fcd34d; border:1px solid #fbbf24;">
+            ★ SALLE SECRÈTE 07 DÉVERROUILLÉE • NIVEAU D'ACCRÉDITATION OMEGA
+          </span>
+          <h1 style="font-family: var(--font-display); font-size: clamp(1.9rem, 3.5vw, 2.8rem); margin-top: 0.5rem;">
+            Le Sanctuaire des Archives Secrètes 2046
+          </h1>
+          <p style="color: var(--color-text-muted);">
+            Félicitations ! Vous avez restauré les 6 pare-feux d'HUMANOVA en <strong>${unlockData.time || 'temps record'}</strong>. Voici les 3 prototypes confidentiels de l'an 2046 cachés au grand public.
+          </p>
+        </div>
+
+        <!-- Visite 3D & 360° de la Salle Secrète Dorée -->
+        <section class="secret-viewport" id="secret-room-3d" aria-label="Salle secrète 3D à 360 degrés">
+          <div class="secret-hud">
+            <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.5rem;">
+              <span style="background:rgba(0,0,0,0.75); border:1px solid #fbbf24; color:#fcd34d; padding:0.4rem 0.9rem; border-radius:999px; font-size:0.82rem; font-weight:700;">
+                CHAMBRE FORTE 07 — SANCTUAIRE TEMPOREL
+              </span>
+              <span style="background:rgba(0,0,0,0.75); padding:0.4rem 0.9rem; border-radius:999px; font-size:0.82rem;">
+                ↻ Glissez pour explorer la chambre forte à 360°
+              </span>
+            </div>
+            <div style="background:rgba(10,14,28,0.85); backdrop-filter:blur(10px); border:1px solid rgba(251,191,36,0.45); border-radius:12px; padding:0.85rem 1.1rem; max-width:520px;">
+              <strong style="color:#fcd34d;">Noyau Quantique Pacifique (2046)</strong>
+              <p style="font-size:0.85rem; color:var(--color-text-muted); margin-top:0.2rem;">
+                Au centre de cette salle flotte la mémoire unifiée de l'Humanité, protégée par l'architecture Zero-Trust.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3 Artefacts exclusifs introuvables dans le musée public -->
+        <section class="classified-grid">
+          <article class="classified-card">
+            <span style="color:#fcd34d; font-size:0.78rem; font-weight:800;">ARTEFACT CLASSIFIÉ #01 • AN 2044</span>
+            <h2 style="font-size:1.25rem; margin:0.4rem 0;">Réseau Quantique Planétaire Inviolable</h2>
+            <p style="color:var(--color-text-muted); font-size:0.92rem;">
+              Relais satellites par intrication quantique garantissant une confidentialité mathématique absolue pour toutes les communications médicales et civiques mondiales.
+            </p>
+          </article>
+
+          <article class="classified-card">
+            <span style="color:#fcd34d; font-size:0.78rem; font-weight:800;">ARTEFACT CLASSIFIÉ #02 • AN 2045</span>
+            <h2 style="font-size:1.25rem; margin:0.4rem 0;">Symbiose Biosphère-IA Régénérative</h2>
+            <p style="color:var(--color-text-muted); font-size:0.92rem;">
+              Capteurs autonomes biodégradables pilotant la reforestation des zones arides du Sahel jusqu'à l'Atlantique, avec restauration de 40 % des sols dégradés.
+            </p>
+          </article>
+
+          <article class="classified-card">
+            <span style="color:#fcd34d; font-size:0.78rem; font-weight:800;">ARTEFACT CLASSIFIÉ #03 • AN 2046</span>
+            <h2 style="font-size:1.25rem; margin:0.4rem 0;">Encyclopédie Universelle Holographique</h2>
+            <p style="color:var(--color-text-muted); font-size:0.92rem;">
+              Cristaux de quartz gravés au laser femtoseconde conservant l'intégralité des connaissances scientifiques, artistiques et linguistiques de l'Humanité pour 10 000 ans.
+            </p>
+          </article>
+        </section>
+
+        <!-- Certificat de réussite Cyber Escape -->
+        <section class="certificat-box">
+          <p style="color:var(--color-accent); font-weight:800; letter-spacing:0.15em; font-size:0.8rem;">
+            ATTESTATION DE RÉUSSITE • NUIT DE L'INFO 2026
+          </p>
+          <h2 style="font-family: var(--font-display); font-size: 1.75rem; margin: 0.5rem 0;">
+            Certificat Cyber Defender — AMAN Technologies × SupNum
+          </h2>
+          <p style="color:var(--color-text-muted); max-width:60ch; margin: 0 auto 1.25rem;">
+            Décerné pour la résolution complète des 6 épreuves (Web Security, Cryptographie, Pwn, Reverse Engineering, Digital Forensics et Sécurité Réseau) en <strong>${unlockData.time}</strong>.
+          </p>
+          <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:0.75rem;">
+            <input type="text" id="agent-name" placeholder="Entrez votre nom pour le diplôme..."
+              style="padding:0.6rem 1rem; border-radius:999px; background:#050814; color:#fff; border:1px solid var(--color-accent); min-width:250px;">
+            <button type="button" id="print-cert" class="btn btn--primary" style="padding:0.6rem 1.25rem;">Imprimer / Sauvegarder PDF</button>
+            <button type="button" id="relock-room" class="btn btn--ghost" style="padding:0.6rem 1rem; font-size:0.85rem;">Reverrouiller la salle</button>
+          </div>
+          <p id="cert-holder" style="margin-top:1rem; font-size:1.2rem; font-weight:800; color:#fcd34d;"></p>
+        </section>
+      `;
+
+      document.getElementById('agent-name').addEventListener('input', (e) => {
+        document.getElementById('cert-holder').textContent = e.target.value ? `Délivré à : ${e.target.value}` : '';
+      });
+      document.getElementById('print-cert').addEventListener('click', () => window.print());
+      document.getElementById('relock-room').addEventListener('click', () => {
+        localStorage.removeItem('humanova_sanctuary_unlock');
+        window.location.href = 'cyber-escape.html';
+      });
+
+      // 3. Scène 3D de la Chambre Forte Dorée (Three.js)
+      try {
+        const THREE = await import('https://unpkg.com/three@0.160.0/build/three.module.js');
+        const container = document.getElementById('secret-room-3d');
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color(0x0a0d1c);
+
+        const camera = new THREE.PerspectiveCamera(65, container.clientWidth / container.clientHeight, 0.1, 100);
+        camera.position.set(0, 1.7, 6.5);
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true });
+        renderer.setSize(container.clientWidth, container.clientHeight);
+        container.insertBefore(renderer.domElement, container.firstChild);
+
+        scene.add(new THREE.AmbientLight(0xffffff, 0.8));
+        const goldLight = new THREE.PointLight(0xfbbf24, 5, 25);
+        goldLight.position.set(0, 4, 0);
+        scene.add(goldLight);
+
+        // Sol et plafond de la salle secrète
+        const floor = new THREE.Mesh(
+          new THREE.CylinderGeometry(9, 9, 0.2, 48),
+          new THREE.MeshStandardMaterial({ color: 0x161b33, metalness: 0.6, roughness: 0.2 })
+        );
+        floor.position.y = -0.1;
+        scene.add(floor);
+
+        // Cristal quantique doré en lévitation au centre
+        const crystal = new THREE.Mesh(
+          new THREE.OctahedronGeometry(1.15, 0),
+          new THREE.MeshStandardMaterial({ color: 0xfbbf24, emissive: 0xb45309, metalness: 0.8, roughness: 0.15 })
+        );
+        crystal.position.y = 2.1;
+        scene.add(crystal);
+
+        // 3 Stèles lumineuses autour du cristal
+        const steles = [0, 1, 2].map(i => {
+          const angle = (i * Math.PI * 2) / 3;
+          const stele = new THREE.Mesh(
+            new THREE.BoxGeometry(1.8, 3.2, 0.15),
+            new THREE.MeshBasicMaterial({ color: i === 1 ? 0x00f0ff : 0xfbbf24, wireframe: true })
+          );
+          stele.position.set(Math.sin(angle) * 5.2, 1.8, Math.cos(angle) * 5.2);
+          stele.lookAt(0, 1.8, 0);
+          scene.add(stele);
+          return stele;
+        });
+
+        let isDrag = false, px = 0, yaw = 0;
+        container.addEventListener('pointerdown', e => { isDrag = true; px = e.clientX; });
+        window.addEventListener('pointerup', () => { isDrag = false; });
+        window.addEventListener('pointermove', e => {
+          if (!isDrag) return;
+          yaw += (e.clientX - px) * 0.005;
+          px = e.clientX;
+        });
+
+        function animate() {
+          requestAnimationFrame(animate);
+          crystal.rotation.y += 0.012;
+          if (!isDrag) yaw += 0.002;
+          camera.lookAt(Math.sin(yaw) * 5, 1.8, -Math.cos(yaw) * 5);
+          renderer.render(scene, camera);
+        }
+        animate();
+      } catch (e) {
+        console.warn('3D Sanctuaire :', e);
+      }
+    });
+  </script>
+</body>
+</html>
