@@ -1,11 +1,11 @@
 -- phpMyAdmin SQL Dump
--- version 5.2.1
+-- version 5.2.3
 -- https://www.phpmyadmin.net/
 --
--- Hôte : 127.0.0.1
--- Généré le : ven. 04 déc. 2026 à 03:59
--- Version du serveur : 10.4.32-MariaDB
--- Version de PHP : 8.2.12
+-- Hôte : 127.0.0.1:3306
+-- Généré le : ven. 04 déc. 2026 à 03:27
+-- Version du serveur : 8.4.7
+-- Version de PHP : 8.3.28
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -27,12 +27,15 @@ SET time_zone = "+00:00";
 -- Structure de la table `domaine`
 --
 
-CREATE TABLE `domaine` (
-  `id_domaine` int(10) UNSIGNED NOT NULL,
-  `nom_domaine` varchar(100) NOT NULL,
-  `description` text DEFAULT NULL,
-  `couleur` char(7) NOT NULL DEFAULT '#3366CC'
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+DROP TABLE IF EXISTS `domaine`;
+CREATE TABLE IF NOT EXISTS `domaine` (
+  `id_domaine` int UNSIGNED NOT NULL AUTO_INCREMENT,
+  `nom_domaine` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `description` text COLLATE utf8mb4_unicode_ci,
+  `couleur` char(7) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '#3366CC',
+  PRIMARY KEY (`id_domaine`),
+  UNIQUE KEY `nom_domaine` (`nom_domaine`)
+) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Déchargement des données de la table `domaine`
@@ -43,7 +46,10 @@ INSERT INTO `domaine` (`id_domaine`, `nom_domaine`, `description`, `couleur`) VA
 (2, 'Énergie', 'Production et stockage d\'énergie propre', '#F4A261'),
 (3, 'Numérique', 'Informatique, IA et communication', '#457B9D'),
 (4, 'Espace', 'Exploration spatiale et astronomie', '#6A4C93'),
-(5, 'Environnement', 'Climat, biodiversité et écologie', '#2A9D8F');
+(5, 'Environnement', 'Climat, biodiversité et écologie', '#2A9D8F'),
+(6, 'Sciences et technologies', 'Informatique quantique, nouveaux matériaux et énergie de fusion', '#06b6d4'),
+(7, 'Société et humanité', 'Communs numériques, accessibilité universelle et innovations solidaires', '#f97316'),
+(8, 'Hasard', 'Les grandes découvertes faites par accident', '#ff2a85');
 
 -- --------------------------------------------------------
 
@@ -51,53 +57,81 @@ INSERT INTO `domaine` (`id_domaine`, `nom_domaine`, `description`, `couleur`) VA
 -- Structure de la table `innovation`
 --
 
-CREATE TABLE `innovation` (
-  `id_innovation` int(10) UNSIGNED NOT NULL,
-  `titre` varchar(200) NOT NULL,
-  `description` text DEFAULT NULL,
-  `annee` smallint(5) UNSIGNED NOT NULL,
-  `type_innovation` enum('reelle','fictive') NOT NULL DEFAULT 'reelle',
-  `importance` tinyint(3) UNSIGNED NOT NULL DEFAULT 3,
-  `image_principale` varchar(255) DEFAULT NULL,
-  `id_salle` int(10) UNSIGNED NOT NULL,
-  `besoin` text DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+DROP TABLE IF EXISTS `innovation`;
+CREATE TABLE IF NOT EXISTS `innovation` (
+  `id_innovation` int UNSIGNED NOT NULL AUTO_INCREMENT,
+  `titre` varchar(200) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `description` text COLLATE utf8mb4_unicode_ci,
+  `annee` smallint UNSIGNED NOT NULL,
+  `type_innovation` enum('reelle','fictive') COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'reelle',
+  `importance` tinyint UNSIGNED NOT NULL DEFAULT '3',
+  `image_principale` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `id_salle` int UNSIGNED NOT NULL,
+  `besoin` text COLLATE utf8mb4_unicode_ci,
+  PRIMARY KEY (`id_innovation`),
+  KEY `id_salle` (`id_salle`)
+) ENGINE=InnoDB AUTO_INCREMENT=31 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Déchargement des données de la table `innovation`
 --
 
 INSERT INTO `innovation` (`id_innovation`, `titre`, `description`, `annee`, `type_innovation`, `importance`, `image_principale`, `id_salle`, `besoin`) VALUES
-(1, 'Amazon Web Services (AWS), serveurs et stockage loués dans le cloud', 'Amazon lance au printemps 2006 ses services d\'informatique en nuage : stockage en ligne S3, puis quelques mois plus tard serveurs virtuels EC2 (bêta mise en service le 25 août 2006), loués à la demande et arrêtés quand la tâche est finie.', 2006, 'reelle', 4, NULL, 3, 'Disposer de serveurs et de stockage à la demande, sans acheter ni gérer ses propres machines (une infrastructure jugée chère et complexe).'),
-(2, 'iPhone, smartphone à écran tactile', 'Apple présente le 9 janvier 2007 un appareil qui réunit téléphone mobile, baladeur et navigateur Internet, piloté au doigt grâce à un écran tactile multipoint. Mise en vente aux États-Unis en juin 2007.', 2007, 'reelle', 5, NULL, 3, 'Réunir téléphone, baladeur et accès à Internet dans un seul appareil de poche, piloté au doigt.'),
-(3, 'Bitcoin, monnaie numérique de pair à pair', 'Le 3 janvier 2009, Satoshi Nakamoto (pseudonyme) crée le premier bloc du réseau Bitcoin, décrit dans un livre blanc du 31 octobre 2008. Les échanges sont enregistrés dans un registre partagé (blockchain), sans banque ni tiers de confiance.', 2009, 'reelle', 4, NULL, 3, 'Payer directement entre deux personnes sur Internet, sans passer par une banque ou un autre intermédiaire.'),
-(4, 'Hywind, première éolienne en mer flottante à grande échelle', 'Le 8 septembre 2009, la Norvège inaugure Hywind, à 10 km au large de l\'île de Karmøy : une éolienne de 100 m de haut posée sur un flotteur retenu par 3 câbles, et non fixée au fond. Elle peut être installée par 120 à 700 m de fond.', 2009, 'reelle', 3, NULL, 2, 'Produire de l\'électricité éolienne en eaux profondes, là où les éoliennes fixées au fond (jusqu\'à environ 30 m de profondeur) ne peuvent pas aller.'),
-(5, 'CRISPR-Cas9, ciseaux génétiques', 'Emmanuelle Charpentier et Jennifer Doudna publient en 2012 dans la revue Science une méthode pour couper l\'ADN à un endroit choisi (« ciseaux génétiques »). Prix Nobel de chimie 2020.', 2012, 'reelle', 4, NULL, 1, 'Couper et modifier l\'ADN à un endroit choisi, pour étudier ou corriger un gène.'),
-(6, 'Mains imprimées en 3D en libre accès (réseau e-NABLE)', 'Après la Robohand (décembre 2012), les plans d\'une main mécanique imprimable en 3D sont publiés en libre accès en janvier 2013 ; en juillet 2013 naît e-NABLE, réseau de bénévoles qui impriment et offrent ces mains (près de 5 000 bénévoles en 2015).', 2013, 'reelle', 3, NULL, 1, 'Équiper gratuitement les enfants et adultes nés sans doigts ou amputés : 50 à 300 € de matériaux, contre jusqu\'à plusieurs milliers d\'euros pour une prothèse classique.'),
-(7, 'Atterrissage du premier étage réutilisable Falcon 9', 'Le 21 décembre 2015 (heure de Floride), le premier étage d\'une fusée Falcon 9 de SpaceX revient se poser à la verticale à Cap Canaveral après avoir placé 11 satellites en orbite. Première pour un lanceur orbital : la fusée devient réutilisable.', 2015, 'reelle', 4, NULL, 4, 'Récupérer et réutiliser le premier étage de la fusée au lieu de le perdre à chaque lancement, pour baisser le coût d\'accès à l\'espace.'),
-(8, 'Premiers réseaux 5G commerciaux à l\'échelle d\'un pays', 'Le 3 avril 2019 à 23 h, les 3 opérateurs sud-coréens (KT, SK Telecom, LG Uplus) ouvrent les premiers réseaux mobiles 5G commerciaux d\'un pays entier, le même jour que Verizon aux États-Unis (2 villes).', 2019, 'reelle', 4, NULL, 3, 'Faire passer plus de données, plus vite et avec moins de délai (latence) sur les réseaux mobiles.'),
-(9, 'Vaccin à ARN messager contre la Covid-19 (Comirnaty)', 'Le 21 décembre 2020, la Commission européenne autorise le vaccin de BioNTech et Pfizer, premier vaccin contre la Covid-19 autorisé dans l\'UE, conçu avec la technologie de l\'ARN messager. Efficacité de 95 % dans l\'essai clinique (environ 44 000 participants).', 2020, 'reelle', 5, NULL, 1, 'Protéger la population contre la Covid-19 en pleine pandémie.'),
-(10, 'Enzyme qui recycle le plastique PET en nouvelles bouteilles', 'Le 8 avril 2020, le Toulouse Biotechnology Institute (laboratoire public INSA, INRAE, CNRS) et la société Carbios publient dans Nature une enzyme modifiée qui décompose 90 % du PET en 10 heures ; les briques obtenues refont du PET neuf, moulé en bouteilles.', 2020, 'reelle', 3, NULL, 5, 'Recycler les bouteilles et emballages en PET en plastique neuf de même qualité, pour réduire les déchets plastiques.'),
-(11, 'Robot quadrupède Spot mis en vente', 'Le 16 juin 2020, Boston Dynamics met en vente aux États-Unis Spot, robot à 4 pattes qui monte les escaliers et passe sur les terrains accidentés, au prix de départ de 74 500 dollars (environ 66 300 euros).', 2020, 'reelle', 3, NULL, 3, 'Aider ou remplacer l\'humain dans les tâches pénibles ou dangereuses : inspection de sites industriels, chantiers, lieux à risque.'),
-(12, 'Télescope spatial James Webb', 'Le 25 décembre 2021, une fusée Ariane 5 lance depuis Kourou (Guyane) le télescope James Webb de la NASA, de l\'ESA et de l\'Agence spatiale canadienne, doté d\'un miroir de 6,5 m qui observe en infrarouge.', 2021, 'reelle', 4, NULL, 4, 'Voir la lumière des toutes premières galaxies et étudier les planètes qui tournent autour d\'autres étoiles.'),
-(13, 'Ignition de fusion nucléaire au National Ignition Facility', 'Le 5 décembre 2022, le National Ignition Facility (laboratoire Lawrence Livermore, États-Unis) obtient pour la première fois plus d\'énergie de fusion (3,15 MJ) que l\'énergie laser envoyée sur la cible (2,05 MJ), soit un gain d\'environ 1,5.', 2022, 'reelle', 3, NULL, 2, 'Prouver qu\'une réaction de fusion peut produire plus d\'énergie qu\'on ne lui en fournit, première étape vers une électricité propre.'),
-(14, 'Premier implant cérébral Neuralink chez l\'humain', 'Le 28 janvier 2024, Neuralink pose son implant cérébral (64 fils très fins insérés par un robot) chez un premier patient tétraplégique, qui pilote ensuite un ordinateur par la pensée (échecs en ligne, jeu vidéo).', 2024, 'reelle', 3, NULL, 1, 'Permettre aux personnes paralysées de contrôler un ordinateur ou un téléphone par la pensée.'),
-(15, 'IRM Iseult, la plus puissante au monde (11,7 teslas)', 'Le 2 avril 2024, le CEA dévoile les premières images de cerveau humain de l\'IRM Iseult (centre NeuroSpin) : champ de 11,7 teslas contre 1,5 à 3 teslas à l\'hôpital, résolution de 0,2 mm obtenue en 4 minutes environ.', 2024, 'reelle', 3, NULL, 1, 'Voir le cerveau vivant avec une précision jusqu\'à 10 fois plus grande, pour mieux comprendre et soigner Alzheimer, Parkinson et d\'autres maladies du cerveau.'),
-(16, 'Euro numérique en circulation', 'Projection fictive. La BCE met en circulation l\'euro numérique, monnaie publique émise par les banques centrales et utilisable sur téléphone, en complément des billets. Base réelle : pilote prévu mi-2027 et émission possible en 2029 si le règlement européen est adopté en 2026 ; coût de développement estimé à 1,3 milliard d\'euros.', 2029, 'fictive', 3, NULL, 3, 'Payer partout dans la zone euro (magasin, Internet, entre particuliers, même hors ligne) avec une monnaie publique numérique, en complément des espèces.'),
-(17, 'Réseau mobile 6G grand public', 'Projection fictive. Les premiers réseaux 6G ouvrent au grand public, avec la réactivité nécessaire à la réalité étendue et aux usines automatisées. Base réelle : cadre IMT-2030 de l\'UIT (décembre 2023) ; premières normes 3GPP attendues début 2029.', 2030, 'fictive', 4, NULL, 3, 'Connecter des milliards d\'objets (usines, véhicules, capteurs) avec un réseau plus rapide et plus réactif que la 5G.'),
-(18, 'Voiture électrique à batterie solide : 1 000 km et recharge en 10 minutes', 'Projection fictive. Les batteries « tout solide » équipent des voitures électriques de série : 1 000 km d\'autonomie et 80 % de charge en 10 minutes. Base réelle : Toyota vise une production en 2027-2028 (1 000 km, 80 % en 10 min ou moins) ; Samsung SDI vise une production de masse en 2027 (environ 965 km, recharge en 9 min, coût encore élevé).', 2030, 'fictive', 4, NULL, 2, 'Rouler 1 000 km et recharger en 10 minutes, pour lever les freins d\'autonomie et d\'attente de la voiture électrique.'),
-(19, 'Lunettes de réalité augmentée qui remplacent le smartphone', 'Projection fictive. Des lunettes légères affichent messages, itinéraires et assistant IA dans le champ de vision ; une partie des utilisateurs abandonne le smartphone. Base réelle : prototype Orion de Meta présenté en septembre 2024 (environ 10 000 dollars l\'unité, non commercialisé).', 2031, 'fictive', 5, NULL, 3, 'Avoir l\'information et l\'assistant IA devant les yeux, sans sortir son téléphone.'),
-(20, 'Taxis volants électriques en service régulier', 'Projection fictive. Des aéronefs électriques à décollage vertical transportent des passagers entre aéroports et centres-villes dans plusieurs métropoles, dont Paris. Base réelle : Joby prévoit ses premiers vols passagers à Dubaï en 2026, sans certification américaine à fin 2025 ; à Paris, Volocopter a renoncé aux vols pendant les JO 2024, faute de moteurs certifiés.', 2032, 'fictive', 3, NULL, 2, 'Traverser une grande ville ou rejoindre l\'aéroport en quelques minutes, au-dessus des embouteillages.'),
-(21, 'Ordinateur quantique tolérant aux erreurs', 'Projection fictive. Un ordinateur quantique corrige ses propres erreurs et exécute des calculs utiles hors de portée des supercalculateurs (chimie, matériaux). Base réelle : feuille de route IBM, Starling en 2029 (200 qubits logiques) puis Blue Jay en 2033 (2 000 qubits logiques).', 2033, 'fictive', 4, NULL, 3, 'Faire des calculs impossibles pour les supercalculateurs, par exemple simuler des molécules pour créer médicaments et matériaux.'),
-(22, 'Robot humanoïde d\'aide à domicile', 'Projection fictive. Un robot humanoïde autonome aide les personnes âgées chez elles : ménage, repas, rappels de médicaments, alerte en cas de chute. Base réelle : robot NEO de 1X, en précommande depuis octobre 2025 à 20 000 dollars (ou 430 euros par mois) et encore partiellement téléopéré.', 2034, 'fictive', 4, NULL, 3, 'Aider les personnes âgées à rester chez elles plus longtemps, en sécurité.'),
-(23, 'Thérapies CRISPR courantes contre les maladies génétiques', 'Projection fictive. Les thérapies par édition du génome CRISPR deviennent des traitements courants pour plusieurs maladies génétiques. Base réelle : Casgevy, premier médicament CRISPR, autorisé aux États-Unis le 8 décembre 2023 puis dans l\'UE le 9 février 2024 ; 28 patients drépanocytaires sur 29 sans crise douloureuse pendant au moins 12 mois.', 2035, 'fictive', 4, NULL, 1, 'Guérir une maladie génétique (drépanocytose, bêta-thalassémie) en un seul traitement au lieu de soins à vie.'),
-(24, 'Viande cultivée au prix de la viande d\'élevage', 'Projection fictive. La viande issue de cellules cultivées en bioréacteur atteint le même prix que la viande d\'élevage et entre dans les cantines. Base réelle : ventes autorisées à Singapour (décembre 2020) puis aux États-Unis (juin 2023).', 2036, 'fictive', 4, NULL, 5, 'Nourrir la population avec de la vraie viande, sans abattage et avec moins de terres et d\'émissions qu\'avec l\'élevage.'),
-(25, 'Implant cérébral qui rend la parole', 'Projection fictive. Un implant cérébral sans fil, posé en routine, transforme en voix les mots que la personne paralysée essaie de prononcer. Base réelle : UCSF (2023, Nature), près de 80 mots par minute avec un avatar parlant ; UC Davis (2024, New England Journal of Medicine), jusqu\'à 97 % de précision chez un patient atteint de SLA.', 2037, 'fictive', 3, NULL, 1, 'Redonner la parole aux personnes paralysées ou atteintes de SLA (maladie de Charcot).'),
-(26, 'Premier organe imprimé en 3D greffé', 'Projection fictive. Un rein bio-imprimé à partir des cellules du patient est greffé pour la première fois, sans traitement anti-rejet. Base réelle : programme PRINT de l\'agence américaine ARPA-H (lancé en mars 2024) pour imprimer reins, foies et cœurs ; selon l\'Inserm (2022), la bio-impression reste à ses débuts.', 2038, 'fictive', 3, NULL, 1, 'Réduire l\'attente de greffe : aux États-Unis, 120 000 personnes attendent un organe pour 45 000 greffes par an.'),
-(27, 'Première centrale à fusion reliée au réseau électrique', 'Projection fictive. Une centrale à fusion fournit pour la première fois de l\'électricité en continu au réseau. Base réelle : centrale ARC de Commonwealth Fusion Systems (400 MW, Virginie) annoncée pour le début des années 2030, Google ayant réservé 200 MW ; ITER prévoit ses premières réactions deutérium-tritium à partir de 2039.', 2040, 'fictive', 5, NULL, 2, 'Produire une électricité abondante sans CO2 (une centrale ARC alimenterait environ 150 000 foyers).'),
-(28, 'Première biosignature détectée sur une exoplanète', 'Projection fictive. Le télescope géant ELT (39 m, Chili) et son spectrographe ANDES repèrent dans l\'atmosphère d\'une planète proche un mélange de gaz difficile à expliquer sans vie. Base réelle : première lumière de l\'ELT prévue en mars 2029 ; ANDES (120 M€) conçu pour chercher des biosignatures.', 2042, 'fictive', 4, NULL, 4, 'Savoir si la vie existe ailleurs que sur Terre.'),
-(29, 'Premiers humains sur Mars', 'Projection fictive. Quatre astronautes se posent sur Mars après plusieurs mois de voyage et y séjournent quelques semaines. Base réelle : architecture « Moon to Mars » de la NASA ; Starship de SpaceX, premier vol non habité vers Mars annoncé pour fin 2026.', 2044, 'fictive', 5, NULL, 4, 'Explorer Mars sur place, y chercher des traces de vie passée et tester la vie humaine hors de la Terre.'),
-(30, 'Intelligence artificielle générale', 'Projection fictive. Une IA apprend n\'importe quelle tâche intellectuelle et égale l\'humain sur la plupart d\'entre elles, sous le contrôle d\'autorités de sûreté internationales. Base réelle : Google DeepMind juge une IA générale « plausible » d\'ici 2030 (avril 2025) ; OpenAI en a fait sa mission ; des experts jugent la notion trop floue pour être mesurée.', 2046, 'fictive', 5, NULL, 3, 'Accélérer la recherche sur les grands défis (diagnostic médical, médicaments, climat) avec une IA aussi capable que l\'humain sur la plupart des tâches intellectuelles.');
+(16, 'Euro numérique en circulation', 'Projection fictive. La BCE met en circulation l\'euro numérique, monnaie publique émise par les banques centrales et utilisable sur téléphone, en complément des billets. Base réelle : pilote prévu mi-2027 et émission possible en 2029 si le règlement européen est adopté en 2026 ; coût de développement estimé à 1,3 milliard d\'euros.', 2029, 'fictive', 3, NULL, 6, 'Payer partout dans la zone euro (magasin, Internet, entre particuliers, même hors ligne) avec une monnaie publique numérique, en complément des espèces.'),
+(17, 'Réseau mobile 6G grand public', 'Projection fictive. Les premiers réseaux 6G ouvrent au grand public, avec la réactivité nécessaire à la réalité étendue et aux usines automatisées. Base réelle : cadre IMT-2030 de l\'UIT (décembre 2023) ; premières normes 3GPP attendues début 2029.', 2030, 'fictive', 4, NULL, 5, 'Connecter des milliards d\'objets (usines, véhicules, capteurs) avec un réseau plus rapide et plus réactif que la 5G.'),
+(18, 'Voiture électrique à batterie solide : 1 000 km et recharge en 10 minutes', 'Projection fictive. Les batteries « tout solide » équipent des voitures électriques de série : 1 000 km d\'autonomie et 80 % de charge en 10 minutes. Base réelle : Toyota vise une production en 2027-2028 (1 000 km, 80 % en 10 min ou moins) ; Samsung SDI vise une production de masse en 2027 (environ 965 km, recharge en 9 min, coût encore élevé).', 2030, 'fictive', 4, NULL, 5, 'Rouler 1 000 km et recharger en 10 minutes, pour lever les freins d\'autonomie et d\'attente de la voiture électrique.'),
+(19, 'Lunettes de réalité augmentée qui remplacent le smartphone', 'Projection fictive. Des lunettes légères affichent messages, itinéraires et assistant IA dans le champ de vision ; une partie des utilisateurs abandonne le smartphone. Base réelle : prototype Orion de Meta présenté en septembre 2024 (environ 10 000 dollars l\'unité, non commercialisé).', 2031, 'fictive', 5, NULL, 5, 'Avoir l\'information et l\'assistant IA devant les yeux, sans sortir son téléphone.'),
+(20, 'Taxis volants électriques en service régulier', 'Projection fictive. Des aéronefs électriques à décollage vertical transportent des passagers entre aéroports et centres-villes dans plusieurs métropoles, dont Paris. Base réelle : Joby prévoit ses premiers vols passagers à Dubaï en 2026, sans certification américaine à fin 2025 ; à Paris, Volocopter a renoncé aux vols pendant les JO 2024, faute de moteurs certifiés.', 2032, 'fictive', 3, NULL, 5, 'Traverser une grande ville ou rejoindre l\'aéroport en quelques minutes, au-dessus des embouteillages.'),
+(21, 'Ordinateur quantique tolérant aux erreurs', 'Projection fictive. Un ordinateur quantique corrige ses propres erreurs et exécute des calculs utiles hors de portée des supercalculateurs (chimie, matériaux). Base réelle : feuille de route IBM, Starling en 2029 (200 qubits logiques) puis Blue Jay en 2033 (2 000 qubits logiques).', 2033, 'fictive', 4, NULL, 5, 'Faire des calculs impossibles pour les supercalculateurs, par exemple simuler des molécules pour créer médicaments et matériaux.'),
+(22, 'Robot humanoïde d\'aide à domicile', 'Projection fictive. Un robot humanoïde autonome aide les personnes âgées chez elles : ménage, repas, rappels de médicaments, alerte en cas de chute. Base réelle : robot NEO de 1X, en précommande depuis octobre 2025 à 20 000 dollars (ou 430 euros par mois) et encore partiellement téléopéré.', 2034, 'fictive', 4, NULL, 1, 'Aider les personnes âgées à rester chez elles plus longtemps, en sécurité.'),
+(23, 'Thérapies CRISPR courantes contre les maladies génétiques', 'Projection fictive. Les thérapies par édition du génome CRISPR deviennent des traitements courants pour plusieurs maladies génétiques. Base réelle : Casgevy, premier médicament CRISPR, autorisé aux États-Unis le 8 décembre 2023 puis dans l\'UE le 9 février 2024 ; 28 patients drépanocytaires sur 29 sans crise douloureuse pendant au moins 12 mois.', 2035, 'fictive', 4, NULL, 2, 'Guérir une maladie génétique (drépanocytose, bêta-thalassémie) en un seul traitement au lieu de soins à vie.'),
+(24, 'Viande cultivée au prix de la viande d\'élevage', 'Projection fictive. La viande issue de cellules cultivées en bioréacteur atteint le même prix que la viande d\'élevage et entre dans les cantines. Base réelle : ventes autorisées à Singapour (décembre 2020) puis aux États-Unis (juin 2023).', 2036, 'fictive', 4, NULL, 4, 'Nourrir la population avec de la vraie viande, sans abattage et avec moins de terres et d\'émissions qu\'avec l\'élevage.'),
+(25, 'Implant cérébral qui rend la parole', 'Projection fictive. Un implant cérébral sans fil, posé en routine, transforme en voix les mots que la personne paralysée essaie de prononcer. Base réelle : UCSF (2023, Nature), près de 80 mots par minute avec un avatar parlant ; UC Davis (2024, New England Journal of Medicine), jusqu\'à 97 % de précision chez un patient atteint de SLA.', 2037, 'fictive', 3, NULL, 2, 'Redonner la parole aux personnes paralysées ou atteintes de SLA (maladie de Charcot).'),
+(26, 'Premier organe imprimé en 3D greffé', 'Projection fictive. Un rein bio-imprimé à partir des cellules du patient est greffé pour la première fois, sans traitement anti-rejet. Base réelle : programme PRINT de l\'agence américaine ARPA-H (lancé en mars 2024) pour imprimer reins, foies et cœurs ; selon l\'Inserm (2022), la bio-impression reste à ses débuts.', 2038, 'fictive', 3, NULL, 2, 'Réduire l\'attente de greffe : aux États-Unis, 120 000 personnes attendent un organe pour 45 000 greffes par an.'),
+(27, 'Première centrale à fusion reliée au réseau électrique', 'Projection fictive. Une centrale à fusion fournit pour la première fois de l\'électricité en continu au réseau. Base réelle : centrale ARC de Commonwealth Fusion Systems (400 MW, Virginie) annoncée pour le début des années 2030, Google ayant réservé 200 MW ; ITER prévoit ses premières réactions deutérium-tritium à partir de 2039.', 2040, 'fictive', 5, NULL, 5, 'Produire une électricité abondante sans CO2 (une centrale ARC alimenterait environ 150 000 foyers).'),
+(28, 'Première biosignature détectée sur une exoplanète', 'Projection fictive. Le télescope géant ELT (39 m, Chili) et son spectrographe ANDES repèrent dans l\'atmosphère d\'une planète proche un mélange de gaz difficile à expliquer sans vie. Base réelle : première lumière de l\'ELT prévue en mars 2029 ; ANDES (120 M€) conçu pour chercher des biosignatures.', 2042, 'fictive', 4, NULL, 3, 'Savoir si la vie existe ailleurs que sur Terre.'),
+(29, 'Premiers humains sur Mars', 'Projection fictive. Quatre astronautes se posent sur Mars après plusieurs mois de voyage et y séjournent quelques semaines. Base réelle : architecture « Moon to Mars » de la NASA ; Starship de SpaceX, premier vol non habité vers Mars annoncé pour fin 2026.', 2044, 'fictive', 5, NULL, 3, 'Explorer Mars sur place, y chercher des traces de vie passée et tester la vie humaine hors de la Terre.'),
+(30, 'Intelligence artificielle générale', 'Projection fictive. Une IA apprend n\'importe quelle tâche intellectuelle et égale l\'humain sur la plupart d\'entre elles, sous le contrôle d\'autorités de sûreté internationales. Base réelle : Google DeepMind juge une IA générale « plausible » d\'ici 2030 (avril 2025) ; OpenAI en a fait sa mission ; des experts jugent la notion trop floue pour être mesurée.', 2046, 'fictive', 5, NULL, 1, 'Accélérer la recherche sur les grands défis (diagnostic médical, médicaments, climat) avec une IA aussi capable que l\'humain sur la plupart des tâches intellectuelles.');
+
+-- --------------------------------------------------------
+
+--
+-- Structure de la table `innovations`
+--
+
+DROP TABLE IF EXISTS `innovations`;
+CREATE TABLE IF NOT EXISTS `innovations` (
+  `id` int NOT NULL,
+  `titre` varchar(255) COLLATE utf8mb4_general_ci DEFAULT NULL,
+  `annee` int DEFAULT NULL,
+  `categorie` varchar(100) COLLATE utf8mb4_general_ci DEFAULT NULL,
+  `description` text COLLATE utf8mb4_general_ci,
+  `besoin` text COLLATE utf8mb4_general_ci,
+  `type` varchar(20) COLLATE utf8mb4_general_ci DEFAULT NULL,
+  `id_salle` int DEFAULT NULL,
+  `importance` int DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Déchargement des données de la table `innovations`
+--
+
+INSERT INTO `innovations` (`id`, `titre`, `annee`, `categorie`, `description`, `besoin`, `type`, `id_salle`, `importance`) VALUES
+(17, 'Réseau mobile 6G grand public', 2030, 'Télécommunications', 'Projection fictive. Les premiers réseaux 6G ouvrent au grand public, avec la réactivité nécessaire à la réalité étendue et aux usines automatisées. Base réelle : cadre IMT-2030 de l\'UIT (décembre 2023) ; premières normes 3GPP attendues début 2029.', 'Connecter des milliards d\'objets (usines, véhicules, capteurs) avec un réseau plus rapide et plus réactif que la 5G.', 'fictive', 5, 4),
+(18, 'Voiture électrique à batterie solide : 1 000 km et recharge en 10 minutes', 2030, 'Transports', 'Projection fictive. Les batteries « tout solide » équipent des voitures électriques de série : 1 000 km d\'autonomie et 80 % de charge en 10 minutes. Base réelle : Toyota vise une production en 2027-2028 (1 000 km, 80 % en 10 min ou moins) ; Samsung SDI vise une production de masse en 2027 (environ 965 km, recharge en 9 min, coût encore élevé).', 'Rouler 1 000 km et recharger en 10 minutes, pour lever les freins d\'autonomie et d\'attente de la voiture électrique.', 'fictive', 5, 4),
+(19, 'Lunettes de réalité augmentée qui remplacent le smartphone', 2031, 'Électronique grand public', 'Projection fictive. Des lunettes légères affichent messages, itinéraires et assistant IA dans le champ de vision ; une partie des utilisateurs abandonne le smartphone. Base réelle : prototype Orion de Meta présenté en septembre 2024 (environ 10 000 dollars l\'unité, non commercialisé).', 'Avoir l\'information et l\'assistant IA devant les yeux, sans sortir son téléphone.', 'fictive', 5, 5),
+(20, 'Taxis volants électriques en service régulier', 2032, 'Aéronautique', 'Projection fictive. Des aéronefs électriques à décollage vertical transportent des passagers entre aéroports et centres-villes dans plusieurs métropoles, dont Paris. Base réelle : Joby prévoit ses premiers vols passagers à Dubaï en 2026, sans certification américaine à fin 2025 ; à Paris, Volocopter a renoncé aux vols pendant les JO 2024, faute de moteurs certifiés.', 'Traverser une grande ville ou rejoindre l\'aéroport en quelques minutes, au-dessus des embouteillages.', 'fictive', 5, 3),
+(21, 'Ordinateur quantique tolérant aux erreurs', 2033, 'Informatique', 'Projection fictive. Un ordinateur quantique corrige ses propres erreurs et exécute des calculs utiles hors de portée des supercalculateurs (chimie, matériaux). Base réelle : feuille de route IBM, Starling en 2029 (200 qubits logiques) puis Blue Jay en 2033 (2 000 qubits logiques).', 'Faire des calculs impossibles pour les supercalculateurs, par exemple simuler des molécules pour créer médicaments et matériaux.', 'fictive', 5, 4),
+(22, 'Robot humanoïde d\'aide à domicile', 2034, 'Robotique', 'Projection fictive. Un robot humanoïde autonome aide les personnes âgées chez elles : ménage, repas, rappels de médicaments, alerte en cas de chute. Base réelle : robot NEO de 1X, en précommande depuis octobre 2025 à 20 000 dollars (ou 430 euros par mois) et encore partiellement téléopéré.', 'Aider les personnes âgées à rester chez elles plus longtemps, en sécurité.', 'fictive', 1, 4),
+(23, 'Thérapies CRISPR courantes contre les maladies génétiques', 2035, 'Biotechnologies', 'Projection fictive. Les thérapies par édition du génome CRISPR deviennent des traitements courants pour plusieurs maladies génétiques. Base réelle : Casgevy, premier médicament CRISPR, autorisé aux États-Unis le 8 décembre 2023 puis dans l\'UE le 9 février 2024 ; 28 patients drépanocytaires sur 29 sans crise douloureuse pendant au moins 12 mois.', 'Guérir une maladie génétique (drépanocytose, bêta-thalassémie) en un seul traitement au lieu de soins à vie.', 'fictive', 2, 4),
+(24, 'Viande cultivée au prix de la viande d\'élevage', 2036, 'Agriculture / Alimentation', 'Projection fictive. La viande issue de cellules cultivées en bioréacteur atteint le même prix que la viande d\'élevage et entre dans les cantines. Base réelle : ventes autorisées à Singapour (décembre 2020) puis aux États-Unis (juin 2023).', 'Nourrir la population avec de la vraie viande, sans abattage et avec moins de terres et d\'émissions qu\'avec l\'élevage.', 'fictive', 4, 4),
+(25, 'Implant cérébral qui rend la parole', 2037, 'Neurotechnologies', 'Projection fictive. Un implant cérébral sans fil, posé en routine, transforme en voix les mots que la personne paralysée essaie de prononcer. Base réelle : UCSF (2023, Nature), près de 80 mots par minute avec un avatar parlant ; UC Davis (2024, New England Journal of Medicine), jusqu\'à 97 % de précision chez un patient atteint de SLA.', 'Redonner la parole aux personnes paralysées ou atteintes de SLA (maladie de Charcot).', 'fictive', 2, 3),
+(26, 'Premier organe imprimé en 3D greffé', 2038, 'Santé', 'Projection fictive. Un rein bio-imprimé à partir des cellules du patient est greffé pour la première fois, sans traitement anti-rejet. Base réelle : programme PRINT de l\'agence américaine ARPA-H (lancé en mars 2024) pour imprimer reins, foies et cœurs ; selon l\'Inserm (2022), la bio-impression reste à ses débuts.', 'Réduire l\'attente de greffe : aux États-Unis, 120 000 personnes attendent un organe pour 45 000 greffes par an.', 'fictive', 2, 3),
+(27, 'Première centrale à fusion reliée au réseau électrique', 2040, 'Énergie', 'Projection fictive. Une centrale à fusion fournit pour la première fois de l\'électricité en continu au réseau. Base réelle : centrale ARC de Commonwealth Fusion Systems (400 MW, Virginie) annoncée pour le début des années 2030, Google ayant réservé 200 MW ; ITER prévoit ses premières réactions deutérium-tritium à partir de 2039.', 'Produire une électricité abondante sans CO2 (une centrale ARC alimenterait environ 150 000 foyers).', 'fictive', 5, 5),
+(28, 'Première biosignature détectée sur une exoplanète', 2042, 'Astronomie', 'Projection fictive. Le télescope géant ELT (39 m, Chili) et son spectrographe ANDES repèrent dans l\'atmosphère d\'une planète proche un mélange de gaz difficile à expliquer sans vie. Base réelle : première lumière de l\'ELT prévue en mars 2029 ; ANDES (120 M€) conçu pour chercher des biosignatures.', 'Savoir si la vie existe ailleurs que sur Terre.', 'fictive', 3, 4),
+(29, 'Premiers humains sur Mars', 2044, 'Espace', 'Projection fictive. Quatre astronautes se posent sur Mars après plusieurs mois de voyage et y séjournent quelques semaines. Base réelle : architecture « Moon to Mars » de la NASA ; Starship de SpaceX, premier vol non habité vers Mars annoncé pour fin 2026.', 'Explorer Mars sur place, y chercher des traces de vie passée et tester la vie humaine hors de la Terre.', 'fictive', 3, 5),
+(30, 'Intelligence artificielle générale', 2046, 'Intelligence artificielle', 'Projection fictive. Une IA apprend n\'importe quelle tâche intellectuelle et égale l\'humain sur la plupart d\'entre elles, sous le contrôle d\'autorités de sûreté internationales. Base réelle : Google DeepMind juge une IA générale « plausible » d\'ici 2030 (avril 2025) ; OpenAI en a fait sa mission ; des experts jugent la notion trop floue pour être mesurée.', 'Accélérer la recherche sur les grands défis (diagnostic médical, médicaments, climat) avec une IA aussi capable que l\'humain sur la plupart des tâches intellectuelles.', 'fictive', 1, 5);
 
 -- --------------------------------------------------------
 
@@ -105,9 +139,12 @@ INSERT INTO `innovation` (`id_innovation`, `titre`, `description`, `annee`, `typ
 -- Structure de la table `innovation_source`
 --
 
-CREATE TABLE `innovation_source` (
-  `id_innovation` int(10) UNSIGNED NOT NULL,
-  `id_source` int(10) UNSIGNED NOT NULL
+DROP TABLE IF EXISTS `innovation_source`;
+CREATE TABLE IF NOT EXISTS `innovation_source` (
+  `id_innovation` int UNSIGNED NOT NULL,
+  `id_source` int UNSIGNED NOT NULL,
+  PRIMARY KEY (`id_innovation`,`id_source`),
+  KEY `id_source` (`id_source`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -115,36 +152,6 @@ CREATE TABLE `innovation_source` (
 --
 
 INSERT INTO `innovation_source` (`id_innovation`, `id_source`) VALUES
-(1, 1),
-(1, 2),
-(2, 3),
-(2, 4),
-(3, 5),
-(3, 6),
-(4, 7),
-(4, 8),
-(5, 9),
-(5, 10),
-(6, 11),
-(6, 12),
-(7, 13),
-(7, 14),
-(8, 15),
-(8, 16),
-(9, 17),
-(9, 18),
-(10, 19),
-(10, 20),
-(11, 21),
-(11, 22),
-(12, 23),
-(12, 24),
-(13, 25),
-(13, 26),
-(14, 27),
-(14, 28),
-(15, 29),
-(15, 30),
 (16, 31),
 (16, 32),
 (17, 33),
@@ -182,13 +189,16 @@ INSERT INTO `innovation_source` (`id_innovation`, `id_source`) VALUES
 -- Structure de la table `media`
 --
 
-CREATE TABLE `media` (
-  `id_media` int(10) UNSIGNED NOT NULL,
-  `url_media` varchar(500) NOT NULL,
-  `type_media` enum('image','video','audio') NOT NULL DEFAULT 'image',
-  `texte_alternatif` varchar(255) DEFAULT NULL,
-  `id_innovation` int(10) UNSIGNED NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+DROP TABLE IF EXISTS `media`;
+CREATE TABLE IF NOT EXISTS `media` (
+  `id_media` int UNSIGNED NOT NULL AUTO_INCREMENT,
+  `url_media` varchar(500) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `type_media` enum('image','video','audio') COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'image',
+  `texte_alternatif` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `id_innovation` int UNSIGNED NOT NULL,
+  PRIMARY KEY (`id_media`),
+  KEY `id_innovation` (`id_innovation`)
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
 
@@ -196,13 +206,16 @@ CREATE TABLE `media` (
 -- Structure de la table `question`
 --
 
-CREATE TABLE `question` (
-  `id_question` int(10) UNSIGNED NOT NULL,
-  `enonce` text NOT NULL,
-  `explication` text DEFAULT NULL,
-  `difficulte` tinyint(3) UNSIGNED NOT NULL DEFAULT 1,
-  `id_domaine` int(10) UNSIGNED NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+DROP TABLE IF EXISTS `question`;
+CREATE TABLE IF NOT EXISTS `question` (
+  `id_question` int UNSIGNED NOT NULL AUTO_INCREMENT,
+  `enonce` text COLLATE utf8mb4_unicode_ci NOT NULL,
+  `explication` text COLLATE utf8mb4_unicode_ci,
+  `difficulte` tinyint UNSIGNED NOT NULL DEFAULT '1',
+  `id_domaine` int UNSIGNED NOT NULL,
+  PRIMARY KEY (`id_question`),
+  KEY `id_domaine` (`id_domaine`)
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Déchargement des données de la table `question`
@@ -220,12 +233,15 @@ INSERT INTO `question` (`id_question`, `enonce`, `explication`, `difficulte`, `i
 -- Structure de la table `reponse`
 --
 
-CREATE TABLE `reponse` (
-  `id_reponse` int(10) UNSIGNED NOT NULL,
-  `texte_reponse` varchar(255) NOT NULL,
-  `est_correcte` tinyint(1) NOT NULL DEFAULT 0,
-  `id_question` int(10) UNSIGNED NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+DROP TABLE IF EXISTS `reponse`;
+CREATE TABLE IF NOT EXISTS `reponse` (
+  `id_reponse` int UNSIGNED NOT NULL AUTO_INCREMENT,
+  `texte_reponse` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `est_correcte` tinyint(1) NOT NULL DEFAULT '0',
+  `id_question` int UNSIGNED NOT NULL,
+  PRIMARY KEY (`id_reponse`),
+  KEY `id_question` (`id_question`)
+) ENGINE=InnoDB AUTO_INCREMENT=13 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Déchargement des données de la table `reponse`
@@ -251,23 +267,28 @@ INSERT INTO `reponse` (`id_reponse`, `texte_reponse`, `est_correcte`, `id_questi
 -- Structure de la table `salle`
 --
 
-CREATE TABLE `salle` (
-  `id_salle` int(10) UNSIGNED NOT NULL,
-  `nom_salle` varchar(150) NOT NULL,
-  `description` text DEFAULT NULL,
-  `id_domaine` int(10) UNSIGNED NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+DROP TABLE IF EXISTS `salle`;
+CREATE TABLE IF NOT EXISTS `salle` (
+  `id_salle` int UNSIGNED NOT NULL AUTO_INCREMENT,
+  `nom_salle` varchar(150) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `description` text COLLATE utf8mb4_unicode_ci,
+  `id_domaine` int UNSIGNED NOT NULL,
+  PRIMARY KEY (`id_salle`),
+  KEY `id_domaine` (`id_domaine`)
+) ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Déchargement des données de la table `salle`
 --
 
 INSERT INTO `salle` (`id_salle`, `nom_salle`, `description`, `id_domaine`) VALUES
-(1, 'Salle des Soins', 'Les avancées médicales majeures', 1),
-(2, 'Salle des Énergies', 'Vers un monde décarboné', 2),
-(3, 'Salle de l\'Intelligence', 'L\'essor de l\'IA et du web', 3),
-(4, 'Salle des Étoiles', 'Conquête de l\'espace', 4),
-(5, 'Salle de la Planète', 'Protéger et restaurer la Terre', 5);
+(1, 'Intelligence artificielle', 'De l\'apprentissage profond aux modèles frugaux et photoniques de 2046.', 3),
+(2, 'Médecine et santé', 'CRISPR, vaccins à ARNm, médecine régénérative et longévité humaine.', 1),
+(3, 'Espace et exploration', 'Du télescope James Webb aux serres autonomes sur la Lune et Mars.', 4),
+(4, 'Environnement', 'Énergies propres, bio-cimentation marine et régénération des écosystèmes.', 5),
+(5, 'Sciences et technologies', 'Informatique quantique, nouveaux matériaux et énergie de fusion.', 6),
+(6, 'Société et humanité', 'Communs numériques, accessibilité universelle et innovations solidaires.', 7),
+(7, 'Hasard', 'Les grandes découvertes faites par accident.', 8);
 
 -- --------------------------------------------------------
 
@@ -275,13 +296,15 @@ INSERT INTO `salle` (`id_salle`, `nom_salle`, `description`, `id_domaine`) VALUE
 -- Structure de la table `source`
 --
 
-CREATE TABLE `source` (
-  `id_source` int(10) UNSIGNED NOT NULL,
-  `titre_source` varchar(255) NOT NULL,
-  `url_source` varchar(500) DEFAULT NULL,
-  `auteur` varchar(150) DEFAULT NULL,
-  `date_publication` date DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+DROP TABLE IF EXISTS `source`;
+CREATE TABLE IF NOT EXISTS `source` (
+  `id_source` int UNSIGNED NOT NULL AUTO_INCREMENT,
+  `titre_source` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `url_source` varchar(500) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `auteur` varchar(150) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `date_publication` date DEFAULT NULL,
+  PRIMARY KEY (`id_source`)
+) ENGINE=InnoDB AUTO_INCREMENT=61 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Déchargement des données de la table `source`
@@ -348,111 +371,6 @@ INSERT INTO `source` (`id_source`, `titre_source`, `url_source`, `auteur`, `date
 (58, 'Elon Musk promet un voyage vers Mars en 2026… mais son Starship est-il vraiment prêt ?', 'https://www.futura-sciences.com/sciences/actualites/astronautique-elon-musk-promet-voyage-vers-mars-2026-mais-son-starship-il-vraiment-pret-129787/', 'Futura-Sciences', '2026-01-05'),
 (59, 'Taking a responsible path to AGI', 'https://deepmind.google/discover/blog/taking-a-responsible-path-to-agi/', 'Google DeepMind', '2025-04-02'),
 (60, 'Google DeepMind 145-page paper predicts AGI will match human skills by 2030 — and warns of existential threats', 'https://fortune.com/2025/04/04/google-deeepmind-agi-ai-2030-risk-destroy-humanity/', 'Fortune (Beatrice Nolan)', '2025-04-04');
-
---
--- Index pour les tables déchargées
---
-
---
--- Index pour la table `domaine`
---
-ALTER TABLE `domaine`
-  ADD PRIMARY KEY (`id_domaine`),
-  ADD UNIQUE KEY `nom_domaine` (`nom_domaine`);
-
---
--- Index pour la table `innovation`
---
-ALTER TABLE `innovation`
-  ADD PRIMARY KEY (`id_innovation`),
-  ADD KEY `id_salle` (`id_salle`);
-
---
--- Index pour la table `innovation_source`
---
-ALTER TABLE `innovation_source`
-  ADD PRIMARY KEY (`id_innovation`,`id_source`),
-  ADD KEY `id_source` (`id_source`);
-
---
--- Index pour la table `media`
---
-ALTER TABLE `media`
-  ADD PRIMARY KEY (`id_media`),
-  ADD KEY `id_innovation` (`id_innovation`);
-
---
--- Index pour la table `question`
---
-ALTER TABLE `question`
-  ADD PRIMARY KEY (`id_question`),
-  ADD KEY `id_domaine` (`id_domaine`);
-
---
--- Index pour la table `reponse`
---
-ALTER TABLE `reponse`
-  ADD PRIMARY KEY (`id_reponse`),
-  ADD KEY `id_question` (`id_question`);
-
---
--- Index pour la table `salle`
---
-ALTER TABLE `salle`
-  ADD PRIMARY KEY (`id_salle`),
-  ADD KEY `id_domaine` (`id_domaine`);
-
---
--- Index pour la table `source`
---
-ALTER TABLE `source`
-  ADD PRIMARY KEY (`id_source`);
-
---
--- AUTO_INCREMENT pour les tables déchargées
---
-
---
--- AUTO_INCREMENT pour la table `domaine`
---
-ALTER TABLE `domaine`
-  MODIFY `id_domaine` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
-
---
--- AUTO_INCREMENT pour la table `innovation`
---
-ALTER TABLE `innovation`
-  MODIFY `id_innovation` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=31;
-
---
--- AUTO_INCREMENT pour la table `media`
---
-ALTER TABLE `media`
-  MODIFY `id_media` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
-
---
--- AUTO_INCREMENT pour la table `question`
---
-ALTER TABLE `question`
-  MODIFY `id_question` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
-
---
--- AUTO_INCREMENT pour la table `reponse`
---
-ALTER TABLE `reponse`
-  MODIFY `id_reponse` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
-
---
--- AUTO_INCREMENT pour la table `salle`
---
-ALTER TABLE `salle`
-  MODIFY `id_salle` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
-
---
--- AUTO_INCREMENT pour la table `source`
---
-ALTER TABLE `source`
-  MODIFY `id_source` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=61;
 
 --
 -- Contraintes pour les tables déchargées

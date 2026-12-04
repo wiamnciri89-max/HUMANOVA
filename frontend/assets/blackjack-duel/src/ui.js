@@ -15,7 +15,7 @@
 (function (BJ) {
   'use strict';
 
-  const CHIPS = [5, 10, 25, 100, 500, 1000];   // 500 et 1 000 se débloquent avec les trésors du musée
+  const CHIPS = [5, 10, 25, 100, 500, 1000];   // 500 et 1 000 se débloquent avec les souvenirs du musée
   const fmt = (n) => Number(n).toLocaleString('fr-FR');
   const ZONES = { main: 'Mise' };
   const AVATARS = ['🃏', '🎲', '🎰', '♠️', '🍀', '🎩'];
@@ -30,7 +30,7 @@
     {
       title: 'Votre mission',
       html: `<p class="bjc-intro-goal">Bienvenue dans la <b>Salle du Hasard</b> du Musée des réussites de l’Humanité.</p>
-        <p>De retour de 2046, vos souvenirs du futur s’effacent. Battez Victoria au blackjack pour <b>sauver les trésors du musée</b> :</p>
+        <p>De retour de 2046, vos souvenirs du futur s’effacent. Battez Victoria au blackjack pour <b>sauver vos souvenirs</b> :</p>
         <ul class="bjc-tiers">
           ${(BJ.TREASURES || []).map((t) => `<li><span>${t.icon}</span><b>${fmt(t.at)}</b></li>`).join('')}
         </ul>
@@ -289,21 +289,21 @@
         <footer class="bjc-hud">
           <p><span>Solde</span><strong data-ref="chips">0</strong></p>
           <p><span>Mise</span><strong data-ref="bet">0</strong></p>
-          <button type="button" class="bjc-museum" data-act="collection" data-ref="museum" aria-label="Vitrine des trésors du musée"></button>
+          <button type="button" class="bjc-museum" data-act="collection" data-ref="museum" aria-label="Vitrine des souvenirs du musée"></button>
         </footer>
 
-        <!-- Vitrine des trésors (collection) -->
+        <!-- Vitrine des souvenirs (collection) -->
         <div class="bjc-modal bjc-collection" data-ref="collection" role="dialog" aria-modal="true" aria-labelledby="bjc-col-title" hidden>
-          <h3 id="bjc-col-title">Trésors sauvés</h3>
-          <p class="bjc-small">Vos souvenirs de 2046 s’effacent : chaque palier de jetons sauve un trésor du musée.</p>
+          <h3 id="bjc-col-title">Souvenirs sauvés</h3>
+          <p class="bjc-small">Vos souvenirs de 2046 s’effacent : chaque palier de jetons sauve un souvenir du musée.</p>
           <ul class="bjc-col-list" data-ref="col-list"></ul>
           <button type="button" class="bjc-btn bjc-btn--gold" data-act="collection-close">Fermer</button>
         </div>
 
-        <!-- Un trésor vient d'être sauvé -->
+        <!-- Un souvenir vient d'être sauvé -->
         <div class="bjc-treasure" data-ref="treasure" role="dialog" aria-modal="true" aria-labelledby="bjc-tr-title" hidden>
           <div class="bjc-treasure-card">
-            <p class="bjc-intro-kicker" data-ref="tr-kicker">Trésor sauvé</p>
+            <p class="bjc-intro-kicker" data-ref="tr-kicker">Souvenir sauvé</p>
             <div class="bjc-vitrine" aria-hidden="true"><span data-ref="tr-icon"></span></div>
             <h3 id="bjc-tr-title" data-ref="tr-title"></h3>
             <p class="bjc-tr-year" data-ref="tr-year"></p>
@@ -488,7 +488,7 @@
 
     afterEvents(types) {
       if (types.includes('dealer-turn')) this.runDealer();
-      // Un trésor sauvé s'affiche après l'animation de gain.
+      // Un souvenir sauvé s'affiche après l'animation de gain.
       if (types.includes('treasure')) setTimeout(() => this.nextTreasure(), 2600);
       if (!this.tuto) return;
       const step = BJ.TUTORIAL_STEPS[this.tuto.index];
@@ -701,9 +701,9 @@
       if (text) el.textContent = text;
     }
 
-    /* ----------------------- Musée : paliers et trésors ----------------------- */
+    /* ----------------------- Musée : paliers et souvenirs ----------------------- */
 
-    /** Barre « Prochain trésor » en bas à droite + jetons débloqués. */
+    /** Barre « Prochain souvenir » en bas à droite + jetons débloqués. */
     renderMuseum(s) {
       const list = s.treasures;
       const next = list.find((t) => !t.unlocked);
@@ -713,11 +713,11 @@
       this.refs.museum.innerHTML =
         `<span class="bjc-museum-slots" aria-hidden="true">${list.map((t) =>
           `<i class="${t.unlocked ? 'on' : ''}">${t.unlocked ? t.icon : '🔒'}</i>`).join('')}</span>
-         <span class="bjc-museum-text">${next ? 'Prochain trésor : <b>' + fmt(next.at) + '</b>' : 'Collection complète !'}</span>
+         <span class="bjc-museum-text">${next ? 'Prochain souvenir : <b>' + fmt(next.at) + '</b>' : 'Collection complète !'}</span>
          <span class="bjc-museum-bar" aria-hidden="true"><i style="width:${Math.round(progress * 100)}%"></i></span>`;
-      this.refs.museum.setAttribute('aria-label', 'Vitrine du musée : ' + list.filter((t) => t.unlocked).length + ' trésors sur ' +
-        list.length + (next ? '. Prochain trésor à ' + next.at + ' jetons.' : '.'));
-      // Gros jetons : visibles seulement une fois le trésor qui les débloque sauvé.
+      this.refs.museum.setAttribute('aria-label', 'Vitrine du musée : ' + list.filter((t) => t.unlocked).length + ' souvenirs sur ' +
+        list.length + (next ? '. Prochain souvenir à ' + next.at + ' jetons.' : '.'));
+      // Gros jetons : visibles seulement une fois le souvenir qui les débloque sauvé.
       const unlockedChips = list.filter((t) => t.unlocked && t.chip).map((t) => t.chip);
       this.root.querySelectorAll('[data-chip]').forEach((el) => {
         const v = Number(el.dataset.chip);
@@ -731,17 +731,17 @@
       if (!open) return;
       r['col-list'].innerHTML = this.latest.treasures.map((t) => t.unlocked
         ? `<li class="on"><span class="bjc-col-icon">${t.icon}</span><div><b>${esc(t.title)}</b> <small>${esc(t.year)}</small><p>${esc(t.text)}</p></div></li>`
-        : `<li><span class="bjc-col-icon">🔒</span><div><b>Trésor mystère</b><p>Atteignez ${fmt(t.at)} jetons pour le sauver.</p></div></li>`).join('');
+        : `<li><span class="bjc-col-icon">🔒</span><div><b>Souvenir mystère</b><p>Atteignez ${fmt(t.at)} jetons pour le sauver.</p></div></li>`).join('');
       this.root.querySelector('[data-act="collection-close"]').focus();
     }
 
-    /** Affiche le prochain trésor sauvé (s'il y en a plusieurs d'un coup, l'un après l'autre). */
+    /** Affiche le prochain souvenir sauvé (s'il y en a plusieurs d'un coup, l'un après l'autre). */
     nextTreasure() {
       const r = this.refs;
       if (!r.treasure.hidden) return;
       const t = (this.treasureQueue || []).shift();
       if (!t) return;
-      r['tr-kicker'].textContent = t.finale ? 'Trésor ultime · ' + fmt(t.at) + ' jetons' : 'Trésor sauvé · ' + fmt(t.at) + ' jetons';
+      r['tr-kicker'].textContent = t.finale ? 'Souvenir ultime · ' + fmt(t.at) + ' jetons' : 'Souvenir sauvé · ' + fmt(t.at) + ' jetons';
       r['tr-icon'].textContent = t.icon;
       r['tr-title'].textContent = t.title;
       r['tr-year'].textContent = t.year;
@@ -755,7 +755,7 @@
       this.sound.play('jackpot');
       if (t.finale) { this.coinBurst(); this.setMood('happy'); this.say('Je démissionne. Je pars ouvrir un musée.'); }
       else this.say('Bravo ! Vous avez sauvé ' + t.title.charAt(0).toLowerCase() + t.title.slice(1) + '.');
-      this.announce('Trésor sauvé : ' + t.title + ', ' + t.year + '. ' + t.text + ' ' + (t.finale || '') + ' ' + r['tr-bonus'].textContent);
+      this.announce('Souvenir sauvé : ' + t.title + ', ' + t.year + '. ' + t.text + ' ' + (t.finale || '') + ' ' + r['tr-bonus'].textContent);
       setTimeout(() => this.root.querySelector('[data-act="treasure-close"]').focus(), 60);
     }
 

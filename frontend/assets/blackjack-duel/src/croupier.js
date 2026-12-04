@@ -5,11 +5,11 @@
  *  1. PARLER COMME UNE VRAIE CROUPIÈRE : elle annonce les cartes, les totaux,
  *     demande « Carte ? », annonce « Blackjack », « Vous sautez », « La banque gagne »...
  *  2. RÉGLER LA DIFFICULTÉ selon les jetons du joueur (voir DIFFICULTY) :
- *     au début, elle s'arrête tôt (à 13) et le joueur est très avantagé ;
+ *     au début, elle s'arrête très tôt (à 12) et le joueur est très avantagé ;
  *     plus il s'enrichit, plus elle tire loin ; à partir de 5 000 jetons,
  *     ce sont les vraies règles du casino (elle s'arrête à 17) et la banque reprend l'avantage.
  *     Gain moyen du joueur par manche, mesuré par simulation (en % de la mise) :
- *     arrêt à 13 → +15 %, 14 → +10 %, 15 → +6 %, 16 → +1,5 %, 17 → -1,7 %.
+ *     arrêt à 12 → +23 %, 13 → +16 %, 14 → +10 %, 16 → +1,5 %, 17 → -1,7 %.
  */
 (function (BJ) {
   'use strict';
@@ -30,7 +30,7 @@
   }
 
   /** [à partir de N jetons, la banque s'arrête à] : la table durcit au fil des paliers. */
-  const DIFFICULTY = [[0, 13], [1000, 14], [2000, 15], [3500, 16], [5000, 17]];
+  const DIFFICULTY = [[0, 12], [1000, 13], [2000, 14], [3500, 16], [5000, 17]];
 
   class Croupier {
     constructor() {
@@ -44,7 +44,7 @@
       return level;
     }
 
-    /** Total à partir duquel elle s'arrête : 13 au début, 17 (règle casino) dès 5 000 jetons. */
+    /** Total à partir duquel elle s'arrête : 12 au début, 17 (règle casino) dès 5 000 jetons. */
     standOn(chips) {
       return DIFFICULTY[this.level(chips) - 1][1];
     }
