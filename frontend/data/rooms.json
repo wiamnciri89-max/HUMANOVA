@@ -58,5 +58,15 @@
     "colorName": "Orange",
     "summary": "Communs numériques, accessibilité universelle et innovations solidaires.",
     "panoramaImage": "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1600&q=80"
+  },
+  {
+    "id": "salle-07",
+    "number": "Salle 07",
+    "name": "Hasard",
+    "category": "Hasard",
+    "color": "#ff2a85",
+    "colorName": "Magenta",
+    "summary": "Les grandes découvertes faites par accident. Jouez contre Victoria pour restaurer les souvenirs effacés.",
+    "link": "museum.html#hasard"
   }
 ]

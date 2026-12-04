@@ -64,11 +64,11 @@
         <div id="selected-banner-info" aria-live="polite" style="padding-bottom:1rem; margin-bottom:1rem; border-bottom:1px solid rgba(255,255,255,0.15);">
           <h2 style="font-size:1.15rem;">Choisissez une bannière</h2>
           <p style="font-size:0.9rem; color:var(--color-text-muted); margin-top:0.35rem;">
-            Cliquez sur l'un des 6 étendards verticaux autour de la Terre ou choisissez dans la liste ci-dessous.
+            Cliquez sur l'un des 7 étendards verticaux autour de la Terre ou choisissez dans la liste ci-dessous.
           </p>
         </div>
 
-        <h3 style="font-size:0.95rem; margin-bottom:0.65rem;">Liste des 6 salles (Alternative 2D)</h3>
+        <h3 style="font-size:0.95rem; margin-bottom:0.65rem;">Liste des 7 salles (Alternative 2D)</h3>
         <ul id="fallback-rooms" style="list-style:none; display:flex; flex-direction:column; gap:0.5rem;"></ul>
       </aside>
     </div>
@@ -108,7 +108,7 @@
           <p style="font-size:0.9rem; color:var(--color-text-muted); margin-bottom:1rem;">${room.summary}</p>
           <div style="display:flex; flex-direction:column; gap:0.5rem;">
             <a href="collections.html?category=${encodeURIComponent(room.category)}" class="btn btn--primary" style="padding:0.55rem 1rem; font-size:0.88rem;">Explorer les œuvres</a>
-            <a href="museum.html" class="btn btn--neon" style="padding:0.5rem 1rem; font-size:0.85rem;">Ouvrir en vue 360°</a>
+            <a href="${room.link || 'museum.html'}" class="btn btn--neon" style="padding:0.5rem 1rem; font-size:0.85rem;">${room.link ? 'Entrer et jouer avec Victoria' : 'Ouvrir en vue 360°'}</a>
           </div>
         `;
       }
@@ -175,7 +175,7 @@
       orbitRing.rotation.x = Math.PI / 2.6;
       scene.add(orbitRing);
 
-      // 6 Bannières verticales suspendues en cercle autour du globe (Image 6)
+      // 7 Bannières verticales suspendues en cercle autour du globe (Image 6)
       const bannerMeshes = [];
       const radius = 7.2;
 

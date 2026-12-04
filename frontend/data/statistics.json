@@ -3,7 +3,7 @@
     { "label": "Innovations exposées", "value": "10", "detail": "Couvrant 40 ans (2006–2046)" },
     { "label": "Faits historiques avérés", "value": "50%", "detail": "Période 2006–2026 sourcée" },
     { "label": "Scénarios prospectifs", "value": "50%", "detail": "Projections 2027–2046" },
-    { "label": "Salles thématiques", "value": "6", "detail": "Accessibles en 2D et 3D" }
+    { "label": "Salles thématiques", "value": "7", "detail": "Accessibles en 2D et 3D" }
   ],
   "byDecade": [
     { "label": "2006–2015", "real": 2, "fiction": 0 },

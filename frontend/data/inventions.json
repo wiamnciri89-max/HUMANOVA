@@ -141,5 +141,20 @@
     "featured": true,
     "image": "https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?auto=format&fit=crop&w=900&q=80",
     "sources": []
+  },
+  {
+    "id": 12,
+    "title": "Des chenilles qui mangent le plastique",
+    "year": 2017,
+    "category": "Hasard",
+    "description": "En nettoyant ses ruches, une chercheuse découvre par hasard que des larves de fausse teigne percent les sacs plastique.",
+    "historicalContext": "En 2017, Federica Bertocchini, chercheuse et apicultrice amateur, retire des larves de fausse teigne de ses ruches et les met dans un sac plastique. Quelques minutes plus tard, le sac est plein de trous : ces larves savent dégrader le polyéthylène, le plastique des sacs de courses.",
+    "importance": "Une découverte faite par accident qui ouvre une piste biologique pour dégrader les déchets plastiques. Les autres découvertes de la Salle du Hasard se débloquent à la table de Victoria.",
+    "type": "real",
+    "featured": false,
+    "image": "assets/img/hasard-chenilles.svg",
+    "sources": [
+      "https://www.cam.ac.uk/research/news/caterpillar-found-to-eat-shopping-bags-suggesting-biodegradable-solution-to-plastic-pollution"
+    ]
   }
 ]
