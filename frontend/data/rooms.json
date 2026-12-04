@@ -1,44 +1,62 @@
 [
   {
-    "id": "climat-energie",
-    "name": "Salle 1 — Climat & Énergies Propres",
-    "theme": "Transition énergétique et régénération des écosystèmes",
-    "summary": "Des premières fermes solaires flottantes aux réacteurs à fusion compacts de 2042.",
-    "color": "#10b981"
+    "id": "salle-01",
+    "number": "Salle 01",
+    "name": "Intelligence artificielle",
+    "category": "Intelligence artificielle",
+    "color": "#a855f7",
+    "colorName": "Violet",
+    "summary": "De l'apprentissage profond aux modèles frugaux et photoniques de 2046.",
+    "panoramaImage": "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=1600&q=80"
   },
   {
-    "id": "sante-biotech",
-    "name": "Salle 2 — Santé & Biotechnologies",
-    "theme": "Médecine de précision, vaccins ARN et longévité",
-    "summary": "L'essor des thérapies géniques CRISPR et des organes bio-imprimés sur mesure.",
-    "color": "#ef4444"
+    "id": "salle-02",
+    "number": "Salle 02",
+    "name": "Médecine et santé",
+    "category": "Médecine et santé",
+    "color": "#3b82f6",
+    "colorName": "Bleu",
+    "summary": "CRISPR, vaccins à ARNm, médecine régénérative et longévité humaine.",
+    "panoramaImage": "https://images.unsplash.com/photo-1576086213369-97a306d36557?auto=format&fit=crop&w=1600&q=80"
   },
   {
-    "id": "numerique-ia",
-    "name": "Salle 3 — Numérique, IA & Communs",
-    "theme": "Intelligence artificielle frugale, logiciels libres et quantique",
-    "summary": "Comment l'informatique est passée de la course à la puissance aux modèles sobres et ouverts.",
-    "color": "#3b82f6"
+    "id": "salle-03",
+    "number": "Salle 03",
+    "name": "Espace et exploration",
+    "category": "Espace et exploration",
+    "color": "#6366f1",
+    "colorName": "Indigo",
+    "summary": "Du télescope James Webb aux serres autonomes sur la Lune et Mars.",
+    "panoramaImage": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1600&q=80"
   },
   {
-    "id": "espace-exploration",
-    "name": "Salle 4 — Espace & Nouveaux Horizons",
-    "theme": "Observation de la Terre, télescopes spatiaux et bases lunaires",
-    "summary": "Du télescope James Webb aux premiers habitats autonomes sur la Lune.",
-    "color": "#8b5cf6"
+    "id": "salle-04",
+    "number": "Salle 04",
+    "name": "Environnement",
+    "category": "Environnement",
+    "color": "#10b981",
+    "colorName": "Vert",
+    "summary": "Énergies propres, bio-cimentation marine et régénération des écosystèmes.",
+    "panoramaImage": "https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?auto=format&fit=crop&w=1600&q=80"
   },
   {
-    "id": "societe-solidarite",
-    "name": "Salle 5 — Société, Low-Tech & Solidarité",
-    "theme": "Innovations sociales, accessibilité universelle et résilience",
-    "summary": "Les inventions citoyennes et low-tech qui ont amélioré le quotidien du plus grand nombre.",
-    "color": "#f59e0b"
+    "id": "salle-05",
+    "number": "Salle 05",
+    "name": "Sciences et technologies",
+    "category": "Sciences et technologies",
+    "color": "#06b6d4",
+    "colorName": "Cyan",
+    "summary": "Informatique quantique, nouveaux matériaux et énergie de fusion.",
+    "panoramaImage": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1600&q=80"
   },
   {
-    "id": "insolite-lepine",
-    "name": "Salle 6 — Laboratoire des Idées Folles",
-    "theme": "Hasards heureux, concours Lépine et prototypes audacieux",
-    "summary": "Ces trouvailles jugées impossibles ou excentriques qui ont fini par changer la donne.",
-    "color": "#ec4899"
+    "id": "salle-06",
+    "number": "Salle 06",
+    "name": "Société et humanité",
+    "category": "Société et humanité",
+    "color": "#f97316",
+    "colorName": "Orange",
+    "summary": "Communs numériques, accessibilité universelle et innovations solidaires.",
+    "panoramaImage": "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1600&q=80"
   }
 ]

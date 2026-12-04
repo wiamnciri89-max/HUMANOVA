@@ -1,0 +1,37 @@
+:root {
+  /* Base sombre inspirée des Images 1, 2 et 5 */
+  --color-bg: #070913;
+  --color-surface: rgba(22, 26, 45, 0.76);
+  --color-surface-alt: rgba(34, 40, 68, 0.88);
+  --color-primary: #ffffff;
+  --color-accent: #00f0ff;         /* Cyan néon (Image 1 & 4) */
+  --color-neon-pink: #ff2a85;      /* Magenta néon (Image 1 & 5) */
+  --color-neon-purple: #a855f7;    /* Violet néon (Image 2 & 5) */
+  --color-neon-orange: #ff7b00;    /* Orange néon (Image 1) */
+  --color-text: #f1f5f9;
+  --color-text-muted: #94a3b8;
+  --color-border: rgba(255, 255, 255, 0.22);
+
+  /* Distinction éditoriale Réel vs Prospectif */
+  --color-real-bg: rgba(16, 185, 129, 0.16);
+  --color-real-text: #34d399;
+  --color-real-border: rgba(52, 211, 153, 0.55);
+
+  --color-fiction-bg: rgba(168, 85, 247, 0.2);
+  --color-fiction-text: #e9d5ff;
+  --color-fiction-border: rgba(216, 180, 254, 0.65);
+
+  /* Typographie */
+  --font-sans: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+  --font-display: 'Georgia', 'Times New Roman', serif; /* Sérif éditorial puissant comme Image 1 */
+
+  /* Espacements */
+  --container-max: 1240px;
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 1rem;
+  --spacing-md: 1.5rem;
+  --spacing-lg: 2.5rem;
+  --spacing-xl: 4.5rem;
+  --radius-sm: 10px;
+  --radius-md: 18px;
+}
