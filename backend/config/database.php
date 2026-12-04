@@ -6,7 +6,7 @@ function getPDO(): PDO
     $host   = 'localhost';
     $dbname = 'humanova';
     $user   = 'root';
-    $pass   = '';   // vide par défaut sur XAMPP/WAMP, à adapter sinon
+    $pass   = ''; 
 
     $dsn = "mysql:host=$host;dbname=$dbname;charset=utf8mb4";
 
