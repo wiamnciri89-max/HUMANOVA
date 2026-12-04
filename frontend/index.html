@@ -30,7 +30,7 @@
   </header>
 
   <main>
-    <!-- 1. HERO SECTION STYLE IMAGE 1 -->
+    <!-- 1. HERO SECTION -->
     <section class="hero-neon">
       <div class="container hero-neon__grid">
         <div>
@@ -65,14 +65,14 @@
       </div>
     </section>
 
-    <!-- Présentation du Copilote Responsable sur la page d'accueil -->
+    <!-- Présentation du Copilote Responsable -->
     <section class="container reveal" style="margin-top: var(--spacing-lg);">
       <div class="card-glass" style="border-left: 4px solid var(--color-accent); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.25rem;">
         <div style="max-width: 68ch;">
           <span class="badge badge--real" style="margin-bottom: 0.4rem;">✦ IA RESPONSABLE & SOBRIÉTÉ</span>
           <h2 style="font-size: 1.3rem; margin-bottom: 0.35rem;">Un Guide-Conservateur IA à votre service</h2>
           <p style="color: var(--color-text-muted); font-size: 0.95rem;">
-            Besoin d'aide pour explorer 20 ans d'innovations (2026–2046) ? Notre copilote spécialisé vous oriente dans les 7 salles, vérifie si une invention repose sur une base réelle ou prospective, et fonctionne même sans connexion IA grâce à son mode dégradé local.
+            Besoin d'aide pour explorer 20 ans d'innovations (2026–2046) ? Notre copilote spécialisé vous oriente dans les 7 salles, vérifie si une invention est réelle ou prospective, et fonctionne même sans connexion IA grâce à son mode dégradé local.
           </p>
         </div>
         <div style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
@@ -92,10 +92,10 @@
         <div>
           <h2 style="font-size: 1.2rem; margin-bottom: 0.35rem;">Un musée qui imagine son futur en fonction de sa mémoire</h2>
           <p style="color: var(--color-text-muted); font-size: 0.95rem;">
-            Chaque œuvre exposée est présentée dans le catalogue avec son horizon temporel, ses bases scientifiques actuelles (2026) et sa thématique.
+            Chaque œuvre exposée est présentée dans le catalogue, avec sa date de création, son inventeur et sa catégorie.
           </p>
           <p style="color: var(--color-text-muted); font-size: 0.95rem;">
-            Les inventions prospectives sont clairement identifiées pour distinguer le réel documenté du spéculatif.
+            Les inventions prospectives sont clairement identifiées pour distinguer le réel du spéculatif.
           </p>
         </div>
         <div style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
@@ -184,101 +184,21 @@
 
   <script src="assets/js/navigation.js"></script>
   <script type="module">
-    import { getAllInventions } from './assets/js/services/inventionService.js';
-    import { getRooms, getStatistics } from './assets/js/services/statisticsService.js';
+    import { getAllInventions } from './assets/js/services/inventionService.js?v=3';
 
-    // Banque d'images libres de droits (Unsplash) associée par domaine pour garantir un visuel réel en ligne
-    const onlineImagesByCategory = {
-      'Santé': 'https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=800&q=80',
-      'Énergie': 'https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=800&q=80',
-      'Numérique': 'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=800&q=80',
-      'Espace': 'https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?auto=format&fit=crop&w=800&q=80',
-      'Environnement': 'https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=800&q=80',
-      'Sciences et technologies': 'https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=800&q=80',
-      'Société et humanité': 'https://images.unsplash.com/photo-1639762681485-074b7f938ba0?auto=format&fit=crop&w=800&q=80',
-      'Hasard': 'https://images.unsplash.com/photo-1507413245164-6160d8298b31?auto=format&fit=crop&w=800&q=80'
-    };
-
-    function resolveOnlineImage(item) {
-      if (item.image && item.image.startsWith('http')) {
-        return item.image;
-      }
-      return onlineImagesByCategory[item.category] || 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80';
-    }
+    const DEFAULT_ROOMS = [
+      { number: 'Salle 01', colorName: 'Bleu', color: '#457B9D', name: 'IA & Numérique', category: 'Numérique', summary: 'Robots autonomes, intelligence artificielle générale et interfaces homme-machine.' },
+      { number: 'Salle 02', colorName: 'Rouge', color: '#E63946', name: 'Santé & Biotechnologies', category: 'Santé', summary: 'Édition génomique CRISPR, implants cérébraux et organes bio-imprimés en 3D.' },
+      { number: 'Salle 03', colorName: 'Violet', color: '#6A4C93', name: 'Exploration Spatiale', category: 'Espace', summary: 'Détection de biosignatures sur les exoplanètes et premiers humains sur Mars.' },
+      { number: 'Salle 04', colorName: 'Vert', color: '#2A9D8F', name: 'Environnement & Climat', category: 'Environnement', summary: 'Agriculture cellulaire, transition écologique et préservation des ressources.' },
+      { number: 'Salle 05', colorName: 'Cyan', color: '#06b6d4', name: 'Sciences & Technologies', category: 'Sciences et technologies', summary: 'Fusion nucléaire, informatique quantique, réseaux 6G et mobilité électrique.' },
+      { number: 'Salle 06', colorName: 'Orange', color: '#f97316', name: 'Société & Humanité', category: 'Société et humanité', summary: 'Euro numérique, nouveaux usages citoyens et transformations sociales.' },
+      { number: 'Salle 07', colorName: 'Rose Néon', color: '#ff2a85', name: 'Archives du Hasard', category: 'Hasard', summary: 'Sérendipité scientifique et découvertes imprévues ayant changé le cours de l’histoire.' }
+    ];
 
     document.addEventListener('DOMContentLoaded', async () => {
-      const [inventions, rooms, stats] = await Promise.all([
-        getAllInventions(),
-        getRooms(),
-        getStatistics()
-      ]);
-
-      // 1. Timeline verticale moitié image / moitié texte (2026 -> 2046)
-      const timelineItems = [...inventions].sort((a, b) => a.year - b.year).filter((_, idx) => idx % 2 === 0);
-      const timelineEl = document.getElementById('vertical-timeline');
-      timelineEl.innerHTML = timelineItems.map(item => `
-        <article class="timeline-item reveal">
-          <div class="timeline-item__dot" aria-hidden="true"></div>
-          <div class="timeline-item__media">
-            <img src="${resolveOnlineImage(item)}" alt="${item.title}" loading="lazy">
-          </div>
-          <div class="timeline-item__content">
-            <span class="timeline-item__year">${item.year}</span>
-            <div style="margin-bottom: 0.6rem;">
-              <span class="badge badge--${item.type}">${item.type === 'real' ? '✓ Fait avéré' : '✦ Projection 2026–2046'}</span>
-              <span style="font-size: 0.85rem; color: var(--color-text-muted); margin-left: 0.5rem;">${item.category}</span>
-            </div>
-            <h3 style="font-size: 1.3rem; margin-bottom: 0.5rem; color: #fff;">${item.title}</h3>
-            <p style="color: var(--color-text-muted); margin-bottom: 1rem;">${item.description}</p>
-            <a href="invention.html?id=${item.id}" class="btn btn--neon" style="padding: 0.5rem 1.1rem; font-size: 0.85rem;">Lire l'histoire →</a>
-          </div>
-        </article>
-      `).join('');
-
-      // 2. Expositions vedettes (priorité aux plus importantes ou aux 3 premières)
-      const featuredPool = inventions.filter(i => i.featured || i.importance >= 5);
-      const featured = (featuredPool.length ? featuredPool : inventions).slice(0, 3);
-      document.getElementById('featured-grid').innerHTML = featured.map(item => `
-        <article class="card-glass" style="display: flex; flex-direction: column; justify-content: space-between;">
-          <div>
-            <img src="${resolveOnlineImage(item)}" alt="${item.title}" loading="lazy" style="width:100%; height:180px; object-fit:cover; border-radius:10px; margin-bottom:1rem;">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
-              <span class="badge badge--${item.type}">${item.type === 'real' ? 'Réel' : 'Prospectif'}</span>
-              <strong style="color: var(--color-accent);">${item.year}</strong>
-            </div>
-            <h3 style="font-size: 1.15rem; margin-bottom: 0.5rem; color:#fff;">${item.title}</h3>
-            <p style="color: var(--color-text-muted); font-size: 0.92rem; margin-bottom: 1rem;">${item.description}</p>
-          </div>
-          <a href="invention.html?id=${item.id}" class="btn btn--ghost" style="width: 100%;">Découvrir la fiche</a>
-        </article>
-      `).join('');
-
-      // 3. Catégories (7 Salles)
-      document.getElementById('categories-grid').innerHTML = rooms.map((room, index) => {
-        const roomCategory = room.category || room.theme || room.name;
-        const roomNum = room.number || `Salle 0${index + 1}`;
-        const roomLabel = room.colorName || room.theme || 'Galerie';
-        return `
-          <a href="${room.link || `collections.html?category=${encodeURIComponent(roomCategory)}`}" class="card-glass" style="text-decoration:none; border-left: 4px solid ${room.color};">
-            <span style="font-size: 0.78rem; font-weight: 800; color: ${room.color}; text-transform: uppercase; letter-spacing: 0.1em;">
-              ${roomNum} • ${roomLabel}
-            </span>
-            <h3 style="color: #fff; font-size: 1.2rem; margin: 0.35rem 0;">${room.name}</h3>
-            <p style="color: var(--color-text-muted); font-size: 0.9rem;">${room.summary}</p>
-          </a>
-        `;
-      }).join('');
-
-      // 4. Statistics preview
-      document.getElementById('home-kpis').innerHTML = stats.kpis.map(kpi => `
-        <div class="card-glass" style="text-align: center;">
-          <p style="font-size: 2.3rem; font-weight: 900; color: var(--color-accent);">${kpi.value}</p>
-          <p style="font-weight: 700; color: #fff;">${kpi.label}</p>
-          <p style="font-size: 0.82rem; color: var(--color-text-muted);">${kpi.detail}</p>
-        </div>
-      `).join('');
-
-      // 5. Animation d'apparition au scroll (IntersectionObserver)
+      // Toujours activer les animations reveal dès le départ
+      const revealEls = document.querySelectorAll('.reveal');
       const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
           if (entry.isIntersecting) {
@@ -286,9 +206,97 @@
             observer.unobserve(entry.target);
           }
         });
-      }, { threshold: 0.12 });
+      }, { threshold: 0.05 });
+      revealEls.forEach(el => observer.observe(el));
 
-      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+      let inventions = [];
+      try {
+        inventions = await getAllInventions();
+      } catch (err) {
+        console.error('Erreur chargement inventions:', err);
+      }
+
+      // 1. Timeline verticale moitié image / moitié texte (2026 -> 2046)
+      const timelineItems = [...inventions].sort((a, b) => a.year - b.year).filter((_, idx) => idx % 2 === 0);
+      const timelineEl = document.getElementById('vertical-timeline');
+      if (timelineEl) {
+        timelineEl.innerHTML = timelineItems.map(item => `
+          <article class="timeline-item reveal is-visible">
+            <div class="timeline-item__dot" aria-hidden="true"></div>
+            <div class="timeline-item__media">
+              <img src="${item.image}" alt="${item.title}" loading="lazy"
+                   data-fallback="${item.fallbackImage || ''}"
+                   onerror="if (this.dataset.fallback && this.src !== this.dataset.fallback) { this.src = this.dataset.fallback; }">
+            </div>
+            <div class="timeline-item__content">
+              <span class="timeline-item__year">${item.year}</span>
+              <div style="margin-bottom: 0.6rem;">
+                <span class="badge badge--${item.type}">${item.type === 'real' ? '✓ Fait avéré' : '✦ Projection 2046'}</span>
+                <span style="font-size: 0.85rem; color: var(--color-text-muted); margin-left: 0.5rem;">${item.category}</span>
+              </div>
+              <h3 style="font-size: 1.3rem; margin-bottom: 0.5rem; color: #fff;">${item.title}</h3>
+              <p style="color: var(--color-text-muted); margin-bottom: 1rem;">${item.description}</p>
+              <a href="invention.html?id=${item.id}" class="btn btn--neon" style="padding: 0.5rem 1.1rem; font-size: 0.85rem;">Lire l'histoire →</a>
+            </div>
+          </article>
+        `).join('');
+      }
+
+      // 2. Expositions vedettes
+      const featuredList = inventions.filter(i => i.featured);
+      const featured = (featuredList.length ? featuredList : inventions).slice(0, 3);
+      const featuredGrid = document.getElementById('featured-grid');
+      if (featuredGrid) {
+        featuredGrid.innerHTML = featured.map(item => `
+          <article class="card-glass" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+              <img src="${item.image}" alt="${item.title}" loading="lazy"
+                   data-fallback="${item.fallbackImage || ''}"
+                   onerror="if (this.dataset.fallback && this.src !== this.dataset.fallback) { this.src = this.dataset.fallback; }"
+                   style="width:100%; height:180px; object-fit:cover; border-radius:10px; margin-bottom:1rem;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+                <span class="badge badge--${item.type}">${item.type === 'real' ? 'Réel' : 'Prospectif'}</span>
+                <strong style="color: var(--color-accent);">${item.year}</strong>
+              </div>
+              <h3 style="font-size: 1.15rem; margin-bottom: 0.5rem; color:#fff;">${item.title}</h3>
+              <p style="color: var(--color-text-muted); font-size: 0.92rem; margin-bottom: 1rem;">${item.description}</p>
+            </div>
+            <a href="invention.html?id=${item.id}" class="btn btn--ghost" style="width: 100%;">Découvrir la fiche</a>
+          </article>
+        `).join('');
+      }
+
+      // 3. Catégories (7 Salles)
+      const categoriesGrid = document.getElementById('categories-grid');
+      if (categoriesGrid) {
+        categoriesGrid.innerHTML = DEFAULT_ROOMS.map(room => `
+          <a href="${room.link || `collections.html?category=${encodeURIComponent(room.category)}`}" class="card-glass" style="text-decoration:none; border-left: 4px solid ${room.color};">
+            <span style="font-size: 0.78rem; font-weight: 800; color: ${room.color}; text-transform: uppercase; letter-spacing: 0.1em;">
+              ${room.number} • ${room.colorName}
+            </span>
+            <h3 style="color: #fff; font-size: 1.2rem; margin: 0.35rem 0;">${room.name}</h3>
+            <p style="color: var(--color-text-muted); font-size: 0.9rem;">${room.summary}</p>
+          </a>
+        `).join('');
+      }
+
+      // 4. Statistics preview (2026–2046)
+      const kpisEl = document.getElementById('home-kpis');
+      if (kpisEl) {
+        const kpis = [
+          { value: String(inventions.length || 15), label: 'Innovations exposées', detail: 'Horizon 2026–2046' },
+          { value: '7', label: 'Galeries thématiques', detail: 'Visite 360° & Plan 3D' },
+          { value: '20 ans', label: 'Voyage prospectif', detail: 'De 2026 à 2046' },
+          { value: '100%', label: 'Sources vérifiées', detail: 'Bases scientifiques 2026' }
+        ];
+        kpisEl.innerHTML = kpis.map(kpi => `
+          <div class="card-glass" style="text-align: center;">
+            <p style="font-size: 2.3rem; font-weight: 900; color: var(--color-accent);">${kpi.value}</p>
+            <p style="font-weight: 700; color: #fff;">${kpi.label}</p>
+            <p style="font-size: 0.82rem; color: var(--color-text-muted);">${kpi.detail}</p>
+          </div>
+        `).join('');
+      }
     });
   </script>
 </body>

@@ -1,4 +1,4 @@
-import { getAllInventions, filterAndSortInventions } from '../services/inventionService.js';
+import { getAllInventions, filterAndSortInventions, createOfflineSvg } from '../services/inventionService.js?v=3';
 
 document.addEventListener('DOMContentLoaded', async () => {
   const searchInput = document.getElementById('filter-search');
@@ -34,24 +34,32 @@ document.addEventListener('DOMContentLoaded', async () => {
       return;
     }
 
-    gridContainer.innerHTML = items.map(item => `
-      <article class="invention-card" style="border-radius: var(--radius-md); padding: var(--spacing-md); display: flex; flex-direction: column; justify-content: space-between;">
-        <div>
-          <img src="${item.image}" alt="Illustration : ${item.title}" loading="lazy"
-               style="width: 100%; height: 175px; object-fit: cover; border-radius: var(--radius-sm); margin-bottom: 0.85rem; border: 1px solid rgba(255,255,255,0.25);">
-          <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem;">
-            <span class="badge badge--${item.type}">
-              ${item.type === 'real' ? '✓ Base réelle' : '✦ Prospectif'}
-            </span>
-            <span style="font-weight: 700; color: var(--color-primary);">${item.year}</span>
+    gridContainer.innerHTML = items.map(item => {
+      const safeFallback = item.fallbackImage || createOfflineSvg(item.category, item.year);
+      return `
+        <article class="invention-card" style="border-radius: var(--radius-md); padding: var(--spacing-md); display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <div style="width: 100%; height: 175px; border-radius: var(--radius-sm); overflow: hidden; margin-bottom: 0.85rem; border: 1px solid rgba(255,255,255,0.25); background: #161826;">
+              <img src="${item.image || safeFallback}"
+                   alt="Illustration : ${item.title}"
+                   data-fallback="${safeFallback}"
+                   onerror="if (this.src !== this.dataset.fallback) { this.src = this.dataset.fallback; }"
+                   style="width: 100%; height: 100%; object-fit: cover; display: block;">
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem;">
+              <span class="badge badge--${item.type}">
+                ${item.type === 'real' ? '✓ Base réelle' : '✦ Prospectif'}
+              </span>
+              <span style="font-weight: 700; color: var(--color-primary);">${item.year}</span>
+            </div>
+            <p style="font-size: 0.8rem; color: var(--color-accent); font-weight: 600; margin-bottom: 0.25rem;">${item.category}</p>
+            <h2 style="font-size: 1.15rem; margin-bottom: 0.5rem;">${item.title}</h2>
+            <p style="font-size: 0.95rem; color: var(--color-text-muted); margin-bottom: 1.25rem;">${item.description}</p>
           </div>
-          <p style="font-size: 0.8rem; color: var(--color-accent); font-weight: 600; margin-bottom: 0.25rem;">${item.category}</p>
-          <h2 style="font-size: 1.15rem; margin-bottom: 0.5rem;">${item.title}</h2>
-          <p style="font-size: 0.95rem; color: var(--color-text-muted); margin-bottom: 1.25rem;">${item.description}</p>
-        </div>
-        <a href="invention.html?id=${item.id}" class="btn btn--outline" style="text-align: center;">Consulter la fiche →</a>
-      </article>
-    `).join('');
+          <a href="invention.html?id=${item.id}" class="btn btn--outline" style="text-align: center;">Consulter la fiche →</a>
+        </article>
+      `;
+    }).join('');
   }
 
   function applyFilters() {
@@ -79,6 +87,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     allInventions = await getAllInventions();
     applyFilters();
   } catch (error) {
+    if (resultsCount) resultsCount.textContent = 'Erreur';
     gridContainer.innerHTML = `
       <div role="alert" style="grid-column: 1 / -1; padding: 2rem; background: rgba(220, 38, 38, 0.2); color: #fecaca; border: 1px solid #f87171; border-radius: var(--radius-md);">
         <strong>Erreur de chargement :</strong> ${error.message}

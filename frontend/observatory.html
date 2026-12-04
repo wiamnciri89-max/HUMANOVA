@@ -26,28 +26,33 @@
   </header>
 
   <main class="container" style="padding-top: var(--spacing-lg);">
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--spacing-md); align-items: center; margin-bottom: var(--spacing-lg);">
-      <div>
-        <h1>Observatoire des Innovations (2026–2046)</h1>
-        <p style="color: var(--color-text-muted); margin-top: 0.5rem;">
-          Analyse quantitative de la répartition des projections scientifiques et technologiques sur les vingt prochaines années.
-        </p>
-      </div>
-      <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80"
-           alt="Visualisation de données prospectives 2026–2046"
-           style="width: 100%; height: 170px; object-fit: cover; border-radius: var(--radius-md); border: 1px solid rgba(255,255,255,0.3);">
-    </div>
+    <p style="color: var(--color-accent); font-weight: 700; font-size: 0.85rem; letter-spacing: 0.1em; margin-bottom: 0.35rem;">
+      DONNÉES PROSPECTIVES • 2026 – 2046
+    </p>
+    <h1>Observatoire des Innovations (2026–2046)</h1>
+    <p style="color: var(--color-text-muted); margin-bottom: var(--spacing-lg);">
+      Visualisation interactive de l'évolution temporelle et de la répartition thématique des collections du musée sur les vingt prochaines années.
+    </p>
 
-    <section id="kpi-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--spacing-md); margin-bottom: var(--spacing-lg);"></section>
+    <!-- 4 Indicateurs Clés (KPI) -->
+    <section id="kpi-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: var(--spacing-md); margin-bottom: var(--spacing-lg);"></section>
 
-    <section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--spacing-md);">
+    <!-- 2 Grands Graphiques Interactifs -->
+    <section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: var(--spacing-md);">
       <article style="border-radius: var(--radius-md); padding: var(--spacing-md);">
-        <h2 style="font-size: 1.15rem; margin-bottom: 1rem;">Répartition par période (2026–2046)</h2>
-        <canvas id="decadeChart" aria-label="Graphique des innovations par période"></canvas>
+        <h2 style="font-size: 1.15rem; margin-bottom: 0.25rem;">Répartition par période (2026–2046)</h2>
+        <p style="font-size: 0.85rem; color: var(--color-text-muted); margin-bottom: 1rem;">Jalons par tranches de 5 ans.</p>
+        <div style="position: relative; height: 320px;">
+          <canvas id="decadeChart" aria-label="Graphique en barres des innovations par période"></canvas>
+        </div>
       </article>
+
       <article style="border-radius: var(--radius-md); padding: var(--spacing-md);">
-        <h2 style="font-size: 1.15rem; margin-bottom: 1rem;">Répartition par domaine thématique</h2>
-        <canvas id="categoryChart" aria-label="Graphique des innovations par catégorie"></canvas>
+        <h2 style="font-size: 1.15rem; margin-bottom: 0.25rem;">Répartition par domaine thématique</h2>
+        <p style="font-size: 0.85rem; color: var(--color-text-muted); margin-bottom: 1rem;">Cliquez sur une catégorie de la légende pour filtrer.</p>
+        <div style="position: relative; height: 320px;">
+          <canvas id="categoryChart" aria-label="Graphique en anneau des innovations par domaine"></canvas>
+        </div>
       </article>
     </section>
   </main>
@@ -60,7 +65,7 @@
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-  <script src="assets/js/navigation.js"></script>
-  <script type="module" src="assets/js/pages/observatory.js"></script>
+  <script src="assets/js/navigation.js?v=4"></script>
+  <script type="module" src="assets/js/pages/observatory.js?v=5"></script>
 </body>
 </html>
