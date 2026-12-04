@@ -31,7 +31,6 @@
       Explorez les jalons technologiques de 2026 et les scénarios prospectifs façonnant notre avenir jusqu'en 2046.
     </p>
 
-    <!-- Panneau de filtres accessibles -->
     <section aria-label="Filtres de recherche" style="border-radius: var(--radius-md); padding: var(--spacing-md); margin-bottom: var(--spacing-md);">
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem;">
         <div>
@@ -68,4 +67,38 @@
           <select id="filter-period" style="width: 100%; padding: 0.5rem;">
             <option value="all">2026 – 2046 (Toute la période)</option>
             <option value="decade-1">2026 – 2035 (Proche avenir)</option>
-            <option value="decade
+            <option value="decade-2">2036 – 2046 (Horizon 2046)</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="filter-sort" style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.25rem;">Trier par</label>
+          <select id="filter-sort" style="width: 100%; padding: 0.5rem;">
+            <option value="year-asc">Chronologique (2026 → 2046)</option>
+            <option value="year-desc">Anti-chronologique (2046 → 2026)</option>
+            <option value="title-asc">Alphabétique (A → Z)</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 1rem; padding-top: 0.75rem; border-top: 1px solid var(--color-border);">
+        <span id="results-count" aria-live="polite" style="font-size: 0.9rem; font-weight: 600;">Chargement...</span>
+        <button type="button" id="filter-reset" class="btn btn--outline" style="padding: 0.4rem 0.85rem; font-size: 0.85rem;">Réinitialiser</button>
+      </div>
+    </section>
+
+    <section id="collections-grid" aria-label="Liste des inventions" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: var(--spacing-md);">
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div><strong>HUMANOVA</strong> — Musée numérique des réussites de l'Humanité (2026–2046)</div>
+      <div><a href="about.html">À propos</a> • <a href="privacy.html">RGPD</a></div>
+    </div>
+  </footer>
+
+  <script src="assets/js/navigation.js"></script>
+  <script type="module" src="assets/js/pages/collections.js"></script>
+</body>
+</html>

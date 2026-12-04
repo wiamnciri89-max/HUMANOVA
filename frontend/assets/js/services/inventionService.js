@@ -2,56 +2,61 @@ import { fetchWithFallback } from './api.js';
 
 let cachedInventions = null;
 
-/**
- * Génère une vignette SVG thématique si aucune image physique n'est renseignée en BDD
- */
-function getFallbackImage(category, year) {
-  const palettes = {
-    'Santé': ['#E63946', '#1e1b4b'],
-    'Énergie': ['#F4A261', '#1e293b'],
-    'Numérique': ['#457B9D', '#0f172a'],
-    'Espace': ['#6A4C93', '#090d16'],
-    'Environnement': ['#2A9D8F', '#064e3b'],
-    'Sciences et technologies': ['#06b6d4', '#164e63'],
-    'Société et humanité': ['#f97316', '#431407'],
-    'Hasard': ['#ff2a85', '#4c0519']
-  };
-  const [c1, c2] = palettes[category] || ['#7be3f6', '#1c1e2b'];
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="320" viewBox="0 0 600 320">
-    <defs>
-      <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="${c1}" stop-opacity="0.75"/>
-        <stop offset="100%" stop-color="${c2}"/>
-      </linearGradient>
-    </defs>
-    <rect width="600" height="320" fill="url(#g)"/>
-    <circle cx="480" cy="70" r="90" fill="#ffffff" fill-opacity="0.08"/>
-    <text x="32" y="250" fill="#ffffff" font-family="sans-serif" font-size="18" font-weight="bold" opacity="0.85">${category.toUpperCase()}</text>
-    <text x="32" y="285" fill="#ffffff" font-family="sans-serif" font-size="34" font-weight="800">HORIZON ${year}</text>
-  </svg>`;
-  return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+// Banque de photos libres de droits (Unsplash) par identifiant d'invention et par domaine
+const IMAGE_BY_ID = {
+  16: 'https://images.unsplash.com/photo-1639762681485-074b7f938ba0?auto=format&fit=crop&w=900&q=80', // Euro numérique
+  17: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=900&q=80', // Réseau 6G
+  18: 'https://images.unsplash.com/photo-1593941707882-a5bba14938c7?auto=format&fit=crop&w=900&q=80', // Voiture batterie solide
+  19: 'https://images.unsplash.com/photo-1622979135225-d2ba269cf1ac?auto=format&fit=crop&w=900&q=80', // Lunettes AR
+  20: 'https://images.unsplash.com/photo-1508614589041-895b88991e3e?auto=format&fit=crop&w=900&q=80', // Taxis volants
+  21: 'https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=900&q=80', // Ordinateur quantique
+  22: 'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=900&q=80', // Robot humanoïde
+  23: 'https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=900&q=80', // Thérapies CRISPR
+  24: 'https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=900&q=80', // Viande cultivée
+  25: 'https://images.unsplash.com/photo-1559757175-5700dde675bc?auto=format&fit=crop&w=900&q=80', // Implant cérébral
+  26: 'https://images.unsplash.com/photo-1581093458791-9d42e3c7e117?auto=format&fit=crop&w=900&q=80', // Organe imprimé 3D
+  27: 'https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=900&q=80', // Centrale à fusion
+  28: 'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=900&q=80', // Exoplanète
+  29: 'https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?auto=format&fit=crop&w=900&q=80', // Humains sur Mars
+  30: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=900&q=80'  // IA Générale
+};
+
+const IMAGE_BY_CATEGORY = {
+  'Santé': 'https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=900&q=80',
+  'Énergie': 'https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=900&q=80',
+  'Numérique': 'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=900&q=80',
+  'Espace': 'https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?auto=format&fit=crop&w=900&q=80',
+  'Environnement': 'https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=900&q=80',
+  'Sciences et technologies': 'https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=900&q=80',
+  'Société et humanité': 'https://images.unsplash.com/photo-1639762681485-074b7f938ba0?auto=format&fit=crop&w=900&q=80',
+  'Hasard': 'https://images.unsplash.com/photo-1507413245164-6160d8298b31?auto=format&fit=crop&w=900&q=80'
+};
+
+function resolveImage(id, category, rawImg) {
+  if (rawImg && rawImg.trim() !== '') {
+    return rawImg;
+  }
+  return IMAGE_BY_ID[id] || IMAGE_BY_CATEGORY[category] || 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80';
 }
 
-/**
- * Normalise une ligne renvoyée par PHP/MySQL (ou JSON local) vers un format unique pour le frontend
- */
 function normalizeInnovation(raw) {
+  const id = Number(raw.id_innovation ?? raw.id);
   const year = Number(raw.annee ?? raw.year ?? 2030);
   const category = raw.nom_domaine || raw.categorie || raw.category || 'Sciences et technologies';
   const rawImg = raw.image_principale || raw.image;
 
-  // Déjà au format frontend (JSON local)
   if (raw.title && raw.year) {
     return {
       ...raw,
-      image: rawImg || getFallbackImage(category, year)
+      id,
+      image: resolveImage(id, category, rawImg)
     };
   }
 
   const isReal = raw.type_innovation === 'reelle' || raw.type === 'reelle' || raw.type === 'real';
 
   return {
-    id: Number(raw.id_innovation ?? raw.id),
+    id,
     title: raw.titre,
     year,
     category,
@@ -61,28 +66,21 @@ function normalizeInnovation(raw) {
     need: raw.besoin || '',
     importance: Number(raw.importance || 3),
     type: isReal ? 'real' : 'fiction',
-    image: rawImg || getFallbackImage(category, year),
+    image: resolveImage(id, category, rawImg),
     sources: Array.isArray(raw.sources) ? raw.sources : []
   };
 }
 
-/**
- * Charge toutes les inventions depuis backend/api/inventions.php (avec repli JSON local)
- */
 export async function getAllInventions() {
   if (cachedInventions) {
     return cachedInventions;
   }
-
   const { data } = await fetchWithFallback('inventions.php', 'data/inventions.json');
   const list = Array.isArray(data) ? data : (data.innovations || data.data || []);
   cachedInventions = list.map(normalizeInnovation);
   return cachedInventions;
 }
 
-/**
- * Récupère une fiche détaillée depuis backend/api/invention.php?id=...
- */
 export async function getInventionById(id) {
   try {
     const response = await fetch(`../backend/api/invention.php?id=${encodeURIComponent(id)}`);
@@ -93,16 +91,12 @@ export async function getInventionById(id) {
       }
     }
   } catch (e) {
-    // Repli sur la liste complète si invention.php échoue
+    // Repli automatique sur getAllInventions()
   }
-
   const items = await getAllInventions();
   return items.find(item => item.id === Number(id)) || null;
 }
 
-/**
- * Filtre et trie les inventions côté client sur l'horizon 2026–2046
- */
 export function filterAndSortInventions(items, filters = {}) {
   const {
     query = '',

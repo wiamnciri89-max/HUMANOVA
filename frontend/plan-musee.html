@@ -1,258 +1,154 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Plan 3D & 360° Rotonde — HUMANOVA</title>
-  <link rel="stylesheet" href="assets/css/variables.css">
-  <link rel="stylesheet" href="assets/css/global.css">
-  <style>
-    .rotonde-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1.5rem;
-    }
-    @media (min-width: 920px) {
-      .rotonde-grid { grid-template-columns: 2.1fr 0.9fr; }
-    }
-    #rotonde-canvas {
-      width: 100%;
-      height: 520px;
-      border-radius: var(--radius-md);
-      overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      box-shadow: 0 0 40px rgba(0, 240, 255, 0.18);
-      background: #050814;
-    }
-  </style>
-</head>
-<body>
-  <header class="navbar">
-    <div class="container navbar__inner">
-      <a href="index.html" class="navbar__logo">HUMANOVA</a>
-      <button id="nav-toggle" class="navbar__toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Ouvrir le menu">☰</button>
-      <nav aria-label="Navigation principale">
-        <ul id="nav-menu" class="navbar__menu">
-          <li><a href="index.html" class="navbar__link">Accueil</a></li>
-          <li><a href="museum.html" class="navbar__link">Les Salles 360°</a></li>
-          <li><a href="collections.html" class="navbar__link">Collections</a></li>
-          <li><a href="plan-musee.html" class="navbar__link" aria-current="page">Plan 3D</a></li>
-          <li><a href="observatory.html" class="navbar__link">Observatoire</a></li>
-          <li><a href="quiz.html" class="navbar__link">Quiz</a></li>
-          <li><a href="collections.html" class="navbar__cta">Explorer</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { getRooms } from '../services/statisticsService.js';
 
-  <main class="container" style="padding-top: var(--spacing-lg);">
-    <h1 style="font-family: var(--font-display); font-size: clamp(1.9rem, 3.5vw, 2.8rem);">Rotonde Centrale 3D & 360°</h1>
-    <p style="color: var(--color-text-muted); margin-bottom: var(--spacing-md);">
-      Autour du globe de la Mémoire et du Futur, sélectionnez une bannière lumineuse pour accéder à sa galerie.
-    </p>
+const roomImages = {
+  'Numérique': 'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=700&q=80',
+  'Santé': 'https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=700&q=80',
+  'Espace': 'https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?auto=format&fit=crop&w=700&q=80',
+  'Environnement': 'https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=700&q=80',
+  'Sciences et technologies': 'https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=700&q=80',
+  'Société et humanité': 'https://images.unsplash.com/photo-1639762681485-074b7f938ba0?auto=format&fit=crop&w=700&q=80',
+  'Hasard': 'https://images.unsplash.com/photo-1507413245164-6160d8298b31?auto=format&fit=crop&w=700&q=80'
+};
 
-    <div class="rotonde-grid">
-      <div>
-        <div id="rotonde-canvas" role="img" aria-label="Plan architectural 3D de la rotonde HUMANOVA avec globe terrestre central"></div>
-        <div style="display:flex; flex-wrap:wrap; gap:0.65rem; margin-top:0.85rem;">
-          <button type="button" id="cam-reset" class="btn btn--ghost" style="padding:0.5rem 1rem; font-size:0.85rem;">Réinitialiser la vue</button>
-          <button type="button" id="cam-top" class="btn btn--ghost" style="padding:0.5rem 1rem; font-size:0.85rem;">Vue globale (plafond)</button>
-        </div>
-      </div>
+document.addEventListener('DOMContentLoaded', async () => {
+  const wrapper = document.getElementById('canvas-wrapper');
+  const infoPanel = document.getElementById('room-info-panel');
+  const fallbackList = document.getElementById('rooms-fallback-list');
 
-      <aside style="background: var(--color-surface); backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.22); border-radius: var(--radius-md); padding: 1.25rem;">
-        <div id="selected-banner-info" aria-live="polite" style="padding-bottom:1rem; margin-bottom:1rem; border-bottom:1px solid rgba(255,255,255,0.15);">
-          <h2 style="font-size:1.15rem;">Choisissez une bannière</h2>
-          <p style="font-size:0.9rem; color:var(--color-text-muted); margin-top:0.35rem;">
-            Cliquez sur l'un des 7 étendards verticaux autour de la Terre ou choisissez dans la liste ci-dessous.
-          </p>
-        </div>
+  const rooms = await getRooms();
 
-        <h3 style="font-size:0.95rem; margin-bottom:0.65rem;">Liste des 7 salles (Alternative 2D)</h3>
-        <ul id="fallback-rooms" style="list-style:none; display:flex; flex-direction:column; gap:0.5rem;"></ul>
-      </aside>
-    </div>
-  </main>
+  function selectRoom(room) {
+    const catParam = encodeURIComponent(room.theme || 'all');
+    const imgUrl = roomImages[room.theme] || 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=700&q=80';
+    infoPanel.innerHTML = `
+      <img src="${imgUrl}" alt="Aperçu ${room.name}" style="width:100%; height:130px; object-fit:cover; border-radius:var(--radius-sm); margin-bottom:0.75rem; border:1px solid rgba(255,255,255,0.25);">
+      <span style="display:inline-block; width:12px; height:12px; border-radius:50%; background:${room.color}; margin-right:6px;"></span>
+      <strong>${room.name}</strong>
+      <p style="font-size: 0.9rem; color: var(--color-accent); margin: 0.35rem 0;">${room.theme}</p>
+      <p style="font-size: 0.9rem; color: var(--color-text-muted); margin-bottom: 1rem;">${room.summary}</p>
+      <a href="collections.html?category=${catParam}" class="btn btn--primary" style="width:100%; text-align:center;">Visiter la salle</a>
+    `;
+  }
 
-  <footer class="footer">
-    <div class="container footer__grid">
-      <div><strong>HUMANOVA</strong> — Musée numérique des réussites de l'Humanité</div>
-      <div><a href="about.html">À propos</a> • <a href="privacy.html">RGPD</a></div>
-    </div>
-  </footer>
+  fallbackList.innerHTML = rooms.map((room, index) => `
+    <li>
+      <button type="button" data-room-idx="${index}" class="btn btn--outline" style="width:100%; text-align:left; padding: 0.5rem 0.75rem; font-size:0.9rem;">
+        <span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:${room.color}; margin-right:6px;"></span>
+        ${room.name}
+      </button>
+    </li>
+  `).join('');
 
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
-        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
-      }
-    }
-  </script>
-  <script src="assets/js/navigation.js"></script>
-  <script type="module">
-    import * as THREE from 'three';
-    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-    import { getRooms } from './assets/js/services/statisticsService.js';
-
-    document.addEventListener('DOMContentLoaded', async () => {
-      const container = document.getElementById('rotonde-canvas');
-      const infoBox = document.getElementById('selected-banner-info');
-      const fallbackList = document.getElementById('fallback-rooms');
-      const rooms = await getRooms();
-
-      function showRoom(room) {
-        infoBox.innerHTML = `
-          <span style="color:${room.color}; font-weight:800; font-size:0.8rem;">${room.number} • ${room.colorName.toUpperCase()}</span>
-          <h2 style="font-size:1.25rem; margin:0.25rem 0;">${room.name}</h2>
-          <p style="font-size:0.9rem; color:var(--color-text-muted); margin-bottom:1rem;">${room.summary}</p>
-          <div style="display:flex; flex-direction:column; gap:0.5rem;">
-            <a href="collections.html?category=${encodeURIComponent(room.category)}" class="btn btn--primary" style="padding:0.55rem 1rem; font-size:0.88rem;">Explorer les œuvres</a>
-            <a href="${room.link || 'museum.html'}" class="btn btn--neon" style="padding:0.5rem 1rem; font-size:0.85rem;">${room.link ? 'Entrer et jouer avec Victoria' : 'Ouvrir en vue 360°'}</a>
-          </div>
-        `;
-      }
-
-      fallbackList.innerHTML = rooms.map((r, i) => `
-        <li>
-          <button type="button" data-idx="${i}" class="btn btn--ghost" style="width:100%; justify-content:flex-start; padding:0.45rem 0.85rem; font-size:0.85rem; border-left:4px solid ${r.color};">
-            ${r.number} — ${r.name}
-          </button>
-        </li>
-      `).join('');
-
-      // Scène 3D Rotonde avec Globe Terrestre central (Image 6)
-      const scene = new THREE.Scene();
-      scene.background = new THREE.Color(0x050814);
-      scene.fog = new THREE.FogExp2(0x050814, 0.025);
-
-      const camera = new THREE.PerspectiveCamera(48, container.clientWidth / container.clientHeight, 0.1, 100);
-      camera.position.set(0, 4.5, 15);
-
-      const renderer = new THREE.WebGLRenderer({ antialias: true });
-      renderer.setSize(container.clientWidth, container.clientHeight);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-      container.appendChild(renderer.domElement);
-
-      const controls = new OrbitControls(camera, renderer.domElement);
-      controls.enableDamping = true;
-      controls.maxPolarAngle = Math.PI / 2.05;
-      controls.minDistance = 6;
-      controls.maxDistance = 24;
-
-      scene.add(new THREE.AmbientLight(0xffffff, 0.85));
-      const spot = new THREE.PointLight(0x00f0ff, 3, 30);
-      spot.position.set(0, 8, 0);
-      scene.add(spot);
-
-      // Sol circulaire de la rotonde
-      const floor = new THREE.Mesh(
-        new THREE.CylinderGeometry(11, 11, 0.2, 64),
-        new THREE.MeshStandardMaterial({ color: 0x0f152b, metalness: 0.4, roughness: 0.3 })
-      );
-      floor.position.y = -2.2;
-      scene.add(floor);
-
-      // Globe Terrestre central lumineux (Image 6)
-      const texLoader = new THREE.TextureLoader();
-      texLoader.setCrossOrigin('anonymous');
-      const earthMat = new THREE.MeshStandardMaterial({ color: 0x2563eb, roughness: 0.4 });
-      texLoader.load('https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg', (tex) => {
-        earthMat.map = tex;
-        earthMat.color.set(0xffffff);
-        earthMat.needsUpdate = true;
-      });
-      const globe = new THREE.Mesh(new THREE.SphereGeometry(2.3, 48, 48), earthMat);
-      globe.position.y = 0.6;
-      scene.add(globe);
-
-      // Anneau orbital doré/cyan autour du globe
-      const orbitRing = new THREE.Mesh(
-        new THREE.TorusGeometry(3.2, 0.03, 16, 100),
-        new THREE.MeshBasicMaterial({ color: 0x00f0ff })
-      );
-      orbitRing.position.y = 0.6;
-      orbitRing.rotation.x = Math.PI / 2.6;
-      scene.add(orbitRing);
-
-      // 7 Bannières verticales suspendues en cercle autour du globe (Image 6)
-      const bannerMeshes = [];
-      const radius = 7.2;
-
-      rooms.forEach((room, idx) => {
-        const angle = (idx / rooms.length) * Math.PI * 2;
-        // Création d'une texture texte nette sur Canvas pour chaque bannière
-        const canvas = document.createElement('canvas');
-        canvas.width = 256;
-        canvas.height = 512;
-        const ctx = canvas.getContext('2d');
-        ctx.fillStyle = '#0d1326';
-        ctx.fillRect(0, 0, 256, 512);
-        ctx.strokeStyle = room.color;
-        ctx.lineWidth = 14;
-        ctx.strokeRect(7, 7, 242, 498);
-
-        ctx.fillStyle = room.color;
-        ctx.font = 'bold 28px sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText(room.number.toUpperCase(), 128, 70);
-
-        ctx.fillStyle = '#ffffff';
-        ctx.font = 'bold 24px sans-serif';
-        const words = room.name.split(' ');
-        words.forEach((w, wi) => ctx.fillText(w, 128, 220 + wi * 36));
-
-        const bannerTex = new THREE.CanvasTexture(canvas);
-        const banner = new THREE.Mesh(
-          new THREE.PlaneGeometry(2.2, 4.6),
-          new THREE.MeshBasicMaterial({ map: bannerTex, side: THREE.DoubleSide })
-        );
-
-        banner.position.set(Math.sin(angle) * radius, 1.3, Math.cos(angle) * radius);
-        banner.lookAt(0, 1.3, 0);
-        banner.userData = { idx };
-        scene.add(banner);
-        bannerMeshes.push(banner);
-      });
-
-      function highlightBanner(activeIdx) {
-        bannerMeshes.forEach((b, i) => b.scale.setScalar(i === activeIdx ? 1.15 : 1));
-        showRoom(rooms[activeIdx]);
-      }
-
-      fallbackList.querySelectorAll('button').forEach(btn => {
-        btn.addEventListener('click', () => highlightBanner(Number(btn.dataset.idx)));
-      });
-
-      const raycaster = new THREE.Raycaster();
-      const pointer = new THREE.Vector2();
-      renderer.domElement.addEventListener('pointerdown', (e) => {
-        const rect = renderer.domElement.getBoundingClientRect();
-        pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-        pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
-        raycaster.setFromCamera(pointer, camera);
-        const hits = raycaster.intersectObjects(bannerMeshes);
-        if (hits.length > 0) highlightBanner(hits[0].object.userData.idx);
-      });
-
-      document.getElementById('cam-reset').addEventListener('click', () => {
-        camera.position.set(0, 4.5, 15);
-        controls.target.set(0, 0.5, 0);
-      });
-      document.getElementById('cam-top').addEventListener('click', () => {
-        camera.position.set(0, 18, 0.1);
-        controls.target.set(0, 0, 0);
-      });
-
-      function animate() {
-        requestAnimationFrame(animate);
-        globe.rotation.y += 0.004;
-        orbitRing.rotation.z += 0.006;
-        controls.update();
-        renderer.render(scene, camera);
-      }
-      animate();
+  fallbackList.querySelectorAll('button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const idx = Number(btn.dataset.roomIdx);
+      selectRoom(rooms[idx]);
+      highlightMesh(idx);
     });
-  </script>
-</body>
-</html>
+  });
+
+  let scene, camera, renderer, controls;
+  const roomMeshes = [];
+
+  function highlightMesh(activeIdx) {
+    roomMeshes.forEach((m, i) => {
+      m.scale.set(1, i === activeIdx ? 1.3 : 1, 1);
+      m.material.emissive.setHex(i === activeIdx ? 0x444444 : 0x000000);
+    });
+  }
+
+  try {
+    scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x161826);
+
+    camera = new THREE.PerspectiveCamera(45, wrapper.clientWidth / wrapper.clientHeight, 0.1, 100);
+    camera.position.set(0, 15, 17);
+
+    renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setSize(wrapper.clientWidth, wrapper.clientHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    wrapper.appendChild(renderer.domElement);
+
+    controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.maxPolarAngle = Math.PI / 2.1;
+    controls.minDistance = 8;
+    controls.maxDistance = 30;
+
+    scene.add(new THREE.AmbientLight(0xffffff, 0.8));
+    const dirLight = new THREE.DirectionalLight(0xffffff, 0.9);
+    dirLight.position.set(10, 20, 10);
+    scene.add(dirLight);
+
+    const floor = new THREE.Mesh(
+      new THREE.BoxGeometry(17, 0.3, 12),
+      new THREE.MeshStandardMaterial({ color: 0x25283d })
+    );
+    floor.position.y = -0.15;
+    scene.add(floor);
+
+    const positions = [
+      [-5.2, 1, -3.5], [0, 1, -3.5], [5.2, 1, -3.5],
+      [-5.2, 1,  3.5], [0, 1,  3.5], [5.2, 1,  3.5],
+      [0,    1,  0]
+    ];
+
+    rooms.forEach((room, idx) => {
+      if (!positions[idx]) return;
+      const geo = new THREE.BoxGeometry(3.6, 1.7, 2.8);
+      const mat = new THREE.MeshStandardMaterial({
+        color: new THREE.Color(room.color),
+        roughness: 0.35
+      });
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.position.set(...positions[idx]);
+      mesh.userData = { roomIndex: idx };
+      scene.add(mesh);
+      roomMeshes.push(mesh);
+    });
+
+    const raycaster = new THREE.Raycaster();
+    const pointer = new THREE.Vector2();
+
+    renderer.domElement.addEventListener('pointerdown', (event) => {
+      const rect = renderer.domElement.getBoundingClientRect();
+      pointer.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+      pointer.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
+
+      raycaster.setFromCamera(pointer, camera);
+      const intersects = raycaster.intersectObjects(roomMeshes);
+      if (intersects.length > 0) {
+        const idx = intersects[0].object.userData.roomIndex;
+        highlightMesh(idx);
+        selectRoom(rooms[idx]);
+      }
+    });
+
+    document.getElementById('btn-reset-cam')?.addEventListener('click', () => {
+      camera.position.set(0, 15, 17);
+      controls.target.set(0, 0, 0);
+    });
+
+    document.getElementById('btn-top-view')?.addEventListener('click', () => {
+      camera.position.set(0, 23, 0.1);
+      controls.target.set(0, 0, 0);
+    });
+
+    window.addEventListener('resize', () => {
+      camera.aspect = wrapper.clientWidth / wrapper.clientHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(wrapper.clientWidth, wrapper.clientHeight);
+    });
+
+    function animate() {
+      requestAnimationFrame(animate);
+      controls.update();
+      renderer.render(scene, camera);
+    }
+    animate();
+  } catch (e) {
+    wrapper.innerHTML = `<p style="color:#fff; padding:2rem;">WebGL indisponible sur cet appareil. Utilisez la liste des salles à droite.</p>`;
+  }
+});

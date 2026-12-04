@@ -3,84 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Fiche Invention — HUMANOVA</title>
+  <title>Fiche Invention (2026–2046) — HUMANOVA</title>
   <link rel="stylesheet" href="assets/css/variables.css">
   <link rel="stylesheet" href="assets/css/global.css">
-  <style>
-    /* Capsule holographique avec profondeur et perspective (Image 4) */
-    .capsule-stage {
-      perspective: 1100px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 1.5rem;
-    }
-    .holo-capsule {
-      position: relative;
-      width: 100%;
-      max-width: 440px;
-      aspect-ratio: 1 / 1;
-      border-radius: 50%;
-      padding: 16px;
-      background: radial-gradient(circle at 30% 30%, rgba(0, 240, 255, 0.25), rgba(168, 85, 247, 0.2) 60%, rgba(7, 9, 19, 0.9) 100%);
-      border: 3px solid var(--color-accent);
-      box-shadow:
-        0 0 45px rgba(0, 240, 255, 0.4),
-        inset 0 0 35px rgba(0, 240, 255, 0.45),
-        0 25px 50px rgba(0, 0, 0, 0.7);
-      transform-style: preserve-3d;
-      transition: transform 0.15s ease-out;
-    }
-    .holo-capsule::before {
-      content: '';
-      position: absolute;
-      inset: -14px;
-      border-radius: 50%;
-      border: 2px dashed rgba(0, 240, 255, 0.55);
-      animation: spinRing 28s linear infinite;
-      pointer-events: none;
-    }
-    @keyframes spinRing {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-    .holo-capsule__glass {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      overflow: hidden;
-      position: relative;
-      transform: translateZ(28px);
-      border: 2px solid rgba(255, 255, 255, 0.45);
-    }
-    .holo-capsule__glass img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-    .holo-capsule__glare {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(125deg, rgba(255,255,255,0.35) 0%, transparent 45%, rgba(0,240,255,0.2) 100%);
-      pointer-events: none;
-    }
-    .story-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 2.5rem;
-      align-items: center;
-    }
-    @media (min-width: 920px) {
-      .story-grid { grid-template-columns: 0.95fr 1.05fr; }
-    }
-    .story-block {
-      background: rgba(255, 255, 255, 0.04);
-      border-left: 3px solid var(--color-accent);
-      padding: 1rem 1.25rem;
-      border-radius: 0 12px 12px 0;
-      margin-bottom: 1rem;
-    }
-  </style>
 </head>
 <body>
   <header class="navbar">
@@ -90,170 +15,39 @@
       <nav aria-label="Navigation principale">
         <ul id="nav-menu" class="navbar__menu">
           <li><a href="index.html" class="navbar__link">Accueil</a></li>
-          <li><a href="museum.html" class="navbar__link">Les Salles 360°</a></li>
+          <li><a href="museum.html" class="navbar__link">Les Salles</a></li>
           <li><a href="collections.html" class="navbar__link" aria-current="page">Collections</a></li>
           <li><a href="plan-musee.html" class="navbar__link">Plan 3D</a></li>
           <li><a href="observatory.html" class="navbar__link">Observatoire</a></li>
           <li><a href="quiz.html" class="navbar__link">Quiz</a></li>
-          <li><a href="collections.html" class="navbar__cta">Explorer</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
   <main class="container" style="padding-top: var(--spacing-lg);">
-    <nav aria-label="Fil d'Ariane" style="margin-bottom: 1.5rem; font-size: 0.9rem; color: var(--color-text-muted);">
-      <a href="index.html">Accueil</a> / <a href="collections.html">Collections</a> / <span id="bc-title" style="color:#fff;">Fiche</span>
+    <nav aria-label="Fil d'Ariane" style="margin-bottom: var(--spacing-md); font-size: 0.9rem;">
+      <a href="index.html">Accueil</a> / <a href="collections.html">Collections</a> / <span id="breadcrumb-title">Fiche</span>
     </nav>
 
-    <article id="invention-view" style="background: var(--color-surface); backdrop-filter: blur(18px); border: 1px solid rgba(255,255,255,0.25); border-radius: var(--radius-md); padding: var(--spacing-lg);">
-      <p role="status">Chargement de la capsule...</p>
+    <article id="invention-detail" style="border-radius: var(--radius-md); padding: var(--spacing-lg);">
+      <p role="status">Chargement de la fiche...</p>
     </article>
 
-    <!-- Inventions similaires -->
     <section style="margin-top: var(--spacing-xl);">
-      <h2 style="font-family: var(--font-display); font-size: 1.75rem; margin-bottom: 1rem;">Inventions similaires dans cette galerie</h2>
-      <div id="similar-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem;"></div>
+      <h2 style="margin-bottom: var(--spacing-md);">Dans la même thématique</h2>
+      <div id="related-inventions" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--spacing-md);"></div>
     </section>
   </main>
 
   <footer class="footer">
     <div class="container footer__grid">
-      <div><strong>HUMANOVA</strong> — Musée numérique des réussites de l'Humanité</div>
+      <div><strong>HUMANOVA</strong> — Musée numérique des réussites de l'Humanité (2026–2046)</div>
       <div><a href="about.html">À propos</a> • <a href="privacy.html">RGPD</a></div>
     </div>
   </footer>
 
   <script src="assets/js/navigation.js"></script>
-  <script type="module">
-    import { getAllInventions } from './assets/js/services/inventionService.js';
-
-    document.addEventListener('DOMContentLoaded', async () => {
-      const all = await getAllInventions();
-      const params = new URLSearchParams(window.location.search);
-      const currentId = Number(params.get('id')) || all[0].id;
-      const currentIndex = all.findIndex(i => i.id === currentId);
-      const item = all[currentIndex >= 0 ? currentIndex : 0];
-
-      document.title = `${item.title} (${item.year}) — HUMANOVA`;
-      document.getElementById('bc-title').textContent = item.title;
-
-      const prevItem = all[(currentIndex - 1 + all.length) % all.length];
-      const nextItem = all[(currentIndex + 1) % all.length];
-
-      // Gestion favoris locaux (RGPD : 100% localStorage)
-      const favKey = 'humanova_favorites';
-      const getFavs = () => JSON.parse(localStorage.getItem(favKey) || '[]');
-      const isFav = () => getFavs().includes(item.id);
-
-      const isReal = item.type === 'real';
-      const view = document.getElementById('invention-view');
-
-      view.innerHTML = `
-        <div class="story-grid">
-          <!-- Capsule 3D avec perspective (Image 4) -->
-          <div class="capsule-stage">
-            <div class="holo-capsule" id="holo-capsule">
-              <div class="holo-capsule__glass">
-                <img src="${item.image}" alt="${item.title}">
-                <div class="holo-capsule__glare"></div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Récit complet de l'invention -->
-          <div>
-            <div style="display:flex; flex-wrap:wrap; gap:0.65rem; align-items:center; margin-bottom:1rem;">
-              <span class="badge badge--${item.type}">${isReal ? '✓ Fait historique réel' : '✦ Projection fictive 2027–2046'}</span>
-              <span style="color:var(--color-accent); font-weight:800;">${item.year}</span>
-              <span style="color:var(--color-text-muted);">• ${item.category}</span>
-            </div>
-
-            <h1 style="font-family: var(--font-display); font-size: clamp(1.8rem, 3.2vw, 2.6rem); line-height:1.15; margin-bottom:1rem;">
-              ${item.title}
-            </h1>
-
-            <p style="font-size: 1.08rem; margin-bottom: 1.25rem; color: #fff;">${item.description}</p>
-
-            <div class="story-block">
-              <h2 style="font-size: 0.95rem; color: var(--color-accent); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.3rem;">Contexte historique</h2>
-              <p style="font-size: 0.95rem; color: var(--color-text-muted);">${item.historicalContext || 'Contexte documenté par les archives du musée HUMANOVA.'}</p>
-            </div>
-
-            <div class="story-block" style="border-left-color: var(--color-neon-pink);">
-              <h2 style="font-size: 0.95rem; color: var(--color-neon-pink); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.3rem;">Importance pour l'Humanité</h2>
-              <p style="font-size: 0.95rem; color: var(--color-text-muted);">${item.importance || 'Contribution majeure au progrès scientifique et social.'}</p>
-            </div>
-
-            <div style="margin: 1rem 0 1.5rem; font-size: 0.9rem;">
-              ${isReal && item.sources?.length
-                ? `<strong>Source documentaire :</strong> <a href="${item.sources[0]}" target="_blank" rel="noopener noreferrer">${item.sources[0]}</a>`
-                : `<span style="color: var(--color-fiction-text);">✦ Scénario prospectif élaboré pour l'horizon 2046 (non encore réalisé).</span>`}
-            </div>
-
-            <!-- Actions : Favoris, Partage, Navigation -->
-            <div style="display:flex; flex-wrap:wrap; gap:0.75rem; margin-bottom:1.25rem;">
-              <button type="button" id="btn-fav" class="btn btn--neon" style="padding:0.55rem 1.1rem; font-size:0.88rem;">
-                ${isFav() ? '★ Dans vos favoris' : '☆ Ajouter aux favoris'}
-              </button>
-              <button type="button" id="btn-share" class="btn btn--ghost" style="padding:0.55rem 1.1rem; font-size:0.88rem;">
-                Partager la fiche
-              </button>
-              <span id="share-feedback" aria-live="polite" style="font-size:0.85rem; color:var(--color-accent); align-self:center;"></span>
-            </div>
-
-            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:0.75rem; padding-top:1rem; border-top:1px solid rgba(255,255,255,0.15);">
-              <a href="collections.html" class="btn btn--ghost" style="padding:0.5rem 1rem; font-size:0.85rem;">← Retour aux collections</a>
-              <div style="display:flex; gap:0.5rem;">
-                <a href="invention.html?id=${prevItem.id}" class="btn btn--ghost" style="padding:0.5rem 1rem; font-size:0.85rem;">‹ Précédente</a>
-                <a href="invention.html?id=${nextItem.id}" class="btn btn--primary" style="padding:0.5rem 1rem; font-size:0.85rem;">Suivante ›</a>
-              </div>
-            </div>
-          </div>
-        </div>
-      `;
-
-      // Effet perspective 3D au survol de la capsule (Image 4)
-      const capsule = document.getElementById('holo-capsule');
-      capsule.addEventListener('mousemove', (e) => {
-        const rect = capsule.getBoundingClientRect();
-        const x = (e.clientX - rect.left) / rect.width - 0.5;
-        const y = (e.clientY - rect.top) / rect.height - 0.5;
-        capsule.style.transform = `rotateY(${x * 24}deg) rotateX(${-y * 24}deg)`;
-      });
-      capsule.addEventListener('mouseleave', () => {
-        capsule.style.transform = 'rotateY(0deg) rotateX(0deg)';
-      });
-
-      // Favoris
-      document.getElementById('btn-fav').addEventListener('click', (e) => {
-        let favs = getFavs();
-        if (favs.includes(item.id)) {
-          favs = favs.filter(id => id !== item.id);
-          e.target.textContent = '☆ Ajouter aux favoris';
-        } else {
-          favs.push(item.id);
-          e.target.textContent = '★ Dans vos favoris';
-        }
-        localStorage.setItem(favKey, JSON.stringify(favs));
-      });
-
-      // Partage
-      document.getElementById('btn-share').addEventListener('click', async () => {
-        await navigator.clipboard?.writeText(window.location.href);
-        document.getElementById('share-feedback').textContent = 'Lien copié !';
-      });
-
-      // Inventions similaires
-      const similars = all.filter(o => o.category === item.category && o.id !== item.id).slice(0, 3);
-      document.getElementById('similar-grid').innerHTML = similars.map(s => `
-        <a href="invention.html?id=${s.id}" style="background:var(--color-surface); border:1px solid rgba(255,255,255,0.2); border-radius:14px; padding:1rem; text-decoration:none; color:#fff;">
-          <img src="${s.image}" alt="${s.title}" style="width:100%; height:140px; object-fit:cover; border-radius:8px; margin-bottom:0.75rem;">
-          <span class="badge badge--${s.type}">${s.year}</span>
-          <h3 style="font-size:1.05rem; margin-top:0.5rem;">${s.title}</h3>
-        </a>
-      `).join('');
-    });
-  </script>
+  <script type="module" src="assets/js/pages/invention.js"></script>
 </body>
 </html>

@@ -12,7 +12,6 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   let allInventions = [];
 
-  // Récupération éventuelle d'un filtre depuis l'URL (ex: collections.html?category=Espace)
   const urlParams = new URLSearchParams(window.location.search);
   if (urlParams.has('category') && categorySelect) {
     categorySelect.value = urlParams.get('category');
@@ -39,8 +38,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       <article class="invention-card" style="border-radius: var(--radius-md); padding: var(--spacing-md); display: flex; flex-direction: column; justify-content: space-between;">
         <div>
           <img src="${item.image}" alt="Illustration : ${item.title}" loading="lazy"
-               onerror="this.style.display='none'"
-               style="width: 100%; height: 160px; object-fit: cover; border-radius: var(--radius-sm); margin-bottom: 0.85rem; border: 1px solid rgba(255,255,255,0.2);">
+               style="width: 100%; height: 175px; object-fit: cover; border-radius: var(--radius-sm); margin-bottom: 0.85rem; border: 1px solid rgba(255,255,255,0.25);">
           <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem;">
             <span class="badge badge--${item.type}">
               ${item.type === 'real' ? '✓ Base réelle' : '✦ Prospectif'}

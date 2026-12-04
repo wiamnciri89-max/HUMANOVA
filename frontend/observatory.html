@@ -3,33 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Observatoire Statistique — HUMANOVA</title>
+  <title>Observatoire Statistique (2026–2046) — HUMANOVA</title>
   <link rel="stylesheet" href="assets/css/variables.css">
   <link rel="stylesheet" href="assets/css/global.css">
-  <style>
-    .obs-board {
-      background: linear-gradient(145deg, rgba(44, 16, 84, 0.65), rgba(14, 18, 42, 0.9));
-      border: 1px solid rgba(216, 180, 254, 0.35);
-      box-shadow: 0 0 45px rgba(168, 85, 247, 0.25);
-      border-radius: 20px;
-      padding: 1.5rem;
-    }
-    .obs-panel {
-      background: rgba(15, 18, 40, 0.78);
-      border: 1px solid rgba(192, 132, 252, 0.28);
-      border-radius: 14px;
-      padding: 1.25rem;
-    }
-    .obs-panel__header {
-      background: linear-gradient(90deg, rgba(168, 85, 247, 0.35), rgba(236, 72, 153, 0.25));
-      margin: -1.25rem -1.25rem 1rem -1.25rem;
-      padding: 0.65rem 1.25rem;
-      border-radius: 14px 14px 0 0;
-      font-size: 0.88rem;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-    }
-  </style>
 </head>
 <body>
   <header class="navbar">
@@ -39,146 +15,52 @@
       <nav aria-label="Navigation principale">
         <ul id="nav-menu" class="navbar__menu">
           <li><a href="index.html" class="navbar__link">Accueil</a></li>
-          <li><a href="museum.html" class="navbar__link">Les Salles 360°</a></li>
+          <li><a href="museum.html" class="navbar__link">Les Salles</a></li>
           <li><a href="collections.html" class="navbar__link">Collections</a></li>
           <li><a href="plan-musee.html" class="navbar__link">Plan 3D</a></li>
           <li><a href="observatory.html" class="navbar__link" aria-current="page">Observatoire</a></li>
           <li><a href="quiz.html" class="navbar__link">Quiz</a></li>
-          <li><a href="collections.html" class="navbar__cta">Explorer</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
   <main class="container" style="padding-top: var(--spacing-lg);">
-    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:1rem; margin-bottom:1.5rem;">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--spacing-md); align-items: center; margin-bottom: var(--spacing-lg);">
       <div>
-        <p style="color: var(--color-neon-pink); font-weight:700; letter-spacing:0.15em; font-size:0.82rem;">DATA SCIENCE & PROSPECTIVE</p>
-        <h1 style="font-family: var(--font-display); font-size: clamp(1.9rem, 3.5vw, 2.8rem);">Observatoire Statistique</h1>
+        <h1>Observatoire des Innovations (2026–2046)</h1>
+        <p style="color: var(--color-text-muted); margin-top: 0.5rem;">
+          Analyse quantitative de la répartition des projections scientifiques et technologiques sur les vingt prochaines années.
+        </p>
       </div>
-      <div>
-        <label for="obs-period" style="font-size:0.82rem; color:var(--color-text-muted); display:block;">Période analysée</label>
-        <select id="obs-period" style="padding:0.55rem 1rem; border-radius:999px; background:rgba(20,16,45,0.9); color:#fff; border:1px solid var(--color-neon-purple);">
-          <option value="all">2026– 2046 (Cycle complet 40 ans)</option>
-          <option value="real">202 – 2026 (Réalisations historiques)</option>
-          <option value="fiction">2027 – 2046 (Scénarios prospectifs)</option>
-        </select>
-      </div>
+      <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80"
+           alt="Visualisation de données prospectives 2026–2046"
+           style="width: 100%; height: 170px; object-fit: cover; border-radius: var(--radius-md); border: 1px solid rgba(255,255,255,0.3);">
     </div>
 
-    <div class="obs-board">
-      <!-- KPIs -->
-      <div id="obs-kpis" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(190px, 1fr)); gap:1rem; margin-bottom:1.5rem;"></div>
+    <section id="kpi-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--spacing-md); margin-bottom: var(--spacing-lg);"></section>
 
-      <!-- Graphiques style Image 5 -->
-      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:1.25rem;">
-        <div class="obs-panel">
-          <div class="obs-panel__header">ÉVOLUTION CHRONOLOGIQUE (202 → 2046)</div>
-          <canvas id="chart-timeline"></canvas>
-        </div>
-        <div class="obs-panel">
-          <div class="obs-panel__header">RATIO RÉEL VS PROSPECTIF</div>
-          <canvas id="chart-ratio"></canvas>
-        </div>
-        <div class="obs-panel" style="grid-column: 1 / -1;">
-          <div class="obs-panel__header">RÉPARTITION PAR SALLE THÉMATIQUE</div>
-          <canvas id="chart-categories" style="max-height: 280px;"></canvas>
-        </div>
-      </div>
-    </div>
+    <section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--spacing-md);">
+      <article style="border-radius: var(--radius-md); padding: var(--spacing-md);">
+        <h2 style="font-size: 1.15rem; margin-bottom: 1rem;">Répartition par période (2026–2046)</h2>
+        <canvas id="decadeChart" aria-label="Graphique des innovations par période"></canvas>
+      </article>
+      <article style="border-radius: var(--radius-md); padding: var(--spacing-md);">
+        <h2 style="font-size: 1.15rem; margin-bottom: 1rem;">Répartition par domaine thématique</h2>
+        <canvas id="categoryChart" aria-label="Graphique des innovations par catégorie"></canvas>
+      </article>
+    </section>
   </main>
 
   <footer class="footer">
     <div class="container footer__grid">
-      <div><strong>HUMANOVA</strong> — Musée numérique des réussites de l'Humanité</div>
+      <div><strong>HUMANOVA</strong> — Musée numérique des réussites de l'Humanité (2026–2046)</div>
       <div><a href="about.html">À propos</a> • <a href="privacy.html">RGPD</a></div>
     </div>
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="assets/js/navigation.js"></script>
-  <script type="module">
-    import { getAllInventions } from './assets/js/services/inventionService.js';
-
-    document.addEventListener('DOMContentLoaded', async () => {
-      const allItems = await getAllInventions();
-      const periodSelect = document.getElementById('obs-period');
-      let charts = [];
-
-      Chart.defaults.color = '#cbd5e1';
-      Chart.defaults.borderColor = 'rgba(255,255,255,0.08)';
-
-      function updateDashboard() {
-        const filter = periodSelect.value;
-        const items = allItems.filter(i => filter === 'all' || i.type === filter);
-
-        const realCount = items.filter(i => i.type === 'real').length;
-        const fictionCount = items.filter(i => i.type === 'fiction').length;
-        const avgYear = items.length ? Math.round(items.reduce((acc, i) => acc + i.year, 0) / items.length) : '-';
-
-        document.getElementById('obs-kpis').innerHTML = `
-          <div class="obs-panel"><span style="font-size:0.8rem; color:var(--color-text-muted);">PIÈCES ANALYSÉES</span><p style="font-size:2.1rem; font-weight:900; color:#00f0ff;">${items.length}</p></div>
-          <div class="obs-panel"><span style="font-size:0.8rem; color:var(--color-text-muted);">FAITS AVÉRÉS</span><p style="font-size:2.1rem; font-weight:900; color:#34d399;">${realCount}</p></div>
-          <div class="obs-panel"><span style="font-size:0.8rem; color:var(--color-text-muted);">PROJECTIONS 2046</span><p style="font-size:2.1rem; font-weight:900; color:#e879f9;">${fictionCount}</p></div>
-          <div class="obs-panel"><span style="font-size:0.8rem; color:var(--color-text-muted);">ANNÉE MÉDIANE</span><p style="font-size:2.1rem; font-weight:900; color:#a855f7;">${avgYear}</p></div>
-        `;
-
-        charts.forEach(c => c.destroy());
-        charts = [];
-
-        const decades = ['2026–2015', '2016–2026', '2027–2036', '2037–2046'];
-        const countsByDecade = [
-          items.filter(i => i.year <= 2015).length,
-          items.filter(i => i.year >= 2016 && i.year <= 2026).length,
-          items.filter(i => i.year >= 2027 && i.year <= 2036).length,
-          items.filter(i => i.year >= 2037).length
-        ];
-
-        charts.push(new Chart(document.getElementById('chart-timeline'), {
-          type: 'line',
-          data: {
-            labels: decades,
-            datasets: [{
-              label: 'Innovations',
-              data: countsByDecade,
-              borderColor: '#ff2a85',
-              backgroundColor: 'rgba(255, 42, 133, 0.28)',
-              fill: true,
-              tension: 0.4
-            }]
-          }
-        }));
-
-        charts.push(new Chart(document.getElementById('chart-ratio'), {
-          type: 'doughnut',
-          data: {
-            labels: ['Réel (202–2026)', 'Prospectif (2027–2046)'],
-            datasets: [{
-              data: [realCount, fictionCount],
-              backgroundColor: ['#00f0ff', '#d946ef'],
-              borderWidth: 0
-            }]
-          }
-        }));
-
-        const categories = [...new Set(allItems.map(i => i.category))];
-        charts.push(new Chart(document.getElementById('chart-categories'), {
-          type: 'bar',
-          data: {
-            labels: categories,
-            datasets: [{
-              label: 'Nombre d’œuvres',
-              data: categories.map(c => items.filter(i => i.category === c).length),
-              backgroundColor: ['#a855f7', '#3b82f6', '#6366f1', '#10b981', '#06b6d4', '#f97316'],
-              borderRadius: 8
-            }]
-          }
-        }));
-      }
-
-      periodSelect.addEventListener('change', updateDashboard);
-      updateDashboard();
-    });
-  </script>
+  <script type="module" src="assets/js/pages/observatory.js"></script>
 </body>
 </html>

@@ -3,138 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Visite Immersive 360° — HUMANOVA</title>
+  <title>Les Salles Thématiques (2026–2046) — HUMANOVA</title>
   <link rel="stylesheet" href="assets/css/variables.css">
   <link rel="stylesheet" href="assets/css/global.css">
-  <!-- Salle 07 : Hasard (table de Victoria) -->
-  <link rel="stylesheet" href="assets/blackjack-duel/blackjack-duel.css">
-  <link rel="stylesheet" href="assets/css/pages/salle-hasard.css">
-  <style>
-    .museum-viewport {
-      position: relative;
-      width: 100%;
-      height: 600px;
-      border-radius: var(--radius-md);
-      overflow: hidden;
-      border: 2px solid rgba(255, 255, 255, 0.35);
-      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.65), 0 0 30px rgba(123, 227, 246, 0.2);
-      background: #141724;
-      cursor: grab;
-      user-select: none;
-    }
-    .museum-viewport:active { cursor: grabbing; }
-
-    .hud-overlay {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 1.25rem;
-    }
-
-    .hud-top {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.75rem;
-    }
-
-    .hud-pill {
-      pointer-events: auto;
-      background: rgba(18, 21, 36, 0.82);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      border-radius: 999px;
-      padding: 0.45rem 1rem;
-      font-size: 0.85rem;
-      color: #fff;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    /* Panel flotante al hacer clic en una obra colgada en la pared */
-    .artwork-inspector {
-      pointer-events: auto;
-      position: absolute;
-      right: 1.25rem;
-      bottom: 5.2rem;
-      width: min(360px, calc(100% - 2.5rem));
-      background: rgba(20, 24, 42, 0.92);
-      backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.45);
-      box-shadow: 0 0 30px rgba(123, 227, 246, 0.35);
-      border-radius: 16px;
-      padding: 1.15rem;
-      display: none;
-    }
-    .artwork-inspector.is-visible { display: block; }
-
-    /* Controles inferiores de desplazamiento dentro de la sala */
-    .hud-bottom {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.75rem;
-    }
-
-    .walk-controls {
-      pointer-events: auto;
-      display: flex;
-      gap: 0.5rem;
-      background: rgba(18, 21, 36, 0.82);
-      backdrop-filter: blur(12px);
-      padding: 0.4rem;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-    }
-
-    .walk-btn {
-      background: rgba(255, 255, 255, 0.1);
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      border-radius: 999px;
-      padding: 0.4rem 0.9rem;
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-    .walk-btn:hover {
-      background: rgba(255, 255, 255, 0.25);
-      border-color: #fff;
-    }
-
-    .room-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.55rem;
-      margin-bottom: 1.25rem;
-    }
-    .room-tab {
-      background: var(--color-surface);
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      border-radius: 999px;
-      padding: 0.5rem 1rem;
-      font-size: 0.86rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      transition: all 0.25s;
-    }
-    .room-tab.is-active, .room-tab:hover {
-      background: rgba(255, 255, 255, 0.16);
-      border-color: #ffffff;
-      box-shadow: 0 0 16px rgba(196, 181, 253, 0.4);
-    }
-  </style>
 </head>
 <body>
   <header class="navbar">
@@ -144,551 +15,74 @@
       <nav aria-label="Navigation principale">
         <ul id="nav-menu" class="navbar__menu">
           <li><a href="index.html" class="navbar__link">Accueil</a></li>
-          <li><a href="museum.html" class="navbar__link" aria-current="page">Les Salles 360°</a></li>
+          <li><a href="museum.html" class="navbar__link" aria-current="page">Les Salles</a></li>
           <li><a href="collections.html" class="navbar__link">Collections</a></li>
           <li><a href="plan-musee.html" class="navbar__link">Plan 3D</a></li>
           <li><a href="observatory.html" class="navbar__link">Observatoire</a></li>
           <li><a href="quiz.html" class="navbar__link">Quiz</a></li>
-          <li><a href="collections.html" class="navbar__cta">Explorer</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
   <main class="container" style="padding-top: var(--spacing-lg);">
-    <div style="margin-bottom: 1rem;">
-      <p style="color: var(--color-accent); font-weight: 700; letter-spacing: 0.15em; font-size: 0.82rem;">GALERIE ARCHITECTURALE 3D • 360°</p>
-      <h1 style="font-family: var(--font-display); font-size: clamp(1.9rem, 3.5vw, 2.8rem);">Entrez dans les Galeries HUMANOVA</h1>
-      <p style="color: var(--color-text-muted);">
-        Regardez à 360° avec la souris, avancez dans l'allée centrale et cliquez sur les tableaux lumineux aux murs pour inspecter chaque invention.
-      </p>
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: var(--spacing-md);">
+      <div>
+        <h1>Les 7 Salles du Musée (2026–2046)</h1>
+        <p style="color: var(--color-text-muted);">Parcourez chaque galerie thématique ou explorez l'architecture du musée en 3D.</p>
+      </div>
+      <a href="plan-musee.html" class="btn btn--primary">Ouvrir le plan interactif 3D</a>
     </div>
 
-    <!-- Sélecteur des 7 Salles -->
-    <div id="room-tabs" class="room-tabs" role="tablist" aria-label="Choisir une salle"></div>
-
-    <!-- Salle 3D réaliste à 360° (Image de référence) -->
-    <section class="museum-viewport" id="gallery-3d" aria-label="Visite virtuelle 3D à 360 degrés">
-      <div class="hud-overlay">
-        <div class="hud-top">
-          <div class="hud-pill">
-            <span id="hud-dot" style="width:10px; height:10px; border-radius:50%; background:#a855f7;"></span>
-            <strong id="hud-room-name">Salle 01 — Intelligence artificielle</strong>
-          </div>
-          <div class="hud-pill">
-            ↻ Glisser : Regarder 360° • Clic sur un tableau : Détails
-          </div>
-        </div>
-
-        <!-- Fiche contextuelle quand on clique sur un cadre lumineux du mur -->
-        <aside id="artwork-inspector" class="artwork-inspector" aria-live="polite">
-          <div style="display:flex; justify-content:space-between; align-items:start; gap:0.5rem; margin-bottom:0.5rem;">
-            <span id="insp-badge" class="badge badge--real">Réel</span>
-            <button type="button" id="insp-close" aria-label="Fermer" style="background:none; border:none; color:#fff; font-size:1.2rem; cursor:pointer;">✕</button>
-          </div>
-          <h2 id="insp-title" style="font-size:1.1rem; margin-bottom:0.35rem;">Titre</h2>
-          <p id="insp-desc" style="font-size:0.86rem; color:var(--color-text-muted); margin-bottom:0.85rem;"></p>
-          <a id="insp-link" href="invention.html?id=1" class="btn btn--primary" style="width:100%; padding:0.5rem; font-size:0.85rem;">Ouvrir la capsule complète →</a>
-        </aside>
-
-        <div class="hud-bottom">
-          <div class="walk-controls">
-            <button type="button" id="step-forward" class="walk-btn">↑ Avancer</button>
-            <button type="button" id="step-back" class="walk-btn">↓ Reculer</button>
-            <button type="button" id="view-console" class="walk-btn">Pupitre central</button>
-            <button type="button" id="next-room-btn" class="walk-btn" style="border-color: var(--color-accent); color: var(--color-accent);">Salle suivante →</button>
-          </div>
-          <a id="room-catalog-link" href="collections.html" class="hud-pill" style="text-decoration:none; border-color:#fff;">
-            Voir toute la collection de cette salle ↗
-          </a>
-        </div>
-      </div>
+    <section id="rooms-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--spacing-md);">
+      <p role="status">Chargement des salles...</p>
     </section>
-
-    <!-- Alternative HTML accessible en dessous -->
-    <section id="accessible-rooms-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--spacing-md); margin-top: var(--spacing-xl);"></section>
   </main>
 
   <footer class="footer">
     <div class="container footer__grid">
-      <div><strong>HUMANOVA</strong> — Musée numérique des réussites de l'Humanité</div>
+      <div><strong>HUMANOVA</strong> — Musée numérique des réussites de l'Humanité (2026–2046)</div>
       <div><a href="about.html">À propos</a> • <a href="privacy.html">RGPD</a></div>
     </div>
   </footer>
 
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "https://unpkg.com/three@0.160.0/build/three.module.js"
-      }
-    }
-  </script>
   <script src="assets/js/navigation.js"></script>
-  <!-- Salle 07 : Hasard — le blackjack de Victoria (l'ordre compte) puis la salle -->
-  <script src="assets/blackjack-duel/src/hand.js"></script>
-  <script src="assets/blackjack-duel/src/dealer.js"></script>
-  <script src="assets/blackjack-duel/src/deck.js"></script>
-  <script src="assets/blackjack-duel/src/proba.js"></script>
-  <script src="assets/blackjack-duel/src/croupier.js"></script>
-  <script src="assets/blackjack-duel/src/treasures.js"></script>
-  <script src="assets/blackjack-duel/src/tutorial.js"></script>
-  <script src="assets/blackjack-duel/src/game.js"></script>
-  <script src="assets/blackjack-duel/src/sound.js"></script>
-  <script src="assets/blackjack-duel/src/music.js"></script>
-  <script src="assets/blackjack-duel/src/ui.js"></script>
-  <script src="assets/js/pages/salle-hasard.js"></script>
   <script type="module">
-    import * as THREE from 'three';
     import { getRooms } from './assets/js/services/statisticsService.js';
-    import { getAllInventions } from './assets/js/services/inventionService.js';
+
+    const roomImages = {
+      'Numérique': 'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=800&q=80',
+      'Santé': 'https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=800&q=80',
+      'Espace': 'https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?auto=format&fit=crop&w=800&q=80',
+      'Environnement': 'https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=800&q=80',
+      'Sciences et technologies': 'https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=800&q=80',
+      'Société et humanité': 'https://images.unsplash.com/photo-1639762681485-074b7f938ba0?auto=format&fit=crop&w=800&q=80',
+      'Hasard': 'https://images.unsplash.com/photo-1507413245164-6160d8298b31?auto=format&fit=crop&w=800&q=80'
+    };
 
     document.addEventListener('DOMContentLoaded', async () => {
-      const container = document.getElementById('gallery-3d');
-      const tabsEl = document.getElementById('room-tabs');
-      const inspector = document.getElementById('artwork-inspector');
-
-      const [rooms, allInventions] = await Promise.all([getRooms(), getAllInventions()]);
-
-      // Salle 07 : Hasard (voir assets/js/pages/salle-hasard.js)
-      // Elle est déclarée dans data/rooms.json ; on la marque comme salle de jeu.
-      const hasard = window.SalleHasard;
-      if (hasard) {
-        const idx = rooms.findIndex(r => r.id === hasard.room.id);
-        if (idx >= 0) rooms[idx] = Object.assign({}, rooms[idx], { hasard: true });
-        else rooms.push(hasard.room);
+      const grid = document.getElementById('rooms-grid');
+      try {
+        const rooms = await getRooms();
+        grid.innerHTML = rooms.map((room, idx) => {
+          const catParam = encodeURIComponent(room.theme || 'all');
+          const imgUrl = roomImages[room.theme] || 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80';
+          return `
+            <article style="border-top: 4px solid ${room.color}; border-radius: var(--radius-md); padding: var(--spacing-md); display: flex; flex-direction: column; justify-content: space-between;">
+              <div>
+                <img src="${imgUrl}" alt="Galerie ${room.name}" loading="lazy"
+                     style="width: 100%; height: 170px; object-fit: cover; border-radius: var(--radius-sm); margin-bottom: 0.9rem; border: 1px solid rgba(255,255,255,0.25);">
+                <span style="font-size: 0.78rem; font-weight: 800; color: ${room.color}; letter-spacing: 0.08em;">SALLE 0${idx + 1} • ${room.theme.toUpperCase()}</span>
+                <h2 style="font-size: 1.25rem; margin: 0.35rem 0 0.6rem;">${room.name}</h2>
+                <p style="color: var(--color-text-muted); margin-bottom: 1.25rem;">${room.summary}</p>
+              </div>
+              <a href="collections.html?category=${catParam}" class="btn btn--outline" style="text-align: center;">Entrer dans la salle →</a>
+            </article>
+          `;
+        }).join('');
+      } catch (e) {
+        grid.innerHTML = `<p role="alert">Erreur de chargement des salles.</p>`;
       }
-      let currentRoomIndex = 0;
-
-      // 1. Initialisation Scène 3D Architecturale Réaliste (inspirée de l'image de référence)
-      const scene = new THREE.Scene();
-      scene.background = new THREE.Color(0x161826);
-      scene.fog = new THREE.Fog(0x161826, 12, 34);
-
-      const camera = new THREE.PerspectiveCamera(68, container.clientWidth / container.clientHeight, 0.1, 60);
-      // Position du visiteur à hauteur d'yeux (y = 1.7m) à l'entrée de la galerie
-      const playerPos = new THREE.Vector3(0, 1.7, 9.5);
-      const targetPos = new THREE.Vector3(0, 1.7, 9.5);
-      camera.position.copy(playerPos);
-
-      const renderer = new THREE.WebGLRenderer({ antialias: true });
-      renderer.setSize(container.clientWidth, container.clientHeight);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-      renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.15;
-      container.insertBefore(renderer.domElement, container.firstChild);
-
-      // Dimensions de la salle : Largeur 9m, Hauteur 4.8m, Longueur 24m
-      const W = 9, H = 4.8, L = 24;
-
-      // Lumières architecturales (ambiance lavanda au sol + turquoise au plafond)
-      scene.add(new THREE.AmbientLight(0xdbeafe, 0.65));
-
-      const ceilingLight = new THREE.PointLight(0x7be3f6, 4.5, 22);
-      ceilingLight.position.set(0, 4.2, 0);
-      scene.add(ceilingLight);
-
-      const floorGlowLeft = new THREE.PointLight(0xc4b5fd, 3.2, 18);
-      floorGlowLeft.position.set(-3.2, 0.5, 2);
-      scene.add(floorGlowLeft);
-
-      const floorGlowRight = new THREE.PointLight(0xc4b5fd, 3.2, 18);
-      floorGlowRight.position.set(3.2, 0.5, 2);
-      scene.add(floorGlowRight);
-
-      // Sol poli lavanda/gris clair réfléchissant la lumière (comme l'image)
-      const floorMat = new THREE.MeshStandardMaterial({
-        color: 0xd8d4f2,
-        roughness: 0.22,
-        metalness: 0.18
-      });
-      const floor = new THREE.Mesh(new THREE.PlaneGeometry(W, L), floorMat);
-      floor.rotation.x = -Math.PI / 2;
-      scene.add(floor);
-
-      // Bandes LED lavanda au ras des plinthes gauche et droite
-      const stripGeo = new THREE.BoxGeometry(0.12, 0.08, L);
-      const stripMat = new THREE.MeshBasicMaterial({ color: 0xe9d5ff });
-      const stripL = new THREE.Mesh(stripGeo, stripMat);
-      stripL.position.set(-W / 2 + 0.15, 0.04, 0);
-      const stripR = new THREE.Mesh(stripGeo, stripMat);
-      stripR.position.set(W / 2 - 0.15, 0.04, 0);
-      scene.add(stripL, stripR);
-
-      // Murs latéraux gris anthracite mat
-      const wallMat = new THREE.MeshStandardMaterial({ color: 0x26293a, roughness: 0.75 });
-      const leftWall = new THREE.Mesh(new THREE.PlaneGeometry(L, H), wallMat);
-      leftWall.position.set(-W / 2, H / 2, 0);
-      leftWall.rotation.y = Math.PI / 2;
-
-      const rightWall = new THREE.Mesh(new THREE.PlaneGeometry(L, H), wallMat);
-      rightWall.position.set(W / 2, H / 2, 0);
-      rightWall.rotation.y = -Math.PI / 2;
-
-      const backWall = new THREE.Mesh(new THREE.PlaneGeometry(W, H), wallMat);
-      backWall.position.set(0, H / 2, -L / 2);
-
-      const frontWall = new THREE.Mesh(new THREE.PlaneGeometry(W, H), wallMat);
-      frontWall.position.set(0, H / 2, L / 2);
-      frontWall.rotation.y = Math.PI;
-      scene.add(leftWall, rightWall, backWall, frontWall);
-
-      // Verrière céleste lumineuse au plafond (comme le dôme turquoise de l'image)
-      const ceilingDark = new THREE.Mesh(
-        new THREE.PlaneGeometry(W, L),
-        new THREE.MeshStandardMaterial({ color: 0x1b1e2e, roughness: 0.8 })
-      );
-      ceilingDark.position.set(0, H, 0);
-      ceilingDark.rotation.x = Math.PI / 2;
-      scene.add(ceilingDark);
-
-      const skyCanvas = document.createElement('canvas');
-      skyCanvas.width = 512;
-      skyCanvas.height = 1024;
-      const sctx = skyCanvas.getContext('2d');
-      const grad = sctx.createRadialGradient(256, 512, 30, 256, 512, 460);
-      grad.addColorStop(0, '#a5f3fc');
-      grad.addColorStop(0.45, '#38bdf8');
-      grad.addColorStop(0.8, '#6366f1');
-      grad.addColorStop(1, '#1e1b4b');
-      sctx.fillStyle = grad;
-      sctx.fillRect(0, 0, 512, 1024);
-      // Ondes organiques lumineuses
-      sctx.strokeStyle = 'rgba(255,255,255,0.45)';
-      sctx.lineWidth = 4;
-      sctx.beginPath();
-      sctx.ellipse(256, 512, 180, 360, 0.2, 0, Math.PI * 2);
-      sctx.stroke();
-
-      const skylight = new THREE.Mesh(
-        new THREE.PlaneGeometry(5.2, 15.5),
-        new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(skyCanvas) })
-      );
-      skylight.position.set(0, H - 0.03, -1);
-      skylight.rotation.x = Math.PI / 2;
-      scene.add(skylight);
-
-      // Pupitre / Console interactive en verre lumineux au centre de la salle (Image)
-      const consoleGroup = new THREE.Group();
-      const basePedestal = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.75, 0.95, 0.95, 24),
-        new THREE.MeshStandardMaterial({ color: 0xcbd5e1, metalness: 0.5, roughness: 0.25 })
-      );
-      basePedestal.position.y = 0.48;
-
-      const glassTop = new THREE.Mesh(
-        new THREE.BoxGeometry(2.3, 0.08, 1.05),
-        new THREE.MeshPhysicalMaterial({
-          color: 0xe0f2fe,
-          transparent: true,
-          opacity: 0.75,
-          roughness: 0.1
-        })
-      );
-      glassTop.position.y = 0.98;
-      glassTop.rotation.x = 0.18;
-
-      const neonEdge = new THREE.Mesh(
-        new THREE.BoxGeometry(2.36, 0.04, 1.1),
-        new THREE.MeshBasicMaterial({ color: 0xffffff })
-      );
-      neonEdge.position.y = 0.96;
-      neonEdge.rotation.x = 0.18;
-
-      consoleGroup.add(basePedestal, glassTop, neonEdge);
-      consoleGroup.position.set(0, 0, 1.5);
-      scene.add(consoleGroup);
-
-      // Salle Hasard : panneau « Table de Victoria » au-dessus du pupitre (cliquable)
-      let tableSign = null;
-      if (hasard) {
-        tableSign = new THREE.Mesh(
-          new THREE.PlaneGeometry(2.4, 0.7),
-          new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(hasard.tableSign()), transparent: true })
-        );
-        tableSign.position.set(0, 1.75, 0);
-        tableSign.visible = false;
-        consoleGroup.add(tableSign);
-      }
-
-      // Arche / Portail lumineux au fond de la salle (passage vers la salle suivante)
-      const portalFrame = new THREE.Mesh(
-        new THREE.BoxGeometry(2.4, 3.1, 0.2),
-        new THREE.MeshBasicMaterial({ color: 0x7be3f6 })
-      );
-      portalFrame.position.set(0, 1.55, -L / 2 + 0.12);
-      const portalInner = new THREE.Mesh(
-        new THREE.BoxGeometry(2.1, 2.95, 0.24),
-        new THREE.MeshStandardMaterial({ color: 0x1e2235 })
-      );
-      portalInner.position.set(0, 1.5, -L / 2 + 0.13);
-      const ovalSign = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.32, 0.32, 0.12, 24),
-        new THREE.MeshBasicMaterial({ color: 0x7be3f6 })
-      );
-      ovalSign.rotation.z = Math.PI / 2;
-      ovalSign.rotation.y = Math.PI / 2;
-      ovalSign.scale.set(1, 2.2, 1);
-      ovalSign.position.set(0, 3.55, -L / 2 + 0.15);
-      scene.add(portalFrame, portalInner, ovalSign);
-
-      // Groupe dynamique des vitrines murales (tableaux rétroéclairés avec bordure blanche)
-      const framesGroup = new THREE.Group();
-      scene.add(framesGroup);
-      let clickableArtworks = [];
-
-      const texLoader = new THREE.TextureLoader();
-      texLoader.setCrossOrigin('anonymous');
-
-      function populateRoomArtworks(room) {
-        while (framesGroup.children.length > 0) {
-          framesGroup.remove(framesGroup.children[0]);
-        }
-        clickableArtworks = [];
-
-        // Filtrer les œuvres de la salle (ou compléter si moins de 6)
-        let roomItems = allInventions.filter(i => i.category === room.category);
-        if (roomItems.length < 4) {
-          roomItems = [...roomItems, ...allInventions.filter(i => i.category !== room.category)].slice(0, 6);
-        } else {
-          roomItems = roomItems.slice(0, 6);
-        }
-        // Salle Hasard : ses propres tableaux (verrouillés tant que le palier n'est pas atteint)
-        if (room.hasard) roomItems = hasard.items();
-
-        // Emplacements sur le mur gauche (-W/2) et le mur droit (+W/2)
-        const slots = [
-          { x: -W / 2 + 0.06, z: 5.5, rotY: Math.PI / 2 },
-          { x: -W / 2 + 0.06, z: 0.5, rotY: Math.PI / 2 },
-          { x: -W / 2 + 0.06, z: -4.5, rotY: Math.PI / 2 },
-          { x:  W / 2 - 0.06, z: 5.5, rotY: -Math.PI / 2 },
-          { x:  W / 2 - 0.06, z: 0.5, rotY: -Math.PI / 2 },
-          { x:  W / 2 - 0.06, z: -4.5, rotY: -Math.PI / 2 }
-        ];
-
-        roomItems.forEach((item, idx) => {
-          const slot = slots[idx];
-          const holder = new THREE.Group();
-          holder.position.set(slot.x, 2.15, slot.z);
-          holder.rotation.y = slot.rotY;
-
-          // Cadre blanc lumineux rétroéclairé (comme sur les murs de l'image)
-          const borderMesh = new THREE.Mesh(
-            new THREE.PlaneGeometry(3.85, 2.65),
-            new THREE.MeshBasicMaterial({ color: 0xffffff })
-          );
-
-          // Toile / Écran de l'œuvre
-          const artMat = new THREE.MeshBasicMaterial({ color: 0x334155 });
-          texLoader.load(item.image, (tex) => {
-            tex.colorSpace = THREE.SRGBColorSpace;
-            artMat.map = tex;
-            artMat.color.set(0xffffff);
-            artMat.needsUpdate = true;
-          });
-
-          const artMesh = new THREE.Mesh(new THREE.PlaneGeometry(3.72, 2.52), artMat);
-          artMesh.position.z = 0.02;
-          artMesh.userData = { invention: item };
-
-          // Cartouche titre en bas du cadre
-          const labelCanvas = document.createElement('canvas');
-          labelCanvas.width = 512;
-          labelCanvas.height = 64;
-          const lctx = labelCanvas.getContext('2d');
-          lctx.fillStyle = 'rgba(10, 14, 28, 0.88)';
-          lctx.fillRect(0, 0, 512, 64);
-          lctx.fillStyle = '#ffffff';
-          lctx.font = 'bold 22px sans-serif';
-          lctx.fillText(`${item.year} — ${item.title.slice(0, 32)}`, 18, 40);
-
-          const labelMesh = new THREE.Mesh(
-            new THREE.PlaneGeometry(3.72, 0.42),
-            new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(labelCanvas), transparent: true })
-          );
-          labelMesh.position.set(0, -1.05, 0.03);
-
-          holder.add(borderMesh, artMesh, labelMesh);
-          framesGroup.add(holder);
-          clickableArtworks.push(artMesh);
-        });
-      }
-
-      function selectRoom(index) {
-        currentRoomIndex = (index + rooms.length) % rooms.length;
-        const room = rooms[currentRoomIndex];
-
-        document.querySelectorAll('.room-tab').forEach((t, i) => t.classList.toggle('is-active', i === currentRoomIndex));
-        document.getElementById('hud-dot').style.background = room.color;
-        document.getElementById('hud-room-name').textContent = `${room.number} — ${room.name}`;
-        document.getElementById('room-catalog-link').href = `collections.html?category=${encodeURIComponent(room.category)}`;
-
-        // Teinte subtile des néons de la salle selon la couleur du thème
-        ceilingLight.color.set(room.color);
-        portalFrame.material.color.set(room.color);
-        ovalSign.material.color.set(room.color);
-
-        // Replacer le visiteur à l'entrée de la salle
-        targetPos.set(0, 1.7, 9.5);
-        inspector.classList.remove('is-visible');
-        populateRoomArtworks(room);
-
-        // Salle Hasard : table de jeu verte, panneau, portail doré si la salle secrète est ouverte
-        if (tableSign) tableSign.visible = !!room.hasard;
-        glassTop.material.color.set(room.hasard ? 0x10b981 : 0xe0f2fe);
-        document.getElementById('room-catalog-link').style.display = room.hasard ? 'none' : '';
-        if (room.hasard) {
-          portalFrame.material.color.set(hasard.secretOpen() ? 0xffd166 : 0x475569);
-          ovalSign.material.color.set(hasard.secretOpen() ? 0xffd166 : 0x475569);
-          hasard.welcome();
-        }
-      }
-
-      // Onglets des 7 salles
-      tabsEl.innerHTML = rooms.map((r, i) => `
-        <button type="button" class="room-tab ${i === 0 ? 'is-active' : ''}" data-idx="${i}" ${r.hasard ? 'data-hasard' : ''}>
-          <span style="width:10px; height:10px; border-radius:50%; background:${r.color};"></span>
-          ${r.number} : ${r.name}
-        </button>
-      `).join('');
-
-      tabsEl.querySelectorAll('button').forEach(btn => {
-        btn.addEventListener('click', () => selectRoom(Number(btn.dataset.idx)));
-      });
-
-      // Grille HTML accessible sous la vue 3D
-      document.getElementById('accessible-rooms-grid').innerHTML = rooms.map((r, i) => `
-        <article style="background:var(--color-surface); border:1px solid rgba(255,255,255,0.22); border-top:4px solid ${r.color}; border-radius:16px; padding:1.25rem;">
-          <span style="color:${r.color}; font-weight:800; font-size:0.8rem;">${r.number} • ${r.colorName.toUpperCase()}</span>
-          <h3 style="margin:0.3rem 0;">${r.name}</h3>
-          <p style="color:var(--color-text-muted); font-size:0.9rem; margin-bottom:1rem;">${r.summary}</p>
-          <div style="display:flex; gap:0.5rem;">
-            <button type="button" class="btn btn--neon" style="padding:0.45rem 0.9rem; font-size:0.82rem;" data-enter-idx="${i}">Entrer en 360°</button>
-            ${r.hasard
-              ? '<button type="button" class="btn btn--ghost" style="padding:0.45rem 0.9rem; font-size:0.82rem;" data-sh-play>🃏 Jouer avec Victoria</button>'
-              : `<a href="collections.html?category=${encodeURIComponent(r.category)}" class="btn btn--ghost" style="padding:0.45rem 0.9rem; font-size:0.82rem;">Catalogue</a>`}
-          </div>
-        </article>
-      `).join('');
-
-      document.querySelectorAll('[data-enter-idx]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          selectRoom(Number(btn.dataset.enterIdx));
-          container.scrollIntoView({ behavior: 'smooth' });
-        });
-      });
-
-      // Rotation caméra 360° (souris / tactile) + Clic sur les tableaux
-      let isDragging = false, movedDistance = 0, prevX = 0, prevY = 0;
-      let yaw = 0, pitch = 0;
-      const raycaster = new THREE.Raycaster();
-      const pointer = new THREE.Vector2();
-
-      renderer.domElement.addEventListener('pointerdown', (e) => {
-        isDragging = true;
-        movedDistance = 0;
-        prevX = e.clientX;
-        prevY = e.clientY;
-      });
-
-      window.addEventListener('pointermove', (e) => {
-        if (!isDragging) return;
-        const dx = e.clientX - prevX;
-        const dy = e.clientY - prevY;
-        movedDistance += Math.abs(dx) + Math.abs(dy);
-        yaw += dx * 0.004;
-        pitch = Math.max(-0.65, Math.min(0.65, pitch + dy * 0.004));
-        prevX = e.clientX;
-        prevY = e.clientY;
-      });
-
-      window.addEventListener('pointerup', (e) => {
-        if (!isDragging) return;
-        isDragging = false;
-        // Si c'est un clic net (sans glisser), vérifier si on a cliqué sur un tableau ou le portail
-        if (movedDistance < 6) {
-          const rect = renderer.domElement.getBoundingClientRect();
-          pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-          pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
-          raycaster.setFromCamera(pointer, camera);
-
-          const artHits = raycaster.intersectObjects(clickableArtworks);
-          if (artHits.length > 0) {
-            const inv = artHits[0].object.userData.invention;
-            if (inv.hasard) { hasard.inspect(inv); return; }
-            document.getElementById('insp-badge').className = `badge badge--${inv.type}`;
-            document.getElementById('insp-badge').textContent = inv.type === 'real' ? `✓ Réel • ${inv.year}` : `✦ 2046 • ${inv.year}`;
-            document.getElementById('insp-title').textContent = inv.title;
-            document.getElementById('insp-desc').textContent = inv.description;
-            document.getElementById('insp-link').href = `invention.html?id=${inv.id}`;
-            inspector.classList.add('is-visible');
-            return;
-          }
-
-          // Salle Hasard : la table centrale ouvre le jeu
-          if (rooms[currentRoomIndex].hasard && raycaster.intersectObjects(consoleGroup.children).length > 0) {
-            hasard.openGame();
-            return;
-          }
-
-          const portalHits = raycaster.intersectObjects([portalFrame, portalInner]);
-          if (portalHits.length > 0) {
-            // Salle Hasard : le portail mène à la salle secrète (10 000 jetons)
-            if (rooms[currentRoomIndex].hasard) { hasard.portal(); return; }
-            selectRoom(currentRoomIndex + 1);
-          }
-        }
-      });
-
-      document.getElementById('insp-close').addEventListener('click', () => inspector.classList.remove('is-visible'));
-
-      // Déplacement dans la galerie (boutons + clavier Flèches / W / S)
-      function moveForward(step) {
-        targetPos.z = Math.max(-8.5, Math.min(10.2, targetPos.z - step));
-      }
-      document.getElementById('step-forward').addEventListener('click', () => moveForward(2.5));
-      document.getElementById('step-back').addEventListener('click', () => moveForward(-2.5));
-      document.getElementById('view-console').addEventListener('click', () => {
-        targetPos.set(0, 1.7, 3.6);
-        yaw = 0;
-        pitch = -0.12;
-      });
-      document.getElementById('next-room-btn').addEventListener('click', () => selectRoom(currentRoomIndex + 1));
-
-      window.addEventListener('keydown', (e) => {
-        if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') moveForward(1.5);
-        if (e.key === 'ArrowDown' || e.key === 's' || e.key === 'S') moveForward(-1.5);
-        if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') yaw += 0.12;
-        if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') yaw -= 0.12;
-      });
-
-      window.addEventListener('resize', () => {
-        camera.aspect = container.clientWidth / container.clientHeight;
-        camera.updateProjectionMatrix();
-        renderer.setSize(container.clientWidth, container.clientHeight);
-      });
-
-      // Quand des tableaux sont restaurés au blackjack, on redessine la salle Hasard
-      if (hasard) hasard.onChange = () => { if (rooms[currentRoomIndex].hasard) selectRoom(currentRoomIndex); };
-
-      // Lien direct : museum.html#hasard ouvre la salle 07
-      selectRoom(location.hash === '#hasard' && hasard ? rooms.length - 1 : 0);
-
-      function animate() {
-        requestAnimationFrame(animate);
-        // Déplacement fluide du visiteur
-        playerPos.lerp(targetPos, 0.08);
-        camera.position.copy(playerPos);
-
-        // Orientation 360° autour du visiteur
-        const lookTarget = new THREE.Vector3(
-          playerPos.x - Math.sin(yaw) * Math.cos(pitch),
-          playerPos.y + Math.sin(pitch),
-          playerPos.z - Math.cos(yaw) * Math.cos(pitch)
-        );
-        camera.lookAt(lookTarget);
-        renderer.render(scene, camera);
-      }
-      animate();
     });
   </script>
 </body>
