@@ -73,7 +73,7 @@
     { icon: '🌊', year: '2034', title: 'Les océans commencent à se nettoyer', text: 'Des enzymes descendantes de celle de 2018 recyclent les bouteilles à l’infini ; les premières zones d’océan sont déclarées « sans microplastique ».' },
     { icon: '💊', year: '2029', title: 'L’antibiotique trouvé par erreur', text: 'Une IA chargée d’inventer un colorant textile propose une molécule ratée… qui tue les bactéries résistantes à tous les antibiotiques. Un clin d’œil à Fleming (1928).' },
     { icon: '☕', year: '2043', title: 'Le café supraconducteur', text: 'Une étudiante renverse son café sur un échantillon oublié : le mélange conduit l’électricité sans perte à température ambiante.' },
-    { icon: '📜', year: '2026', title: 'Le prompt originel', text: 'Le prompt qui vous a envoyé en 2046 disait exactement… « n’importe quoi ». Et Victoria a posé ses cartes : « Je démissionne. Je pars ouvrir un musée. »' },
+    { icon: '🃏', egg: true, title: 'Victoria démissionne', text: 'Vous avez battu la banque, ce qui n’arrive même pas en 2046. Victoria pose ses cartes : « Je démissionne. Je pars ouvrir un musée. »' },
   ];
 
   /* ------------------------------------------------------------------ */
@@ -212,7 +212,7 @@
             ${SECRET.map((s, i) => `
               <article class="sh-secret__item" style="--i:${i}">
                 <div class="sh-secret__icon" aria-hidden="true">${s.icon}</div>
-                <span class="badge badge--fiction">✦ Projection · ${s.year}</span>
+                <span class="badge badge--fiction">${s.egg ? '🎰 Easter egg' : '✦ Projection · ' + s.year}</span>
                 <h3>${s.title}</h3>
                 <p>${s.text}</p>
               </article>`).join('')}

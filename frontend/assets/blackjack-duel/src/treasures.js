@@ -50,11 +50,11 @@
     {
       at: 10000,
       id: 'secret',
-      icon: '🔮',
-      year: '2026',
-      title: 'Salle secrète : le prompt originel',
-      text: 'Le trésor le plus précieux du musée : le prompt qui vous a envoyé en 2046. Il disait exactement… « n’importe quoi ».',
-      finale: 'Vous avez battu la banque, ce qui n’arrive même pas en 2046. Victoria pose ses cartes : « Je démissionne. Je pars ouvrir un musée. »',
+      icon: '🃏',
+      year: '2046',
+      title: 'Salle secrète : Victoria démissionne',
+      text: 'Vous avez battu la banque, ce qui n’arrive même pas en 2046. Le portail doré de la Salle du Hasard s’ouvre sur la salle secrète 2026–2046.',
+      finale: 'Victoria pose ses cartes : « Je démissionne. Je pars ouvrir un musée. »',
     },
   ];
 })(window.BlackjackDuel = window.BlackjackDuel || {});
