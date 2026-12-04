@@ -10,3 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 });
+
+import('./components/copilotWidget.js').then(({ initCopilotWidget }) => {
+  initCopilotWidget();
+});

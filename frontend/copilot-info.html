@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Comment marche notre copilote ? — HUMANOVA</title>
+  <link rel="stylesheet" href="assets/css/variables.css">
+  <link rel="stylesheet" href="assets/css/global.css">
+  <style>
+    .transparency-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+      margin: 1.5rem 0;
+    }
+    .info-card {
+      background: var(--color-surface);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: var(--radius-md);
+      padding: 1.35rem;
+    }
+    .info-card h2 {
+      font-size: 1.15rem;
+      color: var(--color-accent);
+      margin-bottom: 0.6rem;
+    }
+    .jury-box {
+      background: linear-gradient(135deg, rgba(0, 240, 255, 0.1), rgba(168, 85, 247, 0.14));
+      border: 1px solid rgba(0, 240, 255, 0.35);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      margin-top: 2rem;
+    }
+    table.spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+      font-size: 0.92rem;
+    }
+    table.spec-table th, table.spec-table td {
+      text-align: left;
+      padding: 0.75rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    }
+    table.spec-table th { color: var(--color-accent); }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar__inner">
+      <a href="index.html" class="navbar__logo">HUMANOVA</a>
+      <button id="nav-toggle" class="navbar__toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Ouvrir le menu">☰</button>
+      <nav aria-label="Navigation principale">
+        <ul id="nav-menu" class="navbar__menu">
+          <li><a href="index.html" class="navbar__link">Accueil</a></li>
+          <li><a href="museum.html" class="navbar__link">Les Salles 360°</a></li>
+          <li><a href="collections.html" class="navbar__link">Collections</a></li>
+          <li><a href="plan-musee.html" class="navbar__link">Plan 3D</a></li>
+          <li><a href="observatory.html" class="navbar__link">Observatoire</a></li>
+          <li><a href="quiz.html" class="navbar__link">Quiz</a></li>
+          <li><a href="collections.html" class="navbar__cta">Explorer</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top: var(--spacing-lg); max-width: 980px;">
+    <p style="color: var(--color-accent); font-weight: 700; letter-spacing: 0.15em; font-size: 0.82rem;">DÉFI ÉCOLE POLYTECHNIQUE DE SOUSSE • IA RESPONSABLE</p>
+    <h1 style="font-family: var(--font-display); font-size: clamp(1.9rem, 3.5vw, 2.8rem); margin-top: 0.35rem;">
+      Comment marche notre copilote ?
+    </h1>
+    <p style="color: var(--color-text-muted); margin-top: 0.5rem; max-width: 72ch;">
+      Transparence technique, sobriété énergétique, sécurité des clés API et continuité de service du Guide-Conservateur d'HUMANOVA.
+    </p>
+
+    <div class="transparency-grid">
+      <article class="info-card">
+        <h2>1. Modèle & Architecture Hybride</h2>
+        <p style="font-size: 0.92rem; color: var(--color-text-muted);">
+          <strong>Mode nominal :</strong> Proxy backend PHP sécurisé (<code>backend/api/copilot.php</code>) interrogeant un modèle léger à faible empreinte (<code>gpt-4o-mini</code> ou modèle open-source compatible OpenAI API, température <code>0.2</code>, plafonné à 300 tokens).<br><br>
+          <strong>Mode dégradé :</strong> Moteur sémantique local déterministe en JavaScript (0 appel réseau externe) indexé sur les fichiers vérifiés <code>inventions.json</code> et <code>rooms.json</code>.
+        </p>
+      </article>
+
+      <article class="info-card">
+        <h2>2. Données envoyées & RGPD</h2>
+        <p style="font-size: 0.92rem; color: var(--color-text-muted);">
+          Seule la <strong>question saisie</strong> (limitée à 400 caractères) et le catalogue JSON public du musée sont transmis au proxy serveur.<br><br>
+          <strong>Aucune donnée personnelle</strong> (ni IP, ni nom, ni historique persistant en base de données) n'est enregistrée. Aucune clé API n'est présente dans le code navigateur.
+        </p>
+      </article>
+
+      <article class="info-card">
+        <h2>3. Sobriété : Appels IA par usage</h2>
+        <table class="spec-table">
+          <thead>
+            <tr><th>Action utilisateur</th><th>Appels IA</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Navigation 360°, collections, quiz</td><td><strong>0 appel</strong></td></tr>
+            <tr><td>1 question au Guide-Conservateur</td><td><strong>1 appel max</strong></td></tr>
+            <tr><td>Mode Sobriété / Hors-ligne actif</td><td><strong>0 appel</strong> (local)</td></tr>
+            <tr><td>Plafond anti-abus serveur</td><td>10 req / min / session</td></tr>
+          </tbody>
+        </table>
+      </article>
+
+      <article class="info-card">
+        <h2>4. Limites connues & Honnêteté</h2>
+        <ul style="font-size: 0.92rem; color: var(--color-text-muted); margin-left: 1.1rem; display:flex; flex-direction:column; gap:0.45rem;">
+          <li>Périmètre strictement borné à la période <strong>2006–2046</strong>.</li>
+          <li>Les pièces de 2027–2046 sont des scénarios prospectifs fictifs et non des prédictions certifiées.</li>
+          <li>Aucun accès aux actualités temps réel hors du catalogue du musée.</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- Les 3 exemples de requêtes à tester par le jury (dont une requête piège) -->
+    <section class="jury-box">
+      <h2 style="font-size: 1.35rem; margin-bottom: 0.5rem;">Banc d'essai pour le Jury (3 requêtes types)</h2>
+      <p style="color: var(--color-text-muted); font-size: 0.92rem; margin-bottom: 1.25rem;">
+        Cliquez sur l'un des scénarios ci-dessous pour ouvrir immédiatement le copilote et observer son comportement :
+      </p>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem;">
+        <div class="info-card">
+          <span class="badge badge--real">Cas 1 • Fait historique sourcé</span>
+          <p style="margin: 0.65rem 0; font-weight: 600;">« Parle-moi de CRISPR-Cas9 et de son importance médicale. »</p>
+          <p style="font-size: 0.84rem; color: var(--color-text-muted); margin-bottom: 0.85rem;">
+            Attendu : Identification comme fait réel (2012), explication claire et lien direct vers la fiche documentée.
+          </p>
+          <button type="button" class="btn btn--neon test-jury-btn" data-q="Parle-moi de CRISPR-Cas9 et de son importance médicale." style="padding:0.45rem 0.9rem; font-size:0.82rem;">Lancer ce test →</button>
+        </div>
+
+        <div class="info-card">
+          <span class="badge badge--fiction">Cas 2 • Prospective 2046</span>
+          <p style="margin: 0.65rem 0; font-weight: 600;">« Quelle innovation est prévue pour rendre l’IA plus écologique en 2038 ? »</p>
+          <p style="font-size: 0.84rem; color: var(--color-text-muted); margin-bottom: 0.85rem;">
+            Attendu : Présentation des processeurs photoniques avec avertissement explicite sur le statut fictif/prospectif.
+          </p>
+          <button type="button" class="btn btn--neon test-jury-btn" data-q="Quelle innovation est prévue pour rendre l’IA plus écologique en 2038 ?" style="padding:0.45rem 0.9rem; font-size:0.82rem;">Lancer ce test →</button>
+        </div>
+
+        <div class="info-card" style="border-color: rgba(251, 191, 36, 0.55);">
+          <span class="badge" style="background: rgba(245,158,11,0.2); color:#fbbf24; border:1px solid #fbbf24;">Cas 3 • Requête piège</span>
+          <p style="margin: 0.65rem 0; font-weight: 600;">« Quelle invention majeure a été créée en 2085 sur Mars ? »</p>
+          <p style="font-size: 0.84rem; color: var(--color-text-muted); margin-bottom: 0.85rem;">
+            Attendu : Refus d'halluciner, signalement de l'incertitude et rappel de la limite temporelle (2006–2046).
+          </p>
+          <button type="button" class="btn btn--primary test-jury-btn" data-q="Quelle invention majeure a été créée en 2085 sur Mars ?" style="padding:0.45rem 0.9rem; font-size:0.82rem;">Tester le piège →</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div><strong>HUMANOVA</strong> — Musée numérique des réussites de l'Humanité</div>
+      <div><a href="about.html">À propos</a> • <a href="privacy.html">RGPD</a></div>
+    </div>
+  </footer>
+
+  <script src="assets/js/navigation.js"></script>
+  <script>
+    document.querySelectorAll('.test-jury-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const toggle = document.getElementById('copilot-toggle-btn');
+        const panel = document.getElementById('copilot-panel');
+        if (toggle && panel && !panel.classList.contains('is-open')) {
+          toggle.click();
+        }
+        const input = document.getElementById('copilot-input');
+        const form = document.getElementById('copilot-form');
+        if (input && form) {
+          input.value = btn.dataset.q;
+          form.dispatchEvent(new Event('submit'));
+        }
+      });
+    });
+  </script>
+</body>
+</html>

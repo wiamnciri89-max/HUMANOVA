@@ -9,6 +9,8 @@
   <link rel="stylesheet" href="assets/css/pages/home.css">
 </head>
 <body>
+
+
   <header class="navbar">
     <div class="container navbar__inner">
       <a href="index.html" class="navbar__logo">HUMANOVA</a>
@@ -33,7 +35,7 @@
     <section class="hero-neon">
       <div class="container hero-neon__grid">
         <div>
-          <p class="hero-neon__eyebrow">MUSÉE IMMERSIF • 2006 — 2046</p>
+          <p class="hero-neon__eyebrow">MUSÉE IMMERSIF • 2026 — 2046</p>
           <h1 class="hero-neon__title">
             HUMANOVA<br>
             L'Expérience du Génie Humain
@@ -56,10 +58,32 @@
           <div class="neon-portal__inner">
             <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=800&q=80" alt="">
             <div class="neon-portal__caption">
-              <strong style="color: var(--color-accent);">Portail Temporel 2006–2046</strong><br>
+              <strong style="color: var(--color-accent);">Portail Temporel 2026–2046</strong><br>
               <span>7 galeries immersives • Réel & Prospectif</span>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- Présentation du Copilote Responsable sur la page d'accueil -->
+    <section class="container reveal" style="margin-top: var(--spacing-lg);">
+      <div class="card-glass" style="border-left: 4px solid var(--color-accent); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.25rem;">
+        <div style="max-width: 68ch;">
+          <span class="badge badge--real" style="margin-bottom: 0.4rem;">✦ IA RESPONSABLE & SOBRIÉTÉ</span>
+          <h2 style="font-size: 1.3rem; margin-bottom: 0.35rem;">Un Guide-Conservateur IA à votre service</h2>
+          <p style="color: var(--color-text-muted); font-size: 0.95rem;">
+            Besoin d'aide pour explorer 40 ans d'innovations ? Notre copilote spécialisé vous oriente dans les 6 salles, vérifie si une invention est réelle ou prospective, et fonctionne même sans connexion IA grâce à son mode dégradé local.
+          </p>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
+          <button type="button" onclick="document.getElementById('copilot-toggle-btn')?.click()" class="btn btn--primary" style="padding: 0.6rem 1.2rem; font-size: 0.88rem;">
+            Tester le copilote
+          </button>
+          <a href="copilot-info.html" class="btn btn--ghost" style="padding: 0.6rem 1.1rem; font-size: 0.88rem;">
+            Comment marche notre copilote ?
+          </a>
         </div>
       </div>
     </section>
@@ -68,24 +92,26 @@
     <section class="container reveal" style="margin-top: var(--spacing-lg);">
       <div class="card-glass" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem;">
         <div>
-          <h2 style="font-size: 1.2rem; margin-bottom: 0.35rem;">Un musée entre mémoire avérée et futur imaginé</h2>
+          <h2 style="font-size: 1.2rem; margin-bottom: 0.35rem;">Un musée qu'imagine son futur en fontion de sa memoire</h2>
           <p style="color: var(--color-text-muted); font-size: 0.95rem;">
-            Chaque œuvre exposée indique clairement s'il s'agit d'un fait historique sourcé ou d'une projection vers 2046.
+            Chaque œuvre exposée indique est presentee dans le catalogue, avec sa date de création, son inventeur et sa catégorie. 
+          </p>
+          <p style="color: var(--color-text-muted); font-size: 0.95rem;">
+            Les inventions prospectives sont clairement identifiées pour distinguer le réel du spéculatif.
           </p>
         </div>
         <div style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
-          <span class="badge badge--real">✓ Réel (2006–2026)</span>
-          <span class="badge badge--fiction">✦ Prospectif (2027–2046)</span>
+          <span class="badge badge--fiction">✦ Prospectif (2026–2046)</span>
         </div>
       </div>
     </section>
 
-    <!-- 3. TIMELINE VERTICALE MOITIÉ IMAGE / MOITIÉ TEXTE (2006 -> 2046) -->
+    <!-- 3. TIMELINE VERTICALE MOITIÉ IMAGE / MOITIÉ TEXTE (2026 -> 2046) -->
     <section id="timeline-section" class="container timeline-section">
       <div class="reveal" style="text-align: center; max-width: 680px; margin: 0 auto;">
         <p style="color: var(--color-neon-pink); font-weight: 700; letter-spacing: 0.15em; font-size: 0.85rem;">CHRONOLOGIE INTERACTIVE</p>
         <h2 style="font-family: var(--font-display); font-size: clamp(1.8rem, 3.5vw, 2.75rem); margin: 0.5rem 0;">
-          Voyage dans le temps : 2006 → 2046
+          Voyage dans le temps : 2026 → 2046
         </h2>
         <p style="color: var(--color-text-muted);">Les jalons majeurs qui ont transformé l'Humanité et ceux que nous bâtissons pour demain.</p>
       </div>
