@@ -296,7 +296,7 @@
       };
     }
 
-    /** Paliers du musée : chaque palier atteint sauve un trésor (il reste acquis, même si on perd ensuite). */
+    /** Paliers du musée : chaque palier atteint sauve un souvenir (il reste acquis, même si on perd ensuite). */
     checkTreasures() {
       for (const t of this.treasures) {
         if (this.chips >= t.at && !this.unlocked.has(t.id)) {
@@ -306,7 +306,7 @@
       }
     }
 
-    /** Valeur d'un trésor débloqué ? (sert aussi à débloquer les gros jetons) */
+    /** Valeur d'un souvenir débloqué ? (sert aussi à débloquer les gros jetons) */
     hasTreasure(id) { return this.unlocked.has(id); }
 
     gift(amount) {

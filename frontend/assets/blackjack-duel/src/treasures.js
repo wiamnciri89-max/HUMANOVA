@@ -1,5 +1,5 @@
 /**
- * treasures.js — Les trésors du Musée des réussites de l'Humanité (sujet national 2026).
+ * treasures.js — Les souvenirs du Musée des réussites de l'Humanité (sujet national 2026).
  *
  * Le casino est la « Salle du Hasard » du musée : on y célèbre les découvertes nées
  * de hasards heureux. Le voyageur revenu de 2046 sent ses souvenirs s'effacer :
@@ -12,10 +12,10 @@
  *   id      identifiant unique
  *   icon    emoji affiché dans la vitrine
  *   year    année de la réussite
- *   title   nom du trésor
+ *   title   nom du souvenir
  *   text    explication courte (2 phrases maximum)
- *   chip    (facultatif) jeton débloqué avec ce trésor
- *   finale  (facultatif) dernier trésor : easter egg
+ *   chip    (facultatif) jeton débloqué avec ce souvenir
+ *   finale  (facultatif) dernier souvenir : easter egg
  */
 (function (BJ) {
   'use strict';
@@ -25,27 +25,27 @@
       at: 1000,
       id: 'ciel',
       icon: '🌌',
-      year: '2007',
-      title: 'Aile du ciel : un éclair venu de l’espace',
-      text: 'En fouillant de vieilles données d’un radiotélescope, un étudiant tombe sur un flash radio de quelques millisecondes : le premier « sursaut radio rapide ». Personne ne cherchait ça.',
+      year: '2031',
+      title: 'Aile du ciel : le radioamateur et l’exoplanète',
+      text: 'En réglant mal son antenne, un radioamateur capte le reflet d’une planète couverte d’océan. Et en 2033, une comète venue d’un autre système solaire apparaît… sur un selfie.',
       chip: 500,
     },
     {
       at: 2000,
       id: 'origines',
-      icon: '🦖',
-      year: '2016',
-      title: 'Aile des origines : une queue de dinosaure dans un bijou',
-      text: 'Sur un marché de Birmanie, le paléontologue Lida Xing repère un morceau d’ambre vendu pour faire des bijoux. Dedans : la queue à plumes d’un petit dinosaure, vieille de 99 millions d’années.',
+      icon: '🦴',
+      year: '2030',
+      title: 'Aile des origines : le village sous le métro',
+      text: 'Un tunnelier en panne s’arrête pile sur un village préhistorique intact. Et en 2036, des graines libérées par un glacier refont pousser des plantes disparues.',
       chip: 1000,
     },
     {
       at: 5000,
       id: 'planete',
-      icon: '🌍',
-      year: '2018',
-      title: 'Aile de la planète : l’enzyme qui mange le plastique',
-      text: 'En étudiant une enzyme qui digère le plastique, des chercheurs la modifient par accident… et elle devient plus efficace. À partir d’ici, Victoria applique les vraies règles du casino.',
+      icon: '🌾',
+      year: '2038',
+      title: 'Aile de la planète : le riz qui a soif de rien',
+      text: 'Une erreur de dosage dans une serre donne un riz qui consomme dix fois moins d’eau. À partir d’ici, Victoria applique les vraies règles du casino.',
     },
     {
       at: 10000,
@@ -53,7 +53,7 @@
       icon: '🃏',
       year: '2046',
       title: 'Salle secrète : Victoria démissionne',
-      text: 'Vous avez battu la banque, ce qui n’arrive même pas en 2046. Le portail doré de la Salle du Hasard s’ouvre sur la salle secrète 2026–2046.',
+      text: 'Vous avez battu la banque, ce qui n’arrive même pas en 2046. Le portail doré de la Salle du Hasard s’ouvre sur la salle secrète de 2046.',
       finale: 'Victoria pose ses cartes : « Je démissionne. Je pars ouvrir un musée. »',
     },
   ];

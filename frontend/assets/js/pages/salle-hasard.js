@@ -31,47 +31,47 @@
     hasard: true,
   };
 
-  // palier = id du trésor dans blackjack-duel/src/treasures.js (null = toujours ouvert)
+  // palier = id du souvenir dans blackjack-duel/src/treasures.js (null = toujours ouvert)
   const PALIERS = { ciel: 1000, origines: 2000, planete: 5000, secret: 10000 };
 
-  // Les 6 tableaux, dans l'ordre des emplacements : mur gauche (entrée → fond), puis mur droit.
+  // Les 6 tableaux (souvenirs du futur, 2026–2046), dans l'ordre des emplacements : mur gauche (entrée → fond), puis mur droit.
   const ITEMS = [
     {
-      id: 'chenilles', palier: null, icon: '🐛', year: '2017', color: '#34d399',
-      title: 'Des chenilles qui mangent le plastique',
-      text: 'Federica Bertocchini, chercheuse et apicultrice amateur, met des larves de fausse teigne dans un sac plastique en nettoyant ses ruches. Le sac se retrouve plein de trous : ces larves savent dégrader le polyéthylène.',
+      id: 'larves', palier: null, icon: '🐛', year: '2028', color: '#34d399',
+      title: 'Les larves qui recyclent le plastique',
+      text: 'Un agent de déchetterie remarque que des sacs plastique stockés près de vieilles ruches sont criblés de trous. Les larves qui y vivent digèrent le plastique : elles deviennent la première « usine vivante » de recyclage.',
     },
     {
-      id: 'frb', palier: 'ciel', icon: '📡', year: '2007', color: '#00f0ff',
-      title: 'Le premier sursaut radio rapide',
-      text: 'Un étudiant relit de vieilles données du radiotélescope de Parkes (Australie) et tombe sur un flash radio de quelques millisecondes venu d’au-delà de notre galaxie. Personne ne cherchait ça.',
+      id: 'radio', palier: 'ciel', icon: '📡', year: '2031', color: '#00f0ff',
+      title: 'Le radioamateur et l’exoplanète',
+      text: 'En réglant mal son antenne, un radioamateur capte un signal régulier. Ce n’est pas un message extraterrestre, mais le reflet d’une planète couverte d’océan, autour d’une étoile voisine.',
     },
     {
-      id: 'hanny', palier: 'ciel', icon: '🟢', year: '2007', color: '#00f0ff',
-      title: 'La tache verte de Hanny',
-      text: 'Hanny van Arkel, enseignante néerlandaise bénévole sur Galaxy Zoo, remarque une étrange tache verte : un immense nuage de gaz éclairé par un trou noir qui s’est « éteint ».',
+      id: 'comete', palier: 'ciel', icon: '☄️', year: '2033', color: '#00f0ff',
+      title: 'La comète du selfie',
+      text: 'Une adolescente prend une photo de nuit pour ses réseaux sociaux. Une IA de tri d’images repère un point flou : c’est une comète venue d’un autre système solaire.',
     },
     {
-      id: 'naledi', palier: 'origines', icon: '🦴', year: '2013', color: '#a855f7',
-      title: 'Une nouvelle espèce humaine',
-      text: 'Deux spéléologues amateurs se faufilent dans une fente de 18 cm de la grotte Rising Star (Afrique du Sud). Derrière : plus de 1 500 ossements d’Homo naledi, une espèce humaine inconnue.',
+      id: 'metro', palier: 'origines', icon: '🦴', year: '2030', color: '#a855f7',
+      title: 'Le village sous le métro',
+      text: 'Un tunnelier du métro s’arrête en panne au mauvais endroit. En réparant, les ouvriers tombent sur un village préhistorique intact, avec ses foyers et ses outils.',
     },
     {
-      id: 'ambre', palier: 'origines', icon: '🦖', year: '2016', color: '#a855f7',
-      title: 'Une queue de dinosaure dans un bijou',
-      text: 'Sur un marché d’ambre en Birmanie, le paléontologue Lida Xing repère un morceau destiné à la bijouterie. Dedans : la queue à plumes d’un petit dinosaure de 99 millions d’années.',
+      id: 'graines', palier: 'origines', icon: '🌱', year: '2036', color: '#a855f7',
+      title: 'Les graines du glacier',
+      text: 'Une randonneuse ramasse des graines libérées par la fonte d’un glacier et les plante dans son jardin, par curiosité. Elles germent : ce sont des plantes disparues depuis 30 000 ans.',
     },
     {
-      id: 'petase', palier: 'planete', icon: '🧪', year: '2018', color: '#ff7b00',
-      title: 'L’enzyme mangeuse de plastique',
-      text: 'En modifiant une enzyme qui digère le plastique des bouteilles pour comprendre son fonctionnement, des chercheurs (Portsmouth et NREL) la rendent par accident plus efficace.',
+      id: 'riz', palier: 'planete', icon: '🌾', year: '2038', color: '#ff7b00',
+      title: 'Le riz qui a soif de rien',
+      text: 'Dans une serre de recherche, une erreur de dosage laisse des plants de riz presque sans eau pendant un mois. L’un d’eux survit et pousse quand même : il devient la base d’un riz qui consomme dix fois moins d’eau.',
     },
   ];
 
-  // Derrière le portail, à 10 000 jetons : la salle secrète 2026–2046 (projections)
+  // Derrière le portail, à 10 000 jetons : la salle secrète de 2046
   const SECRET = [
-    { icon: '🌊', year: '2034', title: 'Les océans commencent à se nettoyer', text: 'Des enzymes descendantes de celle de 2018 recyclent les bouteilles à l’infini ; les premières zones d’océan sont déclarées « sans microplastique ».' },
-    { icon: '💊', year: '2029', title: 'L’antibiotique trouvé par erreur', text: 'Une IA chargée d’inventer un colorant textile propose une molécule ratée… qui tue les bactéries résistantes à tous les antibiotiques. Un clin d’œil à Fleming (1928).' },
+    { icon: '💊', year: '2029', title: 'L’antibiotique trouvé par erreur', text: 'Une IA chargée d’inventer un colorant textile propose une molécule ratée… qui tue les bactéries résistantes à tous les antibiotiques connus.' },
+    { icon: '🌊', year: '2041', title: 'Les océans commencent à se nettoyer', text: 'Les larves de 2028 ont inspiré des enzymes qui recyclent les plastiques à l’infini ; les premières zones d’océan sont déclarées « sans microplastique ».' },
     { icon: '☕', year: '2043', title: 'Le café supraconducteur', text: 'Une étudiante renverse son café sur un échantillon oublié : le mélange conduit l’électricité sans perte à température ambiante.' },
     { icon: '🃏', egg: true, title: 'Victoria démissionne', text: 'Vous avez battu la banque, ce qui n’arrive même pas en 2046. Victoria pose ses cartes : « Je démissionne. Je pars ouvrir un musée. »' },
   ];
@@ -127,8 +127,8 @@
     g.fillText(item.year, 512, 335);
     g.fillStyle = '#ffffff'; g.font = 'bold 48px "Segoe UI", sans-serif';
     wrap(g, item.title, 880).slice(0, 2).forEach((l, i) => g.fillText(l, 512, 405 + i * 56));
-    g.fillStyle = '#34d399'; g.font = 'bold 30px "Segoe UI", sans-serif';
-    g.fillText('✓ FAIT AVÉRÉ · TROUVÉ PAR HASARD', 512, 540);
+    g.fillStyle = '#d8b4fe'; g.font = 'bold 30px "Segoe UI", sans-serif';
+    g.fillText('✦ SOUVENIR DU FUTUR · TROUVÉ PAR HASARD', 512, 540);
     return c.toDataURL();
   }
 
@@ -206,7 +206,7 @@
         <div class="sh-secret__box">
           <button type="button" class="sh-secret__close" aria-label="Fermer" data-sh-secret-close>✕</button>
           <p class="sh-secret__kicker">🔮 Derrière le portail · 10 000 jetons</p>
-          <h2 id="sh-secret-title">La salle secrète 2026–2046</h2>
+          <h2 id="sh-secret-title">La salle secrète de 2046</h2>
           <p class="sh-secret__lead">Vous avez battu la banque. Voici les hasards heureux que vous avez vus en 2046… avant qu’ils ne s’effacent.</p>
           <div class="sh-secret__grid">
             ${SECRET.map((s, i) => `
@@ -374,7 +374,7 @@
           `Atteignez ${fmt(PALIERS[it.palier])} jetons à la table de Victoria pour le restaurer. Au début, Victoria vous aide ; à 5 000 jetons, ce sont les vraies règles du casino.`,
           '🃏 Jouer avec Victoria');
       } else {
-        fillInspector('badge--real', `✓ Réel • ${it.year}`, it.title, it.text, '🃏 Restaurer d’autres souvenirs');
+        fillInspector('badge--fiction', `✦ Projection • ${it.year}`, it.title, it.text, '🃏 Restaurer d’autres souvenirs');
       }
     },
 
@@ -384,7 +384,7 @@
       if (count === ITEMS.length) {
         fillInspector('badge--fiction', '🎰 Salle 07 · Hasard', 'Tous les souvenirs sont restaurés !',
           isOpen('secret')
-            ? 'Bravo, vous avez battu la banque. Cliquez sur le portail doré au fond de la salle pour entrer dans la salle secrète 2026–2046.'
+            ? 'Bravo, vous avez battu la banque. Cliquez sur le portail doré au fond de la salle pour entrer dans la salle secrète de 2046.'
             : 'Les 6 tableaux sont de retour. Il reste un mystère : le portail du fond, qui ne s’ouvre qu’à 10 000 jetons…',
           '🃏 Rejouer avec Victoria');
         return;
@@ -398,7 +398,7 @@
     portal() {
       if (isOpen('secret')) { openSecret(); return; }
       fillInspector('badge--fiction', '🔮 Portail scellé', 'Une salle secrète ?',
-        'Le portail ne s’ouvrira qu’à 10 000 jetons. On raconte que derrière se cachent des souvenirs de 2026 à 2046…',
+        'Le portail ne s’ouvrira qu’à 10 000 jetons. On raconte que derrière se cachent vos souvenirs les plus lointains, ceux de 2046…',
         '🃏 Jouer avec Victoria');
     },
 
